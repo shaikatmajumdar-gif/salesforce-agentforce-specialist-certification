@@ -1,0 +1,240 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce Builder through the Coral Cloud Resorts scenario. Coral Cloud has a busy season coming and needs to scale its customer service quickly, so it uses Agentforce Builder to create a service agent that answers activity questions, checks availability and books activities. The unit covers the badge's learning objectives and the four strengths of Agentforce Builder: natural language, portability, flexibility and real-time visibility. It then walks through the setup you do first: creating an Agentforce Builder Playground, turning on Agentforce Studio, and publishing the Experience Cloud site where the agent will be deployed. It takes about 10 minutes and ends with a +500 point challenge.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives of the badge",
+    "points": [
+     "Use Agentforce Builder to create a service agent.",
+     "Create a custom subagent for the service agent.",
+     "Build custom actions with flows.",
+     "Update an existing deployment flow.",
+     "Add a service agent to an Experience Cloud site."
+    ]
+   },
+   {
+    "heading": "Coral Cloud Resorts scenario",
+    "points": [
+     "Coral Cloud Resorts is known for destination activities and top-notch customer service.",
+     "Its customer service agents are busy recommending and booking activities, and the busy season means it needs to scale service assistance quickly.",
+     "A service agent built with Agentforce Builder helps answer on-site activity questions, check availability, make bookings and more, accurately and securely."
+    ]
+   },
+   {
+    "heading": "What makes Agentforce Builder special",
+    "points": [
+     "Natural language: describe what you want an agent to do, and AI helps generate subagents, instructions and actions. It can also help add guardrails and logic for more control, so agents stay flexible and predictable.",
+     "Portability: build text-first, without buried settings or scattered text boxes. Agents are written in clear natural language in the Canvas view, so they are easy to copy, paste, reuse and share across teams or environments.",
+     "Flexibility: chat with the integrated assistant, build in natural language on the Canvas view with expandable blocks, or toggle to the scripting view, which has syntax highlighting and real-time validation.",
+     "Agent Script is the new language for building and powering agents in Agentforce Builder. It combines the flexibility of natural language with the reliability of programmatic expressions.",
+     "Real-time visibility: send a message in the Preview panel to see how the agent responds before going live. You get a detailed interaction summary, an AI-generated overview and visibility into key events. Hover over a step to see metadata and drill into where things went right or wrong."
+    ]
+   },
+   {
+    "heading": "Get a playground",
+    "points": [
+     "This badge needs a new custom Agentforce Builder Playground that contains Agentforce Studio and sample data.",
+     "Click Create Playground, then Yes, Create Playground. The org is attached to your Trailhead account automatically.",
+     "Note the org's expiration date and finish the badge before then. If the org expires before you complete all units, you lose your work and must start over.",
+     "Click Launch to open the playground."
+    ]
+   },
+   {
+    "heading": "Enable Agentforce Studio",
+    "points": [
+     "Open Setup from the gear menu. It opens in a new tab.",
+     "In Quick Find, search for and select Salesforce Go.",
+     "In the Search features box, enter and select Agentforce Studio.",
+     "Click Get Started, then Turn On, then Turn On again in the confirmation window."
+    ]
+   },
+   {
+    "heading": "Publish the Experience Cloud site",
+    "points": [
+     "The agent is deployed through Coral Cloud's Experience Cloud site, so the site must be published first.",
+     "In Setup Quick Find, search for and select All Sites.",
+     "Click Builder next to the coral-cloud site, and click OK if a popup appears.",
+     "Click Publish in the upper right, click Publish in the confirmation window, then click Got It.",
+     "You can close the Experience Site browser tab afterwards."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Salesforce Help: Agent Script.",
+     "Salesforce Help: Build Enterprise-Ready Agents with the New Agentforce Builder."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Builder",
+    "definition": "The tool used to create and customize agents using natural language, Canvas view, a scripting view and a Preview panel."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "The new language for building and powering agents in Agentforce Builder. It combines natural-language flexibility with the reliability of programmatic expressions."
+   },
+   {
+    "term": "Canvas view",
+    "definition": "The view in Agentforce Builder where you write agents in clear natural language using expandable blocks."
+   },
+   {
+    "term": "Preview panel",
+    "definition": "The panel where you send messages to test an agent before going live and see an interaction summary, AI-generated overview and key events."
+   },
+   {
+    "term": "Agentforce Builder Playground",
+    "definition": "A custom Trailhead org that contains Agentforce Studio and sample data. It expires, so you must finish the badge before then."
+   },
+   {
+    "term": "Agentforce Studio",
+    "definition": "The org feature you turn on through Salesforce Go in Setup to start building agents."
+   },
+   {
+    "term": "Experience Cloud site (coral-cloud)",
+    "definition": "The site through which the service agent is deployed. It must be published before deployment."
+   },
+   {
+    "term": "Guardrails",
+    "definition": "Controls and logic that keep agents predictable. Agentforce Builder can help you add them."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can list the badge's five learning objectives.",
+   "I can explain the Coral Cloud Resorts scenario.",
+   "I can name the four strengths of Agentforce Builder and describe each.",
+   "I know Agent Script is the language for Agentforce Builder agents.",
+   "I know how to create and launch the playground and why its expiration date matters.",
+   "I can enable Agentforce Studio through Salesforce Go in Setup.",
+   "I can publish the coral-cloud Experience Cloud site from All Sites."
+  ],
+  "quiz": [
+   {
+    "question": "Which language is used to build and power agents in Agentforce Builder?",
+    "options": [
+     "Apex",
+     "Agent Script",
+     "Visualforce",
+     "SOQL"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agent Script is the new language for Agentforce Builder. It combines natural-language flexibility with programmatic reliability. The other options are not the agent-building language."
+   },
+   {
+    "question": "Which of the following are highlighted strengths of Agentforce Builder? Select all that apply.",
+    "options": [
+     "Natural language",
+     "Portability",
+     "Flexibility",
+     "Real-time visibility"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit lists natural language, portability, flexibility and real-time visibility."
+   },
+   {
+    "question": "Where do you enable Agentforce Studio in Setup?",
+    "options": [
+     "Salesforce Go",
+     "All Sites",
+     "Flow Builder",
+     "Users"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Search for Salesforce Go in Quick Find, then search for Agentforce Studio and turn it on. All Sites is used for publishing the Experience Cloud site."
+   },
+   {
+    "question": "Which site do you publish to prepare for deploying the agent?",
+    "options": [
+     "coral-cloud",
+     "trailhead-site",
+     "agent-portal",
+     "service-console"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The coral-cloud Experience Cloud site is opened with Builder from All Sites and then published."
+   },
+   {
+    "question": "What happens if your playground expires before you finish all units of the badge?",
+    "options": [
+     "You get an automatic extension",
+     "You lose access to your work and must start over",
+     "Your work moves to a new org",
+     "Nothing, because the data is kept"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Expiry means you lose access to your work and must start over, so note the expiration date."
+   },
+   {
+    "question": "Which feature lets you test an agent's responses before going live and see key events and metadata?",
+    "options": [
+     "Preview panel",
+     "Experience Builder",
+     "Setup Audit Trail",
+     "Data Loader"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Real-time visibility comes from the Preview panel, which shows an interaction summary, an AI-generated overview and key events."
+   },
+   {
+    "question": "Which benefit describes writing agents text-first in the Canvas view so they are easy to copy, paste and reuse across teams?",
+    "options": [
+     "Portability",
+     "Real-time visibility",
+     "Scalability",
+     "Encryption"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Portability means text-first agents that can be shared across teams or environments."
+   },
+   {
+    "question": "Which ways can you create and edit agents in Agentforce Builder? Select all that apply.",
+    "options": [
+     "Chat with the integrated assistant",
+     "Build in natural language on the Canvas view",
+     "Toggle to the script view with syntax highlighting and real-time validation",
+     "Only through Apex code"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Flexibility means several ways to build: assistant chat, Canvas view and script view. Apex-only is not accurate."
+   },
+   {
+    "question": "What is the first publishing step after clicking Builder next to the coral-cloud site in All Sites?",
+    "options": [
+     "Click OK if a popup appears, then click Publish in the upper right",
+     "Delete the site",
+     "Click Turn On",
+     "Create a new playground"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "After opening Builder, dismiss any popup with OK, click Publish, confirm Publish, then click Got It."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

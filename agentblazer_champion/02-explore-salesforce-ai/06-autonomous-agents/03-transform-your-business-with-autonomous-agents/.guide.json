@@ -1,0 +1,208 @@
+{
+ "guide": {
+  "overview": "This unit explains how autonomous agents can transform business operations, introduces Agentforce (Salesforce's conversational AI platform for building and deploying agents), and gives a four-step beginner's roadmap for implementing agents: plan, build, test, and launch. Autonomous agents are always on, can chat with customers across channels, and handle routine work so people can focus on tasks that need a personal touch. Agentforce is built into the Salesforce interface. It is protected by the Einstein Trust Layer, uses LLMs plus granular actions, and is grounded in Salesforce data and unified data from Data 360.",
+  "key_learnings": [
+   {
+    "heading": "How autonomous agents help your business",
+    "points": [
+     "Autonomous agents are always on and can talk to customers across all channels. They resolve issues quickly by sticking to the facts.",
+     "They can handle many tasks across industries because they manage complex challenges and consider previous patterns and insights to refine their solutions.",
+     "Customer support: they handle queries from simple FAQs to more complex issues that need no human oversight. This frees human representatives for trickier issues that need a personal touch.",
+     "Order management: they process orders, track shipments, handle returns, and send automated updates.",
+     "Lead generation: they engage potential customers, gather contact information, and qualify leads.",
+     "Personalized recommendations: they analyze customer data to suggest products or services, which improves the experience and boosts sales.",
+     "Scheduling and reservations: they manage appointments, reservations, and bookings, which reduces staff workload.",
+     "Feedback collection: they collect and analyze customer feedback to help identify improvements and support data-driven decisions.",
+     "Internal processes: they streamline HR inquiries, IT support, and employee onboarding.",
+     "By delegating tedious, time-consuming tasks to agents, employees can focus on customers."
+    ]
+   },
+   {
+    "heading": "Meet Agentforce",
+    "points": [
+     "Agentforce is Salesforce's advanced conversational AI. It boosts productivity and lightens workload by handling routine tasks and helping with complex ones. It operates independently within the parameters you set.",
+     "Agents can be deployed across customer channels, including your company's support channels, and for employees inside Salesforce. Agentforce is integrated into the Salesforce interface, so you can set up and launch agents within your workflow.",
+     "Trusted and secure: the Einstein Trust Layer uses a secure gateway and zero-retention agreements to protect company data. It also includes toxicity detection and audit trail logging so responses are safe and compliant.",
+     "Powerful and versatile: Agentforce uses Salesforce applications across sales, service, commerce, marketing, and industries. It combines the language and reasoning of large language models (LLMs) with granular actions to handle many tasks and personalize at scale.",
+     "Grounded in unified data: Agentforce is grounded in Salesforce data and unified data from Data 360, so agents have up-to-date, relevant information for accurate outcomes."
+    ]
+   },
+   {
+    "heading": "Beginner's roadmap: four best practices",
+    "points": [
+     "Plan your strategy (Think Big, Start Smart): define the goals and scope of your agents and pinpoint where they have the biggest impact. Example: a retail company sees many inquiries about order tracking and returns. It automates them with an agent that handles text interactions on its website and mobile app and pulls order data from the CRM for real-time updates.",
+     "Build your agent (Design with Flair): design and configure agents for specific tasks and interactions. Example: the retail team creates a topic called Order Management with the actions Check Order Status, Initiate Return, and Provide Tracking Information. The agent uses natural language processing (NLP) to understand inquiries.",
+     "Test your agent (Put It to the Test): test thoroughly and resolve issues before deploying. Simulate common inquiries and edge cases, and collect user feedback, for example through a survey. In the example, the agent struggled with return requests, so the manager adjusted the instructions for the Initiate Return action.",
+     "Launch your agent (Go Live and Celebrate): after deploying, monitor performance. The example team saw a significant reduction in the time to resolve order tracking and return requests. They shared the success with leadership and stakeholders to build confidence and encourage further investment."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Autonomous agent",
+    "definition": "An AI agent that handles tasks and situations independently, within set parameters, to help with customer and employee work."
+   },
+   {
+    "term": "Agentforce",
+    "definition": "Salesforce's conversational AI platform for building and deploying autonomous agents. It is integrated into the Salesforce interface."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "The Agentforce security layer. It uses a secure gateway and zero-retention agreements, and it includes toxicity detection and audit trail logging."
+   },
+   {
+    "term": "Data 360",
+    "definition": "The source of unified data that, along with Salesforce data, grounds Agentforce agents."
+   },
+   {
+    "term": "Topic",
+    "definition": "A category of work for an agent that contains actions, such as Order Management in the retail example."
+   },
+   {
+    "term": "Action",
+    "definition": "A specific task an agent can perform, such as Check Order Status, Initiate Return, or Provide Tracking Information."
+   },
+   {
+    "term": "Large language model (LLM)",
+    "definition": "The AI model whose language and reasoning capabilities Agentforce combines with granular actions."
+   },
+   {
+    "term": "Natural language processing (NLP)",
+    "definition": "The technology that lets agents understand and respond to customer inquiries in everyday language."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name common use cases for autonomous agents, such as support, orders, leads, recommendations, scheduling, feedback, and internal processes.",
+   "I can explain why agents free human representatives for complex issues.",
+   "I can describe Agentforce and say it is integrated into the Salesforce interface.",
+   "I can explain what the Einstein Trust Layer does: secure gateway, zero retention, toxicity detection, and audit trail logging.",
+   "I can say what grounds Agentforce: Salesforce data and unified data from Data 360.",
+   "I can list the four best practices: plan, build, test, and launch.",
+   "I can recall the retail example: the Order Management topic and its three actions."
+  ],
+  "quiz": [
+   {
+    "question": "What is a key benefit of using autonomous agents in customer support?",
+    "options": [
+     "They can send customers all of the company’s FAQs.",
+     "Human representatives can focus on more complex issues.",
+     "They can handle all customer issues without any human intervention.",
+     "They can create new products and services for customers."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agents handle routine queries, which frees human representatives for trickier issues that need a personal touch. Agents do not handle every issue without humans, and they do not create products."
+   },
+   {
+    "question": "What ensures that Agentforce protects your company’s data and detects toxicity?",
+    "options": [
+     "Data 360",
+     "Einstein Trust Layer",
+     "External APIs",
+     "External human audits"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Einstein Trust Layer provides a secure gateway, zero-retention agreements, toxicity detection, and audit trail logging. Data 360 supplies unified data for grounding, not protection."
+   },
+   {
+    "question": "Which is NOT a feature of the Einstein Trust Layer described in this unit?",
+    "options": [
+     "Secure gateway",
+     "Zero-retention agreements",
+     "Toxicity detection",
+     "Automatic product creation"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The Trust Layer includes a secure gateway, zero-retention agreements, toxicity detection, and audit trail logging. It does not create products."
+   },
+   {
+    "question": "Which data sources ground Agentforce so its outcomes are accurate and relevant?",
+    "options": [
+     "Salesforce data and unified data from Data 360",
+     "Only public internet data",
+     "Only data typed by users in chat",
+     "Only external audit reports"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce is grounded in Salesforce data and unified data from Data 360, so agents have up-to-date information."
+   },
+   {
+    "question": "In the retail example, which step involves simulating common inquiries and edge cases and collecting survey feedback?",
+    "options": [
+     "Plan your strategy",
+     "Build your agent",
+     "Test your agent",
+     "Launch your agent"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The testing phase simulates common inquiries and edge cases and collects user feedback. The team then fine-tunes the agent, for example by adjusting the Initiate Return instructions."
+   },
+   {
+    "question": "Which are the four best practices for implementing autonomous agents in this unit?",
+    "options": [
+     "Plan, build, test, launch",
+     "Buy, install, hide, forget",
+     "Test, launch, retire, rebuild",
+     "Build, launch, test, plan, in any order without goals"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The roadmap is to plan your strategy, build your agent, test your agent, and launch your agent. Define goals before building, and test before deploying."
+   },
+   {
+    "question": "In the retail example, what is Order Management?",
+    "options": [
+     "A topic with actions such as Check Order Status, Initiate Return, and Provide Tracking Information",
+     "A Data 360 object",
+     "A toxicity detection setting",
+     "A survey tool"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The team created a topic named Order Management that contains the actions Check Order Status, Initiate Return, and Provide Tracking Information."
+   },
+   {
+    "question": "Which are use cases for autonomous agents named in this unit? (Select all that apply.)",
+    "options": [
+     "Lead generation",
+     "Scheduling and reservations",
+     "Feedback collection",
+     "Replacing all human employees"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Lead generation, scheduling and reservations, and feedback collection are listed use cases. The unit says agents free employees for important work. It does not say they replace all humans."
+   },
+   {
+    "question": "What does Agentforce combine to handle a wide range of tasks and personalize experiences at scale?",
+    "options": [
+     "LLM language and reasoning capabilities with granular actions",
+     "Spreadsheets with email templates",
+     "Only fixed rule-based scripts",
+     "Human audits with manual routing"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce combines the language and reasoning of large language models with granular actions."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

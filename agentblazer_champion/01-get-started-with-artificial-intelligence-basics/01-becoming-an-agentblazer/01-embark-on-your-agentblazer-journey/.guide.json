@@ -1,0 +1,243 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentblazers: people who have the skills and vision to change how work gets done in the agentic AI era. It explains who they are and what they do. It then covers four ways to become one: join the Agentblazer Community, earn Agentblazer Status on Trailhead (Champion, Innovator, Legend), build an agent, and attend an Agentforce event. It ends with ways to inspire colleagues and the community to follow the same path. The unit takes about 10 minutes and has a +100 point challenge.",
+  "key_learnings": [
+   {
+    "heading": "Who Are the Agentblazers?",
+    "points": [
+     "Agentblazers have the skills and vision to transform how work gets done in the agentic AI era. They use digital labor to create value and use Agentforce to turn ideas into reality.",
+     "They don't wait for the future to happen to them. They create it.",
+     "They bridge the gap between theory and practice by turning the abstract potential of AI into tangible business value.",
+     "They cut through the AI hype. They understand AI, especially agentic AI, well enough to identify real, valuable applications for technologies like Agentforce.",
+     "They build autonomous digital workforces. They use AI skills and hands-on experience to create intelligent agents that augment human capabilities.",
+     "They focus on impactful work. They automate manual tasks so teams can focus on innovation and strategic growth.",
+     "Anyone can become an Agentblazer by earning Agentblazer Status on Trailhead, joining the Agentblazer Community, building an agent, or attending an Agentforce event."
+    ]
+   },
+   {
+    "heading": "Join the Agentblazer Community",
+    "points": [
+     "Members connect with thousands of people worldwide to skill up on AI, discover use cases, hear from product experts, and more.",
+     "The community's main goal is to connect like-minded individuals to share best practices and collaborate on agent use cases. It is not limited to experienced developers, and it is not purely theoretical."
+    ]
+   },
+   {
+    "heading": "Earn Agentblazer Status on Trailhead",
+    "points": [
+     "There are three tiers of Agentblazer learning, starting with core knowledge and moving to advanced Agentforce skills.",
+     "Champion: knows AI and Agentforce fundamentals and can build an agent with Agentforce. 77% of Champions report that Trailhead helps drive Agentforce adoption. 88% say Trailhead helps them identify and implement Agentforce use cases.",
+     "Innovator: understands how to create an AI/agent strategy and project plan, and can set up Sales and Service agents in Agentforce. 94% say Trailhead helps them identify and implement Agentforce use cases.",
+     "Legend: delivers advanced agent customization, knows how to manage the full lifecycle of an agent, and has earned Agentforce Specialist Certification.",
+     "There is no 'Ace' tier. The tiers are Champion, Innovator and Legend."
+    ]
+   },
+   {
+    "heading": "Build an Agent",
+    "points": [
+     "Customer support agents answer FAQs, which frees human agents for more complex issues and improves the customer experience.",
+     "Sales agents qualify lower priority leads, which frees salespeople to close more deals.",
+     "Marketing agents create dynamic audience segmentation using real-time data from Salesforce Data 360.",
+     "Hospitality agents make, cancel, and update reservations."
+    ]
+   },
+   {
+    "heading": "Attend an Agentforce Event",
+    "points": [
+     "Agentforce World Tour is the place to learn how the world's #1 AI CRM can change the way you work. It is useful if you don't use Salesforce yet or just want to learn more.",
+     "At the event you can explore AI agent solutions, watch sessions led by industry leaders, and take hands-on training with experts."
+    ]
+   },
+   {
+    "heading": "Inspire Others to Become Agentblazers",
+    "points": [
+     "Share your learnings and milestones with colleagues and the community.",
+     "Challenge teammates and community groups to earn Agentblazer Status by a specific date.",
+     "Host an agent use case brainstorming session, an Agentforce best practices session, or an Agentblazer Afternoon focused on skilling up via Trailhead.",
+     "Host an in-person or virtual Agentforce hack-a-thon.",
+     "Attend an Agentforce NOW Workshop.",
+     "Share your Agentforce use cases in the Agentblazer Community on Slack.",
+     "Resources listed: Be an Agentblazer website, Agentblazer Community website, Agentforce NOW Events website."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentblazer",
+    "definition": "A person who can use agentic AI and Agentforce to turn ideas into reality and redefine what's possible at work."
+   },
+   {
+    "term": "Agentic AI",
+    "definition": "AI that uses autonomous agents to act and help get work done, augmenting human capabilities."
+   },
+   {
+    "term": "Digital labor",
+    "definition": "Autonomous AI agents that take on work, such as manual tasks, so humans can focus on higher-value activities."
+   },
+   {
+    "term": "Agentblazer Champion",
+    "definition": "The first tier. Knows AI and Agentforce fundamentals and can build an agent with Agentforce."
+   },
+   {
+    "term": "Agentblazer Innovator",
+    "definition": "The second tier. Can create an AI/agent strategy and project plan and set up Sales and Service agents in Agentforce."
+   },
+   {
+    "term": "Agentblazer Legend",
+    "definition": "The top tier. Delivers advanced agent customization, manages the full agent lifecycle, and holds Agentforce Specialist Certification."
+   },
+   {
+    "term": "Agentblazer Community",
+    "definition": "A global community where members skill up on AI, share best practices, discover use cases, and hear from product experts."
+   },
+   {
+    "term": "Agentforce World Tour",
+    "definition": "An event to learn about AI agent solutions through industry leader sessions and hands-on training."
+   },
+   {
+    "term": "Agentforce NOW Workshop",
+    "definition": "An Agentforce event or workshop that Agentblazers can attend to keep learning and inspire others."
+   },
+   {
+    "term": "Agentblazer Afternoon",
+    "definition": "A session you can host that focuses on skilling up through Trailhead."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Define an Agentblazer and list the four things that set them apart (bridge theory and practice, cut through hype, build digital workforces, focus on impactful work).",
+   "Name the four ways to become an Agentblazer.",
+   "Recall the three tiers in order (Champion, Innovator, Legend) and what each can do.",
+   "Remember that Legends manage the full agent lifecycle and hold Agentforce Specialist Certification.",
+   "Give examples of support, sales, marketing and hospitality agents.",
+   "State the main goal of the Agentblazer Community.",
+   "List at least four ways to inspire others to become Agentblazers."
+  ],
+  "quiz": [
+   {
+    "question": "Lifecycle management of an agent is an important part of which Agentblazer status?",
+    "options": [
+     "Champion",
+     "Ace",
+     "Innovator",
+     "Legend"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Legends deliver advanced agent customization, manage the full lifecycle of an agent, and have earned Agentforce Specialist Certification. Champions cover fundamentals and building an agent. Innovators cover strategy, project plans and Sales/Service agents. 'Ace' is not an Agentblazer tier."
+   },
+   {
+    "question": "What’s one of the main goals of the Agentblazer Community?",
+    "options": [
+     "To certify only experienced developers in Agentforce skills and best practices",
+     "To compete for exclusive job offers in AI companies",
+     "To connect like-minded individuals to share best practices and collaborate on agent use cases",
+     "To focus solely on theoretical discussions about artificial intelligence"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The community connects people to skill up on AI, share best practices and collaborate on use cases. It does not certify only developers, it is not about job competition, and it is not purely theoretical."
+   },
+   {
+    "question": "Which Agentblazer tier can build an agent with Agentforce and knows AI and Agentforce fundamentals?",
+    "options": [
+     "Champion",
+     "Innovator",
+     "Legend",
+     "Community Member"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Champions know the fundamentals and can build an agent with Agentforce. Innovators go on to strategy and Sales and Service agents."
+   },
+   {
+    "question": "Which skills describe an Agentblazer Innovator?",
+    "options": [
+     "Creating an AI/agent strategy and project plan",
+     "Setting up Sales and Service agents in Agentforce",
+     "Holding the Agentforce Specialist Certification as a requirement of the tier",
+     "Managing the full lifecycle of an agent"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Innovators create an AI/agent strategy and project plan and set up Sales and Service agents. Specialist Certification and full lifecycle management are Legend-level."
+   },
+   {
+    "question": "Which are ways to become an Agentblazer according to this unit?",
+    "options": [
+     "Earn Agentblazer Status on Trailhead",
+     "Join the Agentblazer Community",
+     "Build an agent",
+     "Attend an Agentforce event"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four are listed. Anyone can become an Agentblazer by doing any of them."
+   },
+   {
+    "question": "Which agent use case uses real-time data from Salesforce Data 360 for dynamic audience segmentation?",
+    "options": [
+     "Customer support agent",
+     "Sales agent",
+     "Marketing agent",
+     "Hospitality agent"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Marketing agents create dynamic audience segmentation using real-time Data 360 data. Support agents answer FAQs, sales agents qualify lower priority leads, and hospitality agents manage reservations."
+   },
+   {
+    "question": "What does it mean that an Agentblazer 'cuts through the AI hype'?",
+    "options": [
+     "They avoid using AI",
+     "They understand agentic AI well enough to identify real, valuable applications",
+     "They only discuss AI in theory",
+     "They replace all human workers with agents"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentblazers have a discerning understanding of AI and can find real, valuable applications such as Agentforce. They also augment human capabilities rather than replace them."
+   },
+   {
+    "question": "Which activity is suggested for inspiring others to become Agentblazers?",
+    "options": [
+     "Challenge teammates to earn Agentblazer Status by a specific date",
+     "Host an Agentforce hack-a-thon",
+     "Share Agentforce use cases in the Agentblazer Community on Slack",
+     "Keep your learnings private until you reach Legend"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit encourages sharing learnings and milestones along the way, not waiting until you reach the top tier."
+   },
+   {
+    "question": "Which event is described as a place to discover how the world's #1 AI CRM can change how you work, with hands-on training and sessions led by industry leaders?",
+    "options": [
+     "Agentforce World Tour",
+     "Agentblazer Afternoon",
+     "Agentforce hack-a-thon",
+     "Slack community huddle"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce World Tour offers AI agent solutions, industry leader sessions and hands-on training. An Agentblazer Afternoon is a Trailhead skilling session you host."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

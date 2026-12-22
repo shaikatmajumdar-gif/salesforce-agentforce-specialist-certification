@@ -1,0 +1,229 @@
+{
+ "guide": {
+  "overview": "This unit explains how Agentforce for Service uses knowledge to answer customer questions. It shows how an Agentforce Data Library grounds the agent in your data (Knowledge articles, uploaded files, web search, custom retrievers). It then compares this approach with the older Einstein Bots \"article answers\" approach. Agentforce uses large language models (LLMs) and retrieval augmented generation (RAG), so it can work with unstructured data. It needs no field mapping, no question-variation training and no long build. The unit takes about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Grounding Agentforce in your data",
+    "points": [
+     "Agentforce can answer questions in real time by retrieving information from your Knowledge base.",
+     "Adding an Agentforce Data Library improves accuracy and builds customer trust in the responses.",
+     "The Data Library supports Knowledge articles (records and fields), uploaded files, web search, and custom retrievers."
+    ]
+   },
+   {
+    "heading": "Einstein Bots article answers (the old approach)",
+    "points": [
+     "Einstein Bots relied on highly structured data through article answers.",
+     "They needed natural language processing (NLP) training so the bot could understand intent and retrieve information from Knowledge articles.",
+     "Questions had to be mapped manually to specific fields in each article, and question variations had to be created.",
+     "Only published articles with populated fields could be indexed and searched, so answers were limited to the mapped fields.",
+     "The bots could only answer specific, predefined questions and could not go beyond that scope.",
+     "A build could take 30 minutes or more, depending on the size of the Knowledge base.",
+     "It was like talking to someone who could only answer what they were trained for, and only if you phrased it a particular way."
+    ]
+   },
+   {
+    "heading": "Unstructured data and LLMs",
+    "points": [
+     "Agentforce uses LLMs to process unstructured data, supported by the Agentforce Data Library.",
+     "Unstructured data includes chat transcripts, PDFs, audio and video files, legal documents, and large text files such as books.",
+     "In Salesforce, unstructured data can come from Knowledge articles or PDF attachments added to a data library.",
+     "Unstructured data has no consistent format, but LLMs can process and search it easily.",
+     "You upload an article or PDF to the Data Library. You don't map fields, refresh Knowledge articles, or wait for a build.",
+     "Agentforce doesn't need training on specific questions, because it is built to understand human interactions naturally."
+    ]
+   },
+   {
+    "heading": "How RAG grounding works",
+    "points": [
+     "The data library uses grounding with retrieval augmented generation (RAG) to index Knowledge articles and attachments. This helps it retrieve the most relevant and up-to-date information.",
+     "When you add a data library in Agentforce, Salesforce automatically builds a RAG-powered solution. It retrieves unstructured and structured data from Knowledge articles and PDFs.",
+     "With the indexed data, Einstein can fact-check responses against specific policies and information, so it is not guessing.",
+     "When a customer asks a question, Agentforce retrieves the relevant information from the data library and replies in a natural, conversational way."
+    ]
+   },
+   {
+    "heading": "Setting up a data library",
+    "points": [
+     "In Agentforce Builder, you can use an existing Agentforce Data Library or create a new one.",
+     "Data 360 must be activated before you set up a Data Library.",
+     "Then you upload attachments or link existing Knowledge articles, and Agentforce can start using them."
+    ]
+   },
+   {
+    "heading": "Summary",
+    "points": [
+     "Agentforce for Service aims to make service agents more productive and effective by using AI to manage and interact with unstructured data.",
+     "You add subagents, actions, and instructions to define tasks clearly. These give guidelines on when and how the agent engages customers, and when it doesn't."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Data Library",
+    "definition": "A library that grounds Agentforce in your data. It supports Knowledge articles (records and fields), uploaded files, web search, and custom retrievers."
+   },
+   {
+    "term": "Article answers (Einstein Bots)",
+    "definition": "The older approach. Bots used NLP training and manual mapping of questions to article fields to answer from published Knowledge articles."
+   },
+   {
+    "term": "Unstructured data",
+    "definition": "Data with no consistent format, such as chat transcripts, PDFs, audio and video files, legal documents and books."
+   },
+   {
+    "term": "Retrieval augmented generation (RAG)",
+    "definition": "A grounding technique that indexes your data and retrieves relevant, up-to-date information to base the LLM's response on."
+   },
+   {
+    "term": "Grounding",
+    "definition": "Anchoring an agent's responses in your trusted data so it fact-checks against it rather than guessing."
+   },
+   {
+    "term": "Large language model (LLM)",
+    "definition": "The AI model Agentforce uses to understand human language and process unstructured data."
+   },
+   {
+    "term": "Data 360",
+    "definition": "The Salesforce capability that must be activated before you can set up a Data Library."
+   },
+   {
+    "term": "Agentforce Builder",
+    "definition": "The tool where you choose an existing Data Library or create a new one for your agent."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can list what a Data Library supports: Knowledge articles, uploaded files, web search, custom retrievers.",
+   "I can describe why Einstein Bots article answers were limited: structured data, NLP training, manual mapping, published articles only, long builds.",
+   "I can define unstructured data and give examples.",
+   "I can explain how RAG grounding indexes data and lets Einstein fact-check responses.",
+   "I know Data 360 must be activated before setting up a Data Library.",
+   "I know that in Agentforce Builder you use an existing library or create one, then upload files or link articles.",
+   "I know subagents, actions, and instructions set the guidelines for engaging customers."
+  ],
+  "quiz": [
+   {
+    "question": "What types of data sources do Agentforce Data Libraries support?",
+    "options": [
+     "Knowledge records and fields",
+     "Reports and dashboards",
+     "Uploaded files",
+     "A and C"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Data Libraries support Knowledge articles (records and fields) and uploaded files. They also support web search and custom retrievers. Reports and dashboards are not listed as supported sources, so the answer is A and C."
+   },
+   {
+    "question": "What’s the primary benefit of integrating the Agentforce Data Library for handling unstructured data?",
+    "options": [
+     "It requires manual mapping of fields in Knowledge Articles for data retrieval.",
+     "It allows for the automatic indexing of unstructured and structured data, ensuring fast and accurate responses",
+     "It can only process structured data, such as spreadsheets and databases.",
+     "It requires extensive training on how to answer specific questions before it can function properly."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Salesforce automatically builds a RAG-powered solution that indexes unstructured and structured data. Manual field mapping, structured-only data and question-specific training describe the old Einstein Bots approach or are simply wrong."
+   },
+   {
+    "question": "Which technique does the Agentforce Data Library use to retrieve relevant, up-to-date information?",
+    "options": [
+     "Manual keyword mapping",
+     "Retrieval augmented generation (RAG)",
+     "Rule-based decision trees",
+     "Nightly batch exports"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The data library uses grounding with RAG to index Knowledge articles and attachments and retrieve the most relevant information."
+   },
+   {
+    "question": "Which of these is a limitation of Einstein Bots article answers?",
+    "options": [
+     "They could answer any question without training",
+     "Only published articles with populated fields could be indexed and searched",
+     "They needed no mapping of questions to fields",
+     "Builds always finished instantly"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Article answers only indexed published articles with populated fields, and answers were limited to mapped fields. They needed manual mapping and builds could take 30 minutes or more."
+   },
+   {
+    "question": "What must be done before you can set up an Agentforce Data Library?",
+    "options": [
+     "Train an NLP intent model",
+     "Activate Data 360",
+     "Map every Knowledge article field",
+     "Convert all PDFs to articles"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 needs to be activated before setting up a Data Library. No NLP training or field mapping is needed."
+   },
+   {
+    "question": "Which are examples of unstructured data? (Select all that apply.)",
+    "options": [
+     "Chat transcripts",
+     "PDFs",
+     "Audio and video files",
+     "A fixed-schema database table"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Chat transcripts, PDFs, audio and video files, legal documents and books are unstructured. A fixed-schema table is structured."
+   },
+   {
+    "question": "How do you add Knowledge content to an Agentforce Data Library?",
+    "options": [
+     "Upload attachments or link to existing Knowledge articles",
+     "Write Apex triggers for each article",
+     "Rebuild the bot and wait for the indexing job",
+     "Create a question variation for each field"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In Agentforce Builder you can upload attachments or link existing Knowledge articles. There is no field mapping, no variation authoring and no build wait."
+   },
+   {
+    "question": "Why can Agentforce answer questions it was not specifically trained on?",
+    "options": [
+     "It only returns predefined answers",
+     "It uses LLMs that naturally understand human interactions and retrieve grounded data",
+     "It copies answers from other orgs",
+     "It randomly guesses from general knowledge"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "LLMs understand natural language, and RAG grounding lets Agentforce fact-check against your indexed data, so it isn't guessing. It needs no per-question training."
+   },
+   {
+    "question": "What do subagents, actions, and instructions do in Agentforce for Service?",
+    "options": [
+     "They define tasks and guidelines for when and how the agent engages with customers, and when not to",
+     "They replace the Data Library",
+     "They index PDF files",
+     "They activate Data 360"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The summary says that adding subagents, actions, and instructions clearly defines tasks and gives guidelines on when and how to engage customers."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

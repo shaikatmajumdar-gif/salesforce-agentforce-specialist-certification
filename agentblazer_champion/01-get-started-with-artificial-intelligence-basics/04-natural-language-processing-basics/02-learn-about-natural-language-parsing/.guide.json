@@ -1,0 +1,276 @@
+{
+ "guide": {
+  "overview": "This unit introduces how computers break down and make sense of human language (natural language processing, or NLP). You learn the basic elements of natural language (vocabulary, grammar, syntax, semantics, pragmatics, discourse, phonetics and phonology, morphology). You then learn the parsing techniques that split text into parts and classify them. Syntactic parsing covers segmentation, tokenization, stemming, lemmatization, part of speech tagging and named entity recognition. Semantic analysis covers sentiment, intent and context (discourse) analysis. Language is ambiguous and full of mistakes, so teaching AI assistants and agents to handle it is hard.",
+  "key_learnings": [
+   {
+    "heading": "Why natural language is hard",
+    "points": [
+     "Understanding natural language means recognizing individual words and also understanding their relationships, context and meaning.",
+     "Human language is full of complexity, nuance, ambiguity and mistakes. Examples are words with several meanings, homophones, misplaced modifiers, misspellings, mispronunciations, fast or mumbled speech, and accents or dialects.",
+     "Ambiguity example: 'We saw six bison on vacation in Yellowstone National Park.' Humans infer that the people were on vacation, not the bison.",
+     "Sound example: 'They swam out to the buoy.' Without context, 'buoy' can be heard as 'boy'.",
+     "Humans adapt to these quirks easily, but training an AI assistant or autonomous agent to handle them is quite difficult."
+    ]
+   },
+   {
+    "heading": "Basic elements of natural language",
+    "points": [
+     "Vocabulary: the words we use.",
+     "Grammar: the rules governing sentence structure.",
+     "Syntax: how words are combined to form sentences according to grammar.",
+     "Semantics: the meaning of words, phrases and sentences.",
+     "Pragmatics: the context and intent behind cultural or geographic language use.",
+     "Discourse and dialogue: units larger than a single phrase or sentence, including documents and conversations.",
+     "Phonetics and phonology: the sounds we make when we communicate.",
+     "Morphology: how parts of words can be combined or uncombined to make new words."
+    ]
+   },
+   {
+    "heading": "What parsing is",
+    "points": [
+     "NLP uses algorithms and methods such as large language models (LLMs), statistical models, reasoning engines, machine learning, deep learning and rule-based systems to process and analyze text.",
+     "Parsing is breaking text or speech into smaller parts and classifying them for NLP.",
+     "Syntactic parsing analyzes language to identify the underlying grammatical structure. Semantic parsing derives meaning.",
+     "Language is parsed differently to match the intended outcome. A translation app uses different algorithms or models than an agent or a virtual assistant such as Alexa."
+    ]
+   },
+   {
+    "heading": "Syntactic parsing techniques",
+    "points": [
+     "Segmentation: divides larger text into smaller, meaningful chunks, usually at sentence-ending punctuation.",
+     "Tokenization: splits sentences into words, parts of words or single characters called tokens. It is fairly easy in English because spaces separate words and long combined words are rare. It is harder in languages such as Thai, Chinese or German, where it relies on vocabulary and morphology knowledge.",
+     "Stemming: reduces words to a root form, or stem. For example, breaking, breaks and unbreakable all reduce to break. It reduces word-form variation but may not give the most accurate stem, depending on context.",
+     "Lemmatization: like stemming, but it takes the part of speech into account to get a more valid root word, called a lemma. For example, the noun 'leaves' gives the lemma 'leaf' and the verb 'leaves' gives the lemma 'leave'. Stemming might give 'leave' for both.",
+     "Part of speech tagging: assigns a grammatical label (noun, adjective, verb and so on) to each word. It helps computers understand sentence syntax.",
+     "Named entity recognition (NER): identifies and classifies named entities such as people, dates, places and organizations. It helps with question answering and information extraction."
+    ]
+   },
+   {
+    "heading": "Semantic analysis techniques",
+    "points": [
+     "Syntactic steps capture the structure of text but not the soft-skill nuances of human language. Semantic parsing analyzes the grammatical format of sentences and the relationships between words and phrases to find a meaning representation.",
+     "Sentiment analysis: determines whether text (a sentence, post, review or tweet) expresses a positive, negative or neutral sentiment, meaning a feeling or attitude. Example: 'I had to wait a very long time for my haircut.' is negative. Businesses use it to learn how people feel about products and services.",
+     "Intent analysis: works out what someone wants or means. Example: 'I can't log in to my account' shows an intent to get help accessing the account, so the agent might explain how to reset the password. AI assistants use it to understand requests and respond appropriately.",
+     "Context (discourse) analysis: uses the surrounding situation, details, previous conversation or topic to interpret text. Example: 'They had a ball' could mean a fancy dance, sports equipment or a lot of fun.",
+     "Each technique can be powered by different algorithms, depending on the task and the complexity of the analysis. Together they give a more sophisticated and accurate understanding of text and speech."
+    ]
+   },
+   {
+    "heading": "Big picture",
+    "points": [
+     "Most NLP study to date uses English, but there is a great deal of research in differently structured languages such as Spanish, French, Farsi, Urdu, Chinese and Arabic.",
+     "NLP is evolving rapidly, leading to better language understanding, cross-language capabilities and integration with other AI fields."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Parsing",
+    "definition": "Breaking down text or speech into smaller parts and classifying them for NLP."
+   },
+   {
+    "term": "Syntactic parsing",
+    "definition": "Analyzing language to identify its underlying grammatical structure."
+   },
+   {
+    "term": "Semantic parsing",
+    "definition": "Deriving meaning from language, including relationships between words and phrases."
+   },
+   {
+    "term": "Segmentation",
+    "definition": "Dividing larger text into smaller meaningful chunks, usually at sentence-ending punctuation."
+   },
+   {
+    "term": "Tokenization",
+    "definition": "Splitting sentences into tokens: words, parts of words or characters."
+   },
+   {
+    "term": "Token",
+    "definition": "An individual word, part of a word or single character produced by tokenization."
+   },
+   {
+    "term": "Stemming",
+    "definition": "Reducing words to a root form (stem), which may not be the most accurate root."
+   },
+   {
+    "term": "Lemmatization",
+    "definition": "Reducing words to a valid root (lemma) by taking part of speech into account."
+   },
+   {
+    "term": "Part of speech tagging",
+    "definition": "Labeling each word with its grammatical part of speech."
+   },
+   {
+    "term": "Named entity recognition (NER)",
+    "definition": "Identifying and classifying named entities such as people, dates, places and organizations."
+   },
+   {
+    "term": "Sentiment analysis",
+    "definition": "Determining whether text expresses positive, negative or neutral sentiment."
+   },
+   {
+    "term": "Intent analysis",
+    "definition": "Understanding what a person wants or means by what they say or write."
+   },
+   {
+    "term": "Context (discourse) analysis",
+    "definition": "Using surrounding information, such as prior conversation or topic, to interpret text."
+   },
+   {
+    "term": "Morphology",
+    "definition": "How parts of words can be combined or uncombined to make new words."
+   },
+   {
+    "term": "Pragmatics",
+    "definition": "The context and intent behind cultural or geographic language use."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "List the eight basic elements of natural language and define each.",
+   "Explain why ambiguity (bison, buoy examples) makes NLP hard.",
+   "Define parsing, syntactic parsing and semantic parsing.",
+   "Describe segmentation, tokenization, stemming, lemmatization, part of speech tagging and NER.",
+   "Explain the difference between stemming and lemmatization.",
+   "Explain why tokenization is harder in Thai, Chinese or German.",
+   "Distinguish sentiment, intent and context analysis, with an example of each.",
+   "Remember that parsing approaches differ by goal, for example a translation app versus a virtual assistant."
+  ],
+  "quiz": [
+   {
+    "question": "Which NLP technique uses the part of speech to more accurately find the root of a word?",
+    "options": [
+     "Segmentation",
+     "Tokenization",
+     "Stemming",
+     "Lemmatization"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Lemmatization takes the part of speech into account to arrive at a valid root word (lemma). Stemming reduces words to a root without considering part of speech, so it can be less accurate. Segmentation splits text into chunks and tokenization splits sentences into tokens."
+   },
+   {
+    "question": "What is the term for finding the underlying structure of text in NLP?",
+    "options": [
+     "Parts of speech",
+     "Parsing",
+     "Morphology",
+     "Sentiment"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Parsing breaks text or speech into smaller parts and classifies them to find structure and meaning. Parts of speech are labels, morphology is about word formation, and sentiment is a feeling or attitude."
+   },
+   {
+    "question": "A customer types 'I can't log in to my account' into a support agent. Which analysis recognizes that the person wants help accessing their account?",
+    "options": [
+     "Sentiment analysis",
+     "Intent analysis",
+     "Tokenization",
+     "Named entity recognition"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Intent analysis determines what someone wants or means. Sentiment analysis would only classify the feeling as positive, negative or neutral."
+   },
+   {
+    "question": "Which technique helps decide whether 'They had a ball' refers to a dance, sports equipment or fun?",
+    "options": [
+     "Context (discourse) analysis",
+     "Stemming",
+     "Segmentation",
+     "Part of speech tagging"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Context analysis uses the previous conversation or topic to interpret ambiguous statements."
+   },
+   {
+    "question": "Which of the following are syntactic parsing techniques? (Select all that apply.)",
+    "options": [
+     "Tokenization",
+     "Named entity recognition",
+     "Sentiment analysis",
+     "Part of speech tagging"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Tokenization, NER and part of speech tagging are syntactic parsing steps. Sentiment analysis is a semantic analysis technique."
+   },
+   {
+    "question": "Why is tokenization more complicated in languages such as Thai, Chinese or German than in English?",
+    "options": [
+     "They have no vocabulary",
+     "It relies heavily on vocabulary and morphology knowledge, because words are not as simply separated by spaces or have long combined words",
+     "They can't be parsed by computers",
+     "They don't use sentences"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "English words are mostly separated by spaces and rarely combined into long words. Other languages need vocabulary and morphology knowledge to tokenize accurately."
+   },
+   {
+    "question": "Which element of natural language describes the meaning of words, phrases and sentences?",
+    "options": [
+     "Syntax",
+     "Semantics",
+     "Phonology",
+     "Morphology"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Semantics is meaning. Syntax is how words combine into sentences, phonology covers sounds, and morphology covers word parts."
+   },
+   {
+    "question": "The review 'I had to wait a very long time for my haircut.' would most likely be classified by sentiment analysis as:",
+    "options": [
+     "Positive",
+     "Negative",
+     "Neutral",
+     "A named entity"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The text expresses dissatisfaction with a long wait, so the sentiment is negative."
+   },
+   {
+    "question": "Stemming reduces breaking, breaks and unbreakable to which root?",
+    "options": [
+     "brake",
+     "break",
+     "broke",
+     "able"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit's example reduces all of these forms to the stem 'break'."
+   },
+   {
+    "question": "Which technique identifies people, dates, places and organizations in text?",
+    "options": [
+     "Named entity recognition",
+     "Lemmatization",
+     "Segmentation",
+     "Intent analysis"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "NER identifies and classifies named entities. It supports tasks such as question answering and information extraction."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

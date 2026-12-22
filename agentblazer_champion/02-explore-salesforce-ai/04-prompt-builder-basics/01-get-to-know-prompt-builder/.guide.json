@@ -1,0 +1,227 @@
+{
+ "guide": {
+  "overview": "This unit introduces Prompt Builder, the Salesforce tool for securely building, testing, and fine-tuning reusable prompt templates. It explains why specific, context-rich prompts give better results from large language models (LLMs). It then covers the four prompt template types (Sales Email, Field Generation, Record Summary, and Flex). It ends with how the Einstein Trust Layer protects your data through masking, encryption in transit, and zero retention.",
+  "key_learnings": [
+   {
+    "heading": "Effective prompts",
+    "points": [
+     "Prompts are how you communicate with the large language models (LLMs) behind generative AI technologies.",
+     "Effective usually means specific to your needs, your goals, and your customers.",
+     "Specificity and context change the output dramatically. In the unit's example, 'Design my game room' gives a generic result. 'Design my game room with a ping pong table. Styled with a neon color scheme.' gives a tailored one.",
+     "The business challenge is that being specific means adding your business data to a prompt, for every customer or product, and keeping that data safe. Prompt Builder and the Einstein Trust Layer address this."
+    ]
+   },
+   {
+    "heading": "What Prompt Builder does",
+    "points": [
+     "Prompt Builder helps you make effective prompts that safely connect you and your data with LLMs.",
+     "You use it to securely build, test, and fine-tune reusable prompt templates. These templates can power fast, AI-enabled workflows across the business, such as emails, descriptions, and summaries.",
+     "Prompt templates securely access Salesforce data through merge fields, Flow, Data 360, and Apex."
+    ]
+   },
+   {
+    "heading": "Prompt template types",
+    "points": [
+     "Sales Email: helps your team draft personalized emails for customers, products, and events based on record data.",
+     "Field Generation: brings generative AI-assisted workflows to custom fields within a Salesforce record.",
+     "Record Summary: creates a rich-text summary of a Salesforce record based on the record's data.",
+     "Flex: generates content for business purposes not covered by the other types. It lets you define your own resources, so you can create custom prompt template types."
+    ]
+   },
+   {
+    "heading": "Security and the Einstein Trust Layer",
+    "points": [
+     "Because AI is coupled with real-time data, security matters even more. Prompt Builder uses the Einstein Trust Layer to avoid sending sensitive information to LLMs.",
+     "When you generate a response, the prompt goes to the Einstein Trust Layer first. The Trust Layer masks sensitive data before sending the prompt to the LLM.",
+     "When prompts go to external models through the shared trust boundary, data is encrypted in transit.",
+     "Under the 'zero retention' standard, your data is never stored outside of Salesforce."
+    ]
+   },
+   {
+    "heading": "Related resources",
+    "points": [
+     "Trailhead: Generative AI Basics, Prompt Fundamentals, Prompt Builder: Quick Look, and Einstein Trust Layer."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Prompt",
+    "definition": "The instruction you give to a large language model to communicate what you want."
+   },
+   {
+    "term": "Large language model (LLM)",
+    "definition": "The model behind generative AI technologies that responds to prompts."
+   },
+   {
+    "term": "Prompt Builder",
+    "definition": "A Salesforce tool to securely build, test, and fine-tune reusable prompt templates."
+   },
+   {
+    "term": "Prompt template",
+    "definition": "A reusable prompt that can pull in Salesforce data to power AI-enabled workflows."
+   },
+   {
+    "term": "Sales Email prompt template",
+    "definition": "Template type that drafts personalized emails based on record data."
+   },
+   {
+    "term": "Field Generation prompt template",
+    "definition": "Template type that brings generative AI to custom fields on a record."
+   },
+   {
+    "term": "Record Summary prompt template",
+    "definition": "Template type that creates a rich-text summary of a record from its data."
+   },
+   {
+    "term": "Flex prompt template",
+    "definition": "Template type for business purposes not covered by other types, where you define your own resources."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "The secure layer that masks sensitive data, encrypts data in transit, and supports zero retention when prompts go to LLMs."
+   },
+   {
+    "term": "Zero retention",
+    "definition": "The standard under which your data is never stored outside of Salesforce."
+   },
+   {
+    "term": "Merge field",
+    "definition": "A way for prompt templates to securely reference Salesforce record data."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why specific, context-rich prompts are more effective.",
+   "I can describe what Prompt Builder is used for.",
+   "I can name the four template types (Sales Email, Field Generation, Record Summary, Flex) and what each does.",
+   "I can list how templates access Salesforce data (merge fields, Flow, Data 360, Apex).",
+   "I can explain how the Einstein Trust Layer masks data, encrypts in transit, and applies zero retention."
+  ],
+  "quiz": [
+   {
+    "question": "How do specificity and context impact prompt responses?",
+    "options": [
+     "They have no effect on prompt responses.",
+     "They lead to predictable and repetitive responses.",
+     "They enhance the output by tailoring it to your requirements.",
+     "They slow down the response time."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Specific, contextual prompts produce output tailored to your needs, as in the game room example. The other options are not supported by the unit."
+   },
+   {
+    "question": "Which prompt template type assists in generating personalized emails for customers?",
+    "options": [
+     "Image Generation prompt templates.",
+     "Sales Email prompt templates.",
+     "Chatbot Generation prompt templates.",
+     "Field Generation prompt templates."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sales Email prompt templates draft personalized emails based on record data. Image Generation and Chatbot Generation are not Prompt Builder template types in this unit. Field Generation targets custom fields."
+   },
+   {
+    "question": "Which prompt template type creates a rich-text summary of a Salesforce record based on its data?",
+    "options": [
+     "Record Summary",
+     "Sales Email",
+     "Flex",
+     "Field Generation"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Record Summary templates create rich-text summaries of a record from its data."
+   },
+   {
+    "question": "Which template type should you use for a business purpose not covered by other types, where you define your own resources?",
+    "options": [
+     "Sales Email",
+     "Flex",
+     "Record Summary",
+     "Field Generation"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Flex prompt templates cover other business purposes and let you define your own resources."
+   },
+   {
+    "question": "Which are ways prompt templates securely access Salesforce data? (Select all that apply.)",
+    "options": [
+     "Merge fields",
+     "Flow",
+     "Data 360",
+     "Apex"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit states that templates securely access Salesforce data via merge fields, Flow, Data 360, and Apex."
+   },
+   {
+    "question": "What does the Einstein Trust Layer do with sensitive data in a prompt before it reaches the LLM?",
+    "options": [
+     "It stores it permanently with the LLM provider.",
+     "It masks it.",
+     "It sends it unchanged to speed up the response.",
+     "It deletes the whole prompt."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Trust Layer masks sensitive data before sending the prompt to the LLM."
+   },
+   {
+    "question": "What does the 'zero retention' standard mean?",
+    "options": [
+     "Prompts cannot be reused.",
+     "Your data is never stored outside of Salesforce.",
+     "Responses are deleted after 24 hours in Salesforce.",
+     "No data is ever sent to an LLM."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Zero retention means your data is never stored outside of Salesforce. Data is still sent to LLMs, but it is masked and encrypted in transit."
+   },
+   {
+    "question": "Which template type brings generative AI-assisted workflows to custom fields within a Salesforce record?",
+    "options": [
+     "Field Generation",
+     "Record Summary",
+     "Sales Email",
+     "Flex"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Field Generation templates apply generative AI to custom fields on a record."
+   },
+   {
+    "question": "Which security measures apply when prompts are sent to external models through the shared trust boundary? (Select all that apply.)",
+    "options": [
+     "Data is encrypted in transit.",
+     "Sensitive information in prompts is masked.",
+     "Data is stored permanently by the external model.",
+     "Prompts bypass the Einstein Trust Layer."
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Data is encrypted in transit and sensitive data is masked. Zero retention means data isn't stored outside Salesforce, and prompts go through the Trust Layer."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

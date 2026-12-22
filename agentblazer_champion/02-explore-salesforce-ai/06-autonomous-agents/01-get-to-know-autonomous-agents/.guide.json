@@ -1,0 +1,213 @@
+{
+ "guide": {
+  "overview": "This unit introduces autonomous agents: AI assistants that understand a request, decide what to do, and act without human intervention to reach a goal. Using the Coral Cloud Resorts concierge agent as a running example, it explains the four key components (data, decision-making, action execution, learning and adaptation) and shows real-world uses in healthcare, financial services, insurance, and retail. After this unit you should be able to define an autonomous agent, explain how it works, and give industry examples. The unit takes about 10 minutes and ends with a quiz challenge.",
+  "key_learnings": [
+   {
+    "heading": "What an autonomous agent is",
+    "points": [
+     "An autonomous AI agent understands and responds to requests, and then acts without human intervention.",
+     "You give the agent a goal. It generates tasks for itself, completes them, and moves on to the next one until the goal is achieved.",
+     "Unlike traditional chatbots that follow predefined rules, autonomous agents operate in dynamic environments. That makes them suited to complex tasks in customer service, marketing, commerce, sales, and more.",
+     "Agents don't need human help to complete tasks, but people still need to describe the ideal goals and main objectives.",
+     "Agents can save a business significant time and resources. Staff can then focus on improving the customer experience and driving growth.",
+     "Autonomous agents take less time to build than traditional bots. They can do more when set up with the right data and actions.",
+     "The unit summary describes them as intelligent digital assistants that operate independently without direct human supervision. They can reason, plan, and act once equipped with relevant data and the knowledge and experience of human experts."
+    ]
+   },
+   {
+    "heading": "The Coral Cloud Resorts example",
+    "points": [
+     "The Rodriguez family uses the resort's AI-powered concierge agent to book flights, secure a hotel, arrange transportation, and select experiences and dining reservations based on their preferences.",
+     "The agent customizes an itinerary for each family member's interests and provides a detailed packing list with helpful reminders.",
+     "The family arrives relaxed because the agent handled the logistics."
+    ]
+   },
+   {
+    "heading": "Key components of an autonomous agent",
+    "points": [
+     "Data: the foundation of an agent's functionality. It lets the agent make informed decisions and execute tasks autonomously. The concierge analyzes opt-in data about the family, such as member profiles and past travel history, to understand their preferences.",
+     "Decision-making: the agent uses advanced decision-making algorithms to prioritize and execute tasks efficiently. It evaluates options and scenarios so each decision aligns with the customer's preferences and goals.",
+     "Action execution: after making data-driven decisions, the agent carries out the planned actions, such as reserving hotel rooms or arranging transportation. This improves the customer experience and saves the business time.",
+     "Learning and adaptation: over time the agent learns from each interaction and adapts. It analyzes feedback and outcomes to refine its algorithms and decision-making and better meet customer needs."
+    ]
+   },
+   {
+    "heading": "Industry examples",
+    "points": [
+     "Healthcare: an agent engages with patients, providers, and payers. It can answer simple questions, schedule appointments with the best physician, review coverage benefits, generate medical history summaries, and approve care requests. In the example, it checks specialist availability, confirms insurance coverage, schedules the appointment, and sends a history summary to the specialist.",
+     "Financial services: banks can manage transaction disputes autonomously through the banking app, SMS, website, or phone. Prebuilt service flows let agents file complaints, meet regulatory reporting requirements, verify transaction history, alert merchants, and issue provisional credits or new cards. They escalate to a human only for final authorizations. A process that took days now takes hours.",
+     "Insurance: agents can update coverage, extend better pricing to qualified policyholders, update beneficiaries, schedule and deploy claims adjusters, and issue claims checks or policy renewals without human intervention. Wealth advisors reported that 67% of their daily work is non-value-added administrative work. Agents can reduce it by planning, scheduling, and summarizing client meetings, drafting client communications, and routing communications to the proper licensed supervisors for compliance. In the beneficiary example, the agent verifies identity, updates the beneficiary, sends a confirmation email, and routes the change to a licensed supervisor for final review.",
+     "Retail: agents can share campaign insights, proactively manage customer outreach, and resolve cases. A personal shopper agent acts as a digital concierge using generative AI on ecommerce sites, chat, or messaging apps like WhatsApp. Basic chatbots only solve predefined questions. Autonomous agents learn from shopper behavior and preferences and offer natural language search, conversational responses, and quick cart additions for instant checkout. They can also send personalized thank-you messages and suggest complementary accessories."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Autonomous agent",
+    "definition": "An AI assistant that understands requests, makes decisions, and acts toward a goal without human intervention, generating and completing its own tasks."
+   },
+   {
+    "term": "Traditional chatbot",
+    "definition": "A bot that follows predefined rules and can only solve predefined questions, unlike an autonomous agent."
+   },
+   {
+    "term": "Data (agent component)",
+    "definition": "The foundation that lets an agent make informed decisions, for example opt-in customer profiles and travel history."
+   },
+   {
+    "term": "Decision-making",
+    "definition": "The use of advanced algorithms to prioritize and execute tasks in line with the customer's preferences and goals."
+   },
+   {
+    "term": "Action execution",
+    "definition": "The agent carrying out its planned, data-driven actions, such as booking rooms or issuing provisional credits."
+   },
+   {
+    "term": "Learning and adaptation",
+    "definition": "Continuous improvement from interactions, feedback, and outcomes."
+   },
+   {
+    "term": "Provisional credit",
+    "definition": "A temporary credit a banking agent can issue to a customer during a transaction dispute."
+   },
+   {
+    "term": "Personal shopper agent",
+    "definition": "A retail autonomous agent that acts as a digital concierge for online shoppers using generative AI."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define an autonomous agent: it understands requests, then acts without human intervention.",
+   "I can explain that an agent generates tasks for itself until a goal is achieved.",
+   "I can contrast autonomous agents with rule-based chatbots.",
+   "I can name the four components: data, decision-making, action execution, learning and adaptation.",
+   "I know humans still define the goals and objectives.",
+   "I can give an example for each of healthcare, financial services, insurance, and retail.",
+   "I remember that agents take less time to build than traditional bots."
+  ],
+  "quiz": [
+   {
+    "question": "What is the primary function of an autonomous agent?",
+    "options": [
+     "It replaces human employees entirely.",
+     "It saves time and resources and enhances the customer experience.",
+     "It handles all customer service inquiries.",
+     "It performs only tasks that are too complex for human employees."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says agents save business significant time and resources and let people focus on improving the customer experience. They don't replace employees entirely, don't handle every inquiry, and aren't limited to tasks that are too complex for humans."
+   },
+   {
+    "question": "Which of these features distinguish autonomous agents from chatbots?",
+    "options": [
+     "Autonomous agents follow predefined rules.",
+     "Autonomous agents take longer to build than chatbots.",
+     "Autonomous agents need human help to complete tasks.",
+     "Autonomous agents can execute tasks independently."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Autonomous agents act without human intervention. Following predefined rules describes traditional chatbots. Agents take less time to build, and they don't need human help to complete tasks (though people define the goals)."
+   },
+   {
+    "question": "Which of the following are key components that make an autonomous agent effective? Select all that apply.",
+    "options": [
+     "Data",
+     "Decision-making",
+     "Action execution",
+     "Learning and adaptation"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit names all four as the key components: data, decision-making, action execution, and learning and adaptation."
+   },
+   {
+    "question": "What is the role of data for an autonomous agent?",
+    "options": [
+     "It is the foundation that enables informed decisions and autonomous task execution.",
+     "It is used only to train human staff.",
+     "It replaces the need for goals.",
+     "It is optional once the agent is built."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data is the foundation of an agent's functionality. Humans still need to describe goals, and the agent relies on data to decide and act."
+   },
+   {
+    "question": "In the financial services example, when does the agent escalate to a human?",
+    "options": [
+     "For every transaction dispute",
+     "Only for final authorizations",
+     "Never",
+     "Only when the customer uses the phone channel"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent handles disputes end to end across channels and escalates only for final authorizations."
+   },
+   {
+    "question": "What does the learning and adaptation component do?",
+    "options": [
+     "Lets the agent follow only fixed predefined rules",
+     "Lets the agent learn from interactions, feedback, and outcomes to improve future performance",
+     "Removes the need for data",
+     "Lets the agent act only when a human approves each step"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent continuously learns from each interaction and refines its algorithms and decision-making over time."
+   },
+   {
+    "question": "What do humans still need to provide for an autonomous agent?",
+    "options": [
+     "Approval of every task it generates",
+     "A description of the ideal goals and main objectives",
+     "Manual execution of each action",
+     "Nothing at all"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agents don't need human help to complete tasks, but you still need to describe the goals and objectives you want them to achieve."
+   },
+   {
+    "question": "In the retail example, how does a personal shopper agent differ from a basic chatbot?",
+    "options": [
+     "It only answers predefined questions.",
+     "It learns from shoppers' behavior and preferences and offers natural language search, conversational responses, and quick cart additions.",
+     "It works only on email.",
+     "It can't integrate with chat."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Basic chatbots solve only predefined questions. Personal shopper agents use generative AI and learn from behavior and preferences, and they work on ecommerce sites, chat, or apps like WhatsApp."
+   },
+   {
+    "question": "In the insurance beneficiary-update example, why does the agent route the communication to a licensed supervisor?",
+    "options": [
+     "Because the agent can't verify identity",
+     "To ensure the change complies with regulatory requirements through a final review",
+     "Because the policyholder must phone in",
+     "To delay the process"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent verifies identity, updates the beneficiary, and sends a confirmation email. It routes the communication to a licensed supervisor for final review to ensure compliance."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

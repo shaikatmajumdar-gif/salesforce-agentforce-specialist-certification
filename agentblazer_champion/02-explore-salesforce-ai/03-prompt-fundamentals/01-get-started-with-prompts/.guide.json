@@ -1,0 +1,233 @@
+{
+ "guide": {
+  "overview": "This unit introduces prompts, the instructions you give an AI model to get a specific output. It explains why prompts matter in Salesforce, the six components of an effective prompt (role, context, task/goal, instructions, format, constraints), how a prompt's quality affects an AI model's response, and four common Salesforce use cases: case summarization, follow-up email generation, message rewriting, and information extraction. It ends by pointing to the next unit, which covers a five-step framework for writing prompts.",
+  "key_learnings": [
+   {
+    "heading": "What a prompt is",
+    "points": [
+     "A prompt is an instruction you give an AI model to get a specific output.",
+     "The unit compares prompting to a recipe. You are the chef, the AI model is the kitchen, and the more precise your instructions, the better the result. You wouldn't just say 'Make something delicious'.",
+     "Example prompts: 'Summarize this customer support case in 2 to 3 sentences.', 'Write a follow-up email to this customer.', 'Extract all action items from this message.'",
+     "Prompts aren't only for technical users. Sales reps, service agents and administrators can all use them. You don't need to know how AI models work internally. You need to ask clearly.",
+     "The clearer and more specific the prompt, the better the response."
+    ]
+   },
+   {
+    "heading": "The six components of an effective prompt",
+    "points": [
+     "An effective prompt has up to six components. Not every prompt needs all six.",
+     "Role: who the AI should act as. Example: 'You are a customer service manager.'",
+     "Context: background information the AI needs. Example: a support ticket from a frustrated customer who has waited 5 days.",
+     "Task/Goal: what you want the AI to do. Example: write a follow-up email that addresses their concern.",
+     "Instructions: how the AI should complete the task. Example: use a professional but empathetic tone and reference the customer's previous message.",
+     "Format: how the output should be structured. Example: return as plain text, no formatting.",
+     "Constraints: limits or rules to follow. Example: keep the email under 200 words."
+    ]
+   },
+   {
+    "heading": "How prompts work with AI models",
+    "points": [
+     "The model reads your instructions and generates output based on what it learned from its training data.",
+     "A vague prompt gets a vague response.",
+     "A detailed, specific prompt gets a more targeted response.",
+     "A well-structured prompt that follows the six components gets the best results.",
+     "Prompt quality, not length or technical jargon, drives response quality."
+    ]
+   },
+   {
+    "heading": "Prompts in Salesforce",
+    "points": [
+     "Case summarization: a prompt summarizes case details so reps can quickly understand what happened before responding, which helps when teams get hundreds of case updates daily.",
+     "Follow-up email generation: a prompt generates professional, personalized emails based on case context, instead of writing each one manually.",
+     "Message rewriting: a prompt rewrites customer messages for different audiences, such as formal for executives or conversational for community forums.",
+     "Information extraction: a prompt pulls key information such as action items, deadlines or customer concerns from unstructured text like long support conversations.",
+     "The next unit teaches a five-step framework for writing prompts well."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Prompt",
+    "definition": "An instruction you give an AI model to get a specific output."
+   },
+   {
+    "term": "Role",
+    "definition": "The prompt component that says who the AI should act as."
+   },
+   {
+    "term": "Context",
+    "definition": "Background information the AI needs to understand the situation."
+   },
+   {
+    "term": "Task/Goal",
+    "definition": "What you want the AI to do."
+   },
+   {
+    "term": "Instructions",
+    "definition": "How the AI should complete the task, such as tone or what to reference."
+   },
+   {
+    "term": "Format",
+    "definition": "How the output should be structured, such as plain text."
+   },
+   {
+    "term": "Constraints",
+    "definition": "Limits or rules the AI must follow, such as a word limit."
+   },
+   {
+    "term": "Information extraction",
+    "definition": "Using a prompt to pull key details such as action items or deadlines from unstructured text."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Prompt using all six components",
+    "language": "text",
+    "code": "Role: You are a customer service manager\nContext: This is a support ticket from a frustrated customer who has been waiting 5 days for a response\nTask: Write a follow-up email that addresses their concern and offers a solution\nInstructions: Use a professional but empathetic tone. Reference the customer's previous message.\nFormat: Return as plain text\nConstraints: Keep the email under 200 words"
+   }
+  ],
+  "revision_checklist": [
+   "I can define a prompt and explain the recipe analogy.",
+   "I can name and give an example of all six components: Role, Context, Task/Goal, Instructions, Format, Constraints.",
+   "I know that not every prompt needs all six components.",
+   "I can explain why clear, specific prompts give better responses than vague ones.",
+   "I can describe the four Salesforce use cases: case summarization, follow-up email generation, message rewriting and information extraction.",
+   "I know the next unit covers a five-step framework for writing prompts."
+  ],
+  "quiz": [
+   {
+    "question": "How does the quality of your prompt affect the AI model's response?",
+    "options": [
+     "It doesn't; the model's size determines quality.",
+     "A clearer, more specific prompt produces a better response.",
+     "A longer prompt always produces a more accurate response.",
+     "Using more technical language always produces a better response."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says the clearer and more specific the prompt, the better the response. Length and technical language don't guarantee quality ('always' is wrong), and prompt quality does matter."
+   },
+   {
+    "question": "Which of the following is one of the six core components of an effective prompt?",
+    "options": [
+     "Budget",
+     "Timeline",
+     "Role",
+     "Approval"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The six components are Role, Context, Task/Goal, Instructions, Format and Constraints. Budget, timeline and approval are not among them."
+   },
+   {
+    "question": "Which component tells the AI who it should act as?",
+    "options": [
+     "Role",
+     "Context",
+     "Format",
+     "Constraints"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Role defines the persona, for example 'You are a customer service manager.' Context is background, Format is output structure, and Constraints are limits."
+   },
+   {
+    "question": "'Keep the email under 200 words' is an example of which component?",
+    "options": [
+     "Role",
+     "Constraints",
+     "Context",
+     "Task/Goal"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A word limit is a limit or rule to follow, which is a constraint."
+   },
+   {
+    "question": "Which statements about the six components are true?",
+    "options": [
+     "Every prompt must include all six.",
+     "Not every prompt needs all six.",
+     "A well-structured prompt following the components gets the best results.",
+     "Only administrators can write prompts."
+    ],
+    "correct": [
+     1,
+     2
+    ],
+    "explanation": "A prompt has up to six components, and not all are required. Following them gives the best results. Anyone in Salesforce can use prompts, so the other two statements are false."
+   },
+   {
+    "question": "What does a vague prompt typically produce?",
+    "options": [
+     "A highly targeted response",
+     "A vague response",
+     "An error",
+     "A shorter response that is always accurate"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit states that a vague prompt gets a vague response, while specific prompts get more targeted responses."
+   },
+   {
+    "question": "A prompt that pulls action items, deadlines, or customer concerns from long support conversations is an example of which use case?",
+    "options": [
+     "Case summarization",
+     "Message rewriting",
+     "Information extraction",
+     "Follow-up email generation"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Pulling key information from unstructured text is information extraction."
+   },
+   {
+    "question": "Which use case rewrites a customer message to be formal for executives or conversational for community forums?",
+    "options": [
+     "Message rewriting",
+     "Case summarization",
+     "Information extraction",
+     "Follow-up email generation"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Message rewriting adapts a message for different audiences."
+   },
+   {
+    "question": "'This is a support ticket from a frustrated customer who has been waiting 5 days' is which component?",
+    "options": [
+     "Instructions",
+     "Format",
+     "Context",
+     "Role"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "It supplies background information the AI needs, which is context."
+   },
+   {
+    "question": "On what does an AI model base the output it generates from your prompt?",
+    "options": [
+     "Your instructions and what it learned from its training data",
+     "Only the length of the prompt",
+     "Only the user's job title",
+     "Random selection"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The model reads your instructions and generates output based on what it has learned from its training data."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

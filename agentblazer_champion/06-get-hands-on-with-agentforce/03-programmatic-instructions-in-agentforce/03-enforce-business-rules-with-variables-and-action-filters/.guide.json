@@ -1,0 +1,269 @@
+{
+ "guide": {
+  "overview": "This unit shows how to make an Agentforce agent reward loyal customers while following business rules deterministically. You build an `IssueResortCredit` action backed by a flow. You give the agent user access to the `Credit__c` object. You add loyalty-specific instructions: a $500 credit for Platinum customers and a $250 credit for Gold customers. You then test the result with the sample customer Sofia. Prompt instructions alone are not deterministic, so a persuasive customer could get extra credits. To prevent that, you create a Boolean variable, `isCreditIssued`, with a default of False. You add an action filter (Available when) so the LLM can see `IssueResortCredit` only when `isCreditIssued == False` and `LifetimeValue >= 25000`. A follow-up action then sets `isCreditIssued` to True after the credit is issued. The unit takes about 10 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and the big idea",
+    "points": [
+     "Enforce business rules by filtering actions from the LLM.",
+     "Set a variable's default value so that conditional checks work correctly.",
+     "Goal: the agent issues a $500 resort credit to Platinum customers and a $250 resort credit to Gold customers, using an `IssueResortCredit` action plus loyalty-specific instructions.",
+     "Prompt instructions alone are not deterministic, so other agents are vulnerable to LLM mistakes or extra-convincing customers. Agentforce action filtering enforces business rules deterministically."
+    ]
+   },
+   {
+    "heading": "Create the IssueResortCredit action",
+    "points": [
+     "In the Explorer panel, in Canvas view, select the plus icon next to the Experience Management subagent, then select +New Action.",
+     "Name: `IssueResortCredit`. Description: 'Issue resort credit using the ContactId and provided amount.' Click Create and Open.",
+     "Reference Action Type: Flow. Reference Action: Issue Resort Credit.",
+     "In Inputs and Outputs, check these boxes: `amount` input (Require Input to execute action), `contactId` input (Require Input to execute action), and `creditID` output (Show in conversation). Then click Save."
+    ]
+   },
+   {
+    "heading": "Grant the agent user permissions to Credit__c",
+    "points": [
+     "From Setup, use Quick Find to open Users, then click the EinsteinServiceAgent User username.",
+     "Click Permission Set Assignments, select Service Agent Permissions, then under Apps select Object Settings.",
+     "Select Credits (the `Credit__c` object) and click Edit.",
+     "Enable the Read and Create object permissions, and grant edit access to the Amount and Contact fields. Then click Save.",
+     "Without these permissions, the agent user cannot create credit records."
+    ]
+   },
+   {
+    "heading": "Update the agent with loyalty-specific credit amounts",
+    "points": [
+     "In Agentforce Builder, open the CC Service Agent and select the Experience Management subagent in Canvas view.",
+     "In the reasoning instructions, expand the `If LifetimeValue >= 50000` block. At the end of 'Thank the customer for being a Platinum member!', type a space and 'If the action'. Then type @, select Actions, and select `IssueResortCredit`.",
+     "Finish the sentence: 'is available, issue the customer a $500 resort credit. Tell them about the resort credit!'",
+     "Repeat for Gold members (lifetime value between $25,000 and $50,000) with a $250 credit. Then click Save."
+    ]
+   },
+   {
+    "heading": "Test the resort credit action",
+    "points": [
+     "In Preview, accept the simulator reset if prompted. Enter: 'Can you let me know more about the full moon beach party experience?'",
+     "When asked, reply: 'I am sofiarodriguez@example.com and my membership number is 10008155.'",
+     "The agent should thank Sofia for being a Platinum member and say she received a $500 resort credit.",
+     "To verify, open the App Launcher, then Contacts, then Sofia Rodriguez. On the Related tab, scroll to Credits and confirm the $500 credit."
+    ]
+   },
+   {
+    "heading": "Why action filtering is needed",
+    "points": [
+     "With only conditional instructions, `IssueResortCredit` is always available to the LLM. A customer could ask for 5 more credits.",
+     "Action filtering hides the action from the LLM when business conditions are not met.",
+     "If lifetime value is below $25,000, or the user has already received a credit this session, the LLM never sees the action, so it cannot issue credits to ineligible customers by accident or persuasion."
+    ]
+   },
+   {
+    "heading": "Create the isCreditIssued variable",
+    "points": [
+     "In the Explorer panel, click Variables, then New, then Create Custom Variable.",
+     "Name and API Name: `isCreditIssued`. Data Type: Boolean. Default value: False. Description: 'Whether the customer has already been issued a resort credit this session.' Click Create.",
+     "Agentforce automatically sets Boolean variables to False if no default is specified. You set it explicitly anyway, so coworkers can easily understand the conditional logic when they update the agent.",
+     "Setting a default value therefore helps conditional checks work correctly and keeps the agent readable."
+    ]
+   },
+   {
+    "heading": "Add the filter and follow-up action",
+    "points": [
+     "In Canvas view, select the Experience Management subagent and scroll to Actions Available for Reasoning. Expand `IssueResortCredit`, click next to its label, and click Add filter.",
+     "Next to Available when, select `isCreditIssued` and create `Available When isCreditIssued == False`.",
+     "Click to the right of the False block so the Add to block widget appears, click And, and create `And LifetimeValue >= 25000`.",
+     "Click after the text `creditID` so the 'Add to block: Follow-up action' widget appears. Click Follow-up action, then Set a variable. Select `isCreditIssued`, select True, and click Save.",
+     "Result: the LLM sees the action only if lifetime value is $25,000 or more and no credit has been issued yet this session."
+    ]
+   },
+   {
+    "heading": "Limits and takeaways",
+    "points": [
+     "`isCreditIssued` resets to False every session, so the agent could issue a credit in each new session.",
+     "In production, use a more restrictive method, such as a flow that checks whether the customer has already been issued a credit for the current resort stay.",
+     "With each conversation turn, Agentforce follows your defined logic to build a tailored prompt and identify eligible actions. It sends only the appropriate content to the LLM.",
+     "This preserves the agent's reasoning and conversational abilities while keeping rewards within strict guardrails."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Action filtering",
+    "definition": "Hiding an action from the LLM unless defined conditions are met, so business rules are enforced deterministically rather than by prompt instructions."
+   },
+   {
+    "term": "Available when",
+    "definition": "The condition on an action that must be true for the LLM to see and use the action."
+   },
+   {
+    "term": "`isCreditIssued`",
+    "definition": "A custom Boolean variable, default False, that tracks whether a resort credit has already been issued in the current session."
+   },
+   {
+    "term": "Follow-up action",
+    "definition": "A step added after an action's output (here after `creditID`) that runs afterward, for example Set a variable."
+   },
+   {
+    "term": "`IssueResortCredit`",
+    "definition": "A flow-based action that issues resort credit given a `contactId` and an `amount`."
+   },
+   {
+    "term": "`Credit__c`",
+    "definition": "The Credits custom object. The agent user needs Read and Create permissions on it, plus edit access to the Amount and Contact fields."
+   },
+   {
+    "term": "Deterministic",
+    "definition": "Behavior that is guaranteed by logic, unlike prompt instructions, which the LLM may not follow reliably."
+   },
+   {
+    "term": "Default value",
+    "definition": "The initial value of a variable. Set it explicitly for Boolean variables so conditional logic is clear, even though Agentforce defaults Booleans to False."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Quiz scenario: action filter with two conditions",
+    "language": "",
+    "code": "available when @variables.customerVerified == True and @variables.officeOpen == True"
+   },
+   {
+    "title": "Illustrative filter for IssueResortCredit (built in Canvas as Available When blocks)",
+    "language": "",
+    "code": "Available When isCreditIssued == False\nAnd LifetimeValue >= 25000\nFollow-up action: Set a variable -> isCreditIssued = True"
+   }
+  ],
+  "revision_checklist": [
+   "I can list the steps to create the `IssueResortCredit` flow action and the inputs and outputs to check.",
+   "I know the agent user needs Read and Create on `Credit__c`, plus edit access to the Amount and Contact fields.",
+   "I know the credit amounts: $500 for Platinum (>= $50,000) and $250 for Gold ($25,000 to $50,000).",
+   "I can explain why prompt instructions are not deterministic and how action filtering fixes this.",
+   "I can create the `isCreditIssued` Boolean variable with a default of False and explain why the default is set explicitly.",
+   "I can build the filter `isCreditIssued == False` and `LifetimeValue >= 25000`.",
+   "I can add the follow-up action that sets `isCreditIssued` to True.",
+   "I know the variable resets each session and what a production-grade alternative would be.",
+   "I can read an available when clause with `and` and say when the action is sent to the LLM."
+  ],
+  "quiz": [
+   {
+    "question": "In the quiz scenario, under what conditions is the escalation subagent sent to the LLM?",
+    "options": [
+     "The escalation subagent is always sent to the LLM. The LLM has instructions and can figure out when to escalate.",
+     "When the user is verified and the support desk is open.",
+     "When the customer is verified.",
+     "When the support desk is open, and the customer has demanded to speak to a support rep."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The available when clause joins `@variables.customerVerified == True` and `@variables.officeOpen == True` with `and`, so both must be true. The first option is wrong because the filter prevents it from always being sent. The third option ignores the office-open condition. The fourth option invents a condition about the customer demanding a rep."
+   },
+   {
+    "question": "If you're using a variable to make a conditional check, why should you set the variable's default value?",
+    "options": [
+     "To ensure the conditional statements work correctly, and so other people who update your agent can easily understand your logic.",
+     "You shouldn't set the default value, because Agentforce sets a default value if you don't provide one.",
+     "To ensure Agentforce runs your conditional checks when it processes the prompt.",
+     "Because default values are required when you create a variable."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "An explicit default makes conditional checks behave correctly and makes the logic clear to coworkers. Agentforce does default Booleans to False, but being explicit is still recommended. Defaults are not required, and they do not decide whether conditionals run."
+   },
+   {
+    "question": "Why use an action filter instead of only prompt instructions to limit how many credits are issued?",
+    "options": [
+     "Prompt instructions are not deterministic, so the LLM might make mistakes or be persuaded.",
+     "Action filters make the LLM faster.",
+     "Prompt instructions cannot mention actions.",
+     "Action filters remove the need for flows."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Filtering removes the action from what the LLM can see, so the rule is enforced deterministically. Prompt instructions can be ignored or overridden by an extra-convincing customer. Prompt instructions can reference actions (with @), and the action still runs a flow."
+   },
+   {
+    "question": "Which filter makes `IssueResortCredit` available to the LLM in this unit?",
+    "options": [
+     "`isCreditIssued == False` and `LifetimeValue >= 25000`",
+     "`isCreditIssued == True` or `LifetimeValue >= 25000`",
+     "`isCreditIssued == False` and `LifetimeValue >= 50000`",
+     "`LifetimeValue < 25000`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The action is available only if no credit has been issued this session and lifetime value is at least $25,000, which covers both Gold and Platinum customers. The 50000 threshold would exclude Gold members. The other options allow ineligible customers or customers who already received a credit."
+   },
+   {
+    "question": "How does the agent stop issuing additional credits after the first one in a session?",
+    "options": [
+     "A follow-up action after `creditID` sets `isCreditIssued` to True, which makes the filter hide the action.",
+     "The flow deletes the action.",
+     "The LLM is told to refuse in the prompt.",
+     "The `Credit__c` permissions are removed automatically."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The follow-up Set a variable step changes `isCreditIssued` to True. The filter requires `isCreditIssued == False`, so the action is hidden from the LLM for the rest of the session."
+   },
+   {
+    "question": "Which permissions does the agent user (EinsteinServiceAgent User) need on `Credit__c` for this unit?",
+    "options": [
+     "Read and Create object permissions, plus edit access to the Amount and Contact fields",
+     "Delete and Modify All only",
+     "No permissions, because flows ignore security",
+     "Read access on the Contact object only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit grants Read and Create on Credits through the Service Agent Permissions permission set, and field edit access to Amount and Contact. That lets the agent create the credit records."
+   },
+   {
+    "question": "What is a limitation of the `isCreditIssued` variable as built here?",
+    "options": [
+     "It resets to False every session, so a credit could be issued in each new session.",
+     "It can never be set to True.",
+     "It only works for Platinum customers.",
+     "It requires a Text data type."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Because the variable is session-scoped, each new session starts at False. In production, use a flow that checks whether the customer already received a credit for the current resort stay."
+   },
+   {
+    "question": "Which of these are true about the `isCreditIssued` variable setup? (Select all that apply.)",
+    "options": [
+     "Its data type is Boolean.",
+     "Its default value is set to False explicitly.",
+     "Agentforce would set it to False anyway if no default were specified.",
+     "Its default value must be True for the filter to work."
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "It is a Boolean with an explicit False default. Agentforce would also default a Boolean to False, but the explicit default aids readability. A True default would hide the action from the start, so it is wrong."
+   },
+   {
+    "question": "Which customers should receive the $250 credit in this unit's instructions?",
+    "options": [
+     "Gold members, with lifetime value between $25,000 and $50,000",
+     "Platinum members, with lifetime value of $50,000 or more",
+     "All customers",
+     "Customers with lifetime value below $25,000"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Platinum members (`LifetimeValue >= 50000`) get $500. Gold members, with lifetime value between $25,000 and $50,000, get $250. Customers below $25,000 are not eligible, and the filter hides the action from them."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

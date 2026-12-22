@@ -1,0 +1,176 @@
+{
+ "guide": {
+  "overview": "This unit is a short feedback form, not technical Salesforce content. It asks you to rate how much you agree or disagree with one statement: \"I feel confident in my ability to apply what I've learned in this trail to my current job or role.\" The form is hosted on Google Forms. It also shows the standard Google Forms footer links: a suspicious-form warning with a Report option, Contact form owner, and Help Forms improve. The scraped content doesn't show the answer scale, so this guide doesn't list its labels. There is nothing to configure or memorize. Revision means knowing what the statement measures and what the form's links do.",
+  "key_learnings": [
+   {
+    "heading": "Purpose of the form",
+    "points": [
+     "The form collects your feedback on a trail. The title is 'Rate Your Trail Experience'.",
+     "It is a self-assessment survey. It has no right or wrong answers and no Salesforce skills are tested.",
+     "You answer by saying how much you agree or disagree with a statement."
+    ]
+   },
+   {
+    "heading": "The statement being rated",
+    "points": [
+     "The statement is: 'I feel confident in my ability to apply what I've learned in this trail to my current job or role.'",
+     "It measures your confidence in applying the trail's learning. It does not measure recall of facts.",
+     "The statement ties the learning to your current job or role, so it asks about practical, on-the-job application.",
+     "Agreeing means you feel confident. Disagreeing means you don't yet feel confident."
+    ]
+   },
+   {
+    "heading": "Form controls shown on the page",
+    "points": [
+     "'Does this form look suspicious? Report' is a Google Forms safety prompt. You use it to report a form that looks like abuse or phishing.",
+     "'Contact form owner' lets you message the person who created the form.",
+     "'Help Forms improve' lets you send feedback about Google Forms itself. It is not feedback about the trail.",
+     "Your trail feedback goes in the form's question, not in these footer links."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Trail",
+    "definition": "A guided learning path. The form asks you to rate your experience of one."
+   },
+   {
+    "term": "Agree/disagree rating",
+    "definition": "A survey question format where you say how strongly you agree or disagree with a statement."
+   },
+   {
+    "term": "Self-assessment",
+    "definition": "A question where you judge your own confidence or ability. There is no graded correct answer."
+   },
+   {
+    "term": "Contact form owner",
+    "definition": "A Google Forms link for contacting the person who created the form."
+   },
+   {
+    "term": "Report (Google Forms)",
+    "definition": "The option for flagging a form that looks suspicious."
+   },
+   {
+    "term": "Help Forms improve",
+    "definition": "A Google Forms link for sending feedback about the Forms product."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can state the statement the form asks me to rate.",
+   "I know the form measures confidence in applying trail learning to my current job or role.",
+   "I know the question is a self-assessment with no graded correct answer.",
+   "I know what Report, Contact form owner and Help Forms improve do.",
+   "I know the form is hosted on Google Forms."
+  ],
+  "quiz": [
+   {
+    "question": "How much do you agree or disagree with the following statement? \"I feel confident in my ability to apply what I've learned in this trail to my current job or role.\" What is this statement asking you to rate?",
+    "options": [
+     "Your confidence in applying what you learned to your current job or role",
+     "How many trails you have completed",
+     "How fast you finished the trail",
+     "Your score on the trail's quizzes"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The statement is about confidence in applying the trail's learning on the job. It says nothing about completion count, speed or quiz scores."
+   },
+   {
+    "question": "What kind of question is the statement on this form?",
+    "options": [
+     "A graded knowledge check with one correct answer",
+     "A self-assessment survey item",
+     "A coding challenge",
+     "A hands-on org setup task"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The form asks for your own level of agreement. It's a survey item, so there is no graded right answer, code or org task."
+   },
+   {
+    "question": "Which part of your work does the statement link the trail's learning to?",
+    "options": [
+     "Your future certification exam",
+     "Your current job or role",
+     "Your Trailhead rank",
+     "Your friends' roles"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The statement says 'my current job or role', which makes it about practical application now."
+   },
+   {
+    "question": "If you strongly feel you can use the trail's content at work, which kind of response fits the statement?",
+    "options": [
+     "A response toward disagreement",
+     "A response toward agreement",
+     "Leaving the form without answering",
+     "Using Report"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The statement expresses confidence. Agreeing with it means you feel confident."
+   },
+   {
+    "question": "What is the 'Report' option in the form footer for?",
+    "options": [
+     "Reporting a form that looks suspicious",
+     "Submitting your trail rating",
+     "Downloading your results",
+     "Reporting a Salesforce bug"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "It sits beside 'Does this form look suspicious?', so it's for flagging a suspicious form. It doesn't submit your answers."
+   },
+   {
+    "question": "Which footer link would you use to reach the person who created the form?",
+    "options": [
+     "Report",
+     "Help Forms improve",
+     "Contact form owner",
+     "None of these"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "'Contact form owner' is the link for contacting the creator."
+   },
+   {
+    "question": "What does 'Help Forms improve' relate to?",
+    "options": [
+     "Feedback about the Google Forms product",
+     "Feedback about the trail's content",
+     "Your answer to the confidence statement",
+     "Your Salesforce org settings"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "It is a Google Forms product link. Trail feedback goes in the form's question."
+   },
+   {
+    "question": "Which statements about this unit are true?",
+    "options": [
+     "It is a feedback form about a trail experience.",
+     "It teaches Apex syntax.",
+     "It asks about confidence in applying learning to your job.",
+     "It requires a Salesforce org to complete."
+    ],
+    "correct": [
+     0,
+     2
+    ],
+    "explanation": "The unit is a feedback form and asks about confidence in applying learning to your job. It has no Apex content and needs no org."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

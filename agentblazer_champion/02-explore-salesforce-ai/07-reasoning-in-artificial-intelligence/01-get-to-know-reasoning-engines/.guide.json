@@ -1,0 +1,264 @@
+{
+ "guide": {
+  "overview": "This unit introduces reasoning engines: a type of AI that gathers information, follows logical rules, and makes decisions much as people do when solving problems. You learn the three types of reasoning these engines use (deduction, induction, abduction), four popular reasoning strategies that guide large language models (Chain-of-Thought, ReAct, Tree of Thoughts, Reasoning via Planning), and how Agentforce uses LLM reasoning to turn a plain-language request into a plan of allowed actions and a result. It closes with examples of reasoning in action and points to Atlas, the Salesforce reasoning engine, as the next topic.",
+  "key_learnings": [
+   {
+    "heading": "What a reasoning engine is",
+    "points": [
+     "A reasoning engine is a type of AI that gathers information, follows logical rules, and makes decisions, just like people do when solving problems.",
+     "Reasoning lets AI agents make complex decisions, deliver insights, and respond to the context of the moment, going beyond just chatting.",
+     "Its reasoning helps AI quickly solve problems that normally need a thinking human's perspective and awareness of context, enabling new ways of working at scale."
+    ]
+   },
+   {
+    "heading": "Three types of reasoning",
+    "points": [
+     "Deduction: starts with a general rule and applies it to a specific case. Example: all fruits have seeds, a mango is a fruit, so a mango has seeds.",
+     "Induction: looks at patterns in past experience to make a general prediction. Example: the last five meetings started late, so the next one probably will too.",
+     "Abduction: takes the best guess based on limited clues. Example: lights are off and no one answers the door, so they are probably not home."
+    ]
+   },
+   {
+    "heading": "How LLMs learn to reason: reasoning strategies",
+    "points": [
+     "Large language models (LLMs) became mainstream in late 2022. Researchers have since experimented with making them think and plan like humans.",
+     "The key tool is prompts: carefully written instructions that guide the LLM's response. When a prompt helps an LLM lay out a logical plan to solve a problem, it is called a reasoning strategy.",
+     "Chain-of-Thought (CoT): teaches the LLM to 'show its work' by breaking a tough problem into a series of smaller steps. Good for math word problems, common-sense reasoning, and logic tasks. Engineers can trace each step to see where things went wrong.",
+     "Reasoning and Acting (ReAct): combines reasoning with functional actions. It interacts, checks information, and refines answers step by step with user feedback instead of relying only on what the LLM knows. This leads to fewer hallucinations (wrong answers) and more trustworthy results.",
+     "Tree of Thoughts (ToT): explores many possible paths at each step, like brainstorming several options before choosing the best. Powerful for complex challenges such as math puzzles, creative writing, or strategic decision-making.",
+     "Reasoning via Planning (RAP): helps the LLM simulate future outcomes, predict how actions will play out, explore alternatives, and refine its plan as it goes, like a human strategist. Shines at long-term planning, logical inference, and multi-step problem-solving.",
+     "Quick memory aid: CoT = break into steps; ReAct = interact with feedback; ToT = explore multiple options; RAP = simulate future states."
+    ]
+   },
+   {
+    "heading": "How Agentforce deploys LLM reasoning",
+    "points": [
+     "Agentforce is Salesforce's agentic layer. It lets employees and customers chat with agents in plain language, and behind the scenes uses LLMs to understand, respond, and plan complex tasks like a reasoning engine.",
+     "Step 1: a user types a request, for example 'Build a webpage.'",
+     "Step 2: Agentforce sends the input to a secure LLM using a carefully designed prompt, which translates the input into a defined need the AI understands.",
+     "Step 3: once intent is clear, another prompt asks the LLM to create a plan to get it done.",
+     "Step 4: the LLM returns a step-by-step plan built only from actions an agent is allowed to use, ensuring safe and trusted behavior.",
+     "Step 5: the agent follows the steps, uses the actions in the right order, and delivers the result to the user.",
+     "This reduces users' mental effort: they say what they need, and Agentforce handles the how."
+    ]
+   },
+   {
+    "heading": "Reasoning in action",
+    "points": [
+     "Agentforce turns LLMs into real-time reasoning engines that make sense of complex scenarios, plan next steps, and take appropriate action.",
+     "Sales examples: scan the CRM, spot promising leads, and tee them up for reps.",
+     "Deals on the downswing: flag at-risk opportunities, summarize account histories, and give managers quick insights.",
+     "Overbilling issue: pull the right records, surface troubleshooting steps, and help resolve it quickly.",
+     "Closing the quarter: assess customer sentiment, predict deal trajectory, and recommend what to do today.",
+     "Agentforce acts like a semi-autonomous teammate, using LLM-powered logic and natural language.",
+     "Next topic after this unit: Atlas, the Salesforce reasoning engine."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Reasoning engine",
+    "definition": "A type of AI that gathers information, follows logical rules, and makes decisions as people do when solving problems."
+   },
+   {
+    "term": "Deduction",
+    "definition": "Reasoning that starts with a general rule and applies it to a specific case."
+   },
+   {
+    "term": "Induction",
+    "definition": "Reasoning that uses patterns in past experience to make a general prediction."
+   },
+   {
+    "term": "Abduction",
+    "definition": "Reasoning that makes the best guess from limited clues."
+   },
+   {
+    "term": "Large language model (LLM)",
+    "definition": "An AI model that understands and generates language; became mainstream in late 2022."
+   },
+   {
+    "term": "Prompt",
+    "definition": "Carefully written instructions that guide an LLM's response."
+   },
+   {
+    "term": "Reasoning strategy",
+    "definition": "A prompt approach that helps an LLM lay out a logical plan to solve a problem."
+   },
+   {
+    "term": "Chain-of-Thought (CoT)",
+    "definition": "Strategy that breaks a hard problem into smaller steps so the LLM 'shows its work'."
+   },
+   {
+    "term": "Reasoning and Acting (ReAct)",
+    "definition": "Strategy combining reasoning with actions, checking information and refining answers with feedback to reduce hallucinations."
+   },
+   {
+    "term": "Tree of Thoughts (ToT)",
+    "definition": "Strategy that explores many possible paths at each step before choosing the best."
+   },
+   {
+    "term": "Reasoning via Planning (RAP)",
+    "definition": "Strategy that simulates future outcomes and refines a plan as it goes."
+   },
+   {
+    "term": "Hallucination",
+    "definition": "A wrong answer produced by an AI model."
+   },
+   {
+    "term": "Agentforce",
+    "definition": "Salesforce's agentic layer that uses LLMs to understand requests, plan tasks, and take actions through agents."
+   },
+   {
+    "term": "Atlas",
+    "definition": "The Salesforce reasoning engine, covered in the next topic."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define a reasoning engine.",
+   "I can name and give an example of deduction, induction, and abduction.",
+   "I can explain what a prompt and a reasoning strategy are.",
+   "I can describe CoT, ReAct, ToT, and RAP and when each helps.",
+   "I can walk through the five steps of how Agentforce handles a request.",
+   "I know the plan uses only actions an agent is allowed to use.",
+   "I can give examples of Agentforce reasoning in sales and service scenarios.",
+   "I know Atlas is the Salesforce reasoning engine covered next."
+  ],
+  "quiz": [
+   {
+    "question": "How does the process of ReAct improve an AI’s output?",
+    "options": [
+     "It gives the AI a hypothetical job or role that can help narrow the scope of its answers.",
+     "It reduces \"hallucinations\" by interacting and using feedback to check its answers.",
+     "It reduces the time for an AI to answer complex reasoning questions.",
+     "It simulates future states that might be relevant to an AI’s prompt response."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "ReAct combines reasoning with actions: it interacts, checks information, and refines answers with feedback, leading to fewer hallucinations. Assigning a role is not ReAct, speed is not its stated benefit, and simulating future states describes RAP."
+   },
+   {
+    "question": "What does a reasoning engine do to get the best responses from a user’s input?",
+    "options": [
+     "The agent translates the input into a detailed prompt, uses that prompt to create executable steps, and then follows those steps.",
+     "The agent compares the input with average user inputs that contain the same keywords.",
+     "It evaluates the input for potential optimizations and suggests alternative request phrasing.",
+     "Agents hand off the request to multiple sub-agents, and synthesize a response from the best outputs of each one."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In Agentforce, the input goes to an LLM via a prompt that defines the need, another prompt creates a step-by-step plan from allowed actions, and the agent follows it. Keyword comparison, rephrasing suggestions, and sub-agent synthesis are not described."
+   },
+   {
+    "question": "Which type of reasoning is shown by: 'The last five meetings started late, so the next one will probably start late too'?",
+    "options": [
+     "Deduction",
+     "Induction",
+     "Abduction",
+     "Planning"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Induction uses patterns in past experience to make a general prediction. Deduction applies a general rule to a specific case; abduction makes a best guess from limited clues."
+   },
+   {
+    "question": "Which type of reasoning is shown by: 'The lights are off and no one answers the door, so they're probably not home'?",
+    "options": [
+     "Deduction",
+     "Induction",
+     "Abduction",
+     "Chain-of-Thought"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Abduction is the best guess based on limited clues. Chain-of-Thought is an LLM strategy, not one of the three reasoning types."
+   },
+   {
+    "question": "Which strategy breaks a tough problem into a series of smaller steps and lets engineers trace each step to find errors?",
+    "options": [
+     "Chain-of-Thought (CoT)",
+     "Tree of Thoughts (ToT)",
+     "Reasoning via Planning (RAP)",
+     "ReAct"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "CoT teaches the LLM to 'show its work' step by step, so each step can be traced. ToT explores multiple paths, RAP simulates future outcomes, and ReAct interacts with feedback."
+   },
+   {
+    "question": "Which strategy explores many possible paths at each step, like brainstorming options before choosing the best?",
+    "options": [
+     "Chain-of-Thought (CoT)",
+     "Tree of Thoughts (ToT)",
+     "Reasoning via Planning (RAP)",
+     "ReAct"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Tree of Thoughts evaluates multiple paths rather than a single plan, which suits math puzzles, creative writing, and strategic decisions."
+   },
+   {
+    "question": "Which strategy helps an LLM simulate future outcomes and refine its plan, making it well suited to long-term, multi-step planning?",
+    "options": [
+     "Reasoning via Planning (RAP)",
+     "Chain-of-Thought (CoT)",
+     "Tree of Thoughts (ToT)",
+     "Deduction"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "RAP predicts how actions will play out and explores alternatives like a human strategist. Deduction is a type of reasoning, not an LLM strategy."
+   },
+   {
+    "question": "In Agentforce, what limits the actions that appear in the plan the LLM creates?",
+    "options": [
+     "Only actions that an agent is allowed to use",
+     "Any action the LLM can imagine",
+     "Only actions the user lists in the request",
+     "Only actions from previous conversations"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The plan is built only from actions an agent is allowed to use, ensuring safe and trusted behavior."
+   },
+   {
+    "question": "Which are the three types of reasoning reasoning engines typically use? (Select all that apply.)",
+    "options": [
+     "Deduction",
+     "Induction",
+     "Abduction",
+     "Reduction"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Reasoning engines typically use deduction, induction, and abduction. Reduction is not one of them."
+   },
+   {
+    "question": "What is a reasoning strategy?",
+    "options": [
+     "A prompt that helps an LLM lay out a logical plan to solve a problem",
+     "A hardware upgrade that speeds up an LLM",
+     "A Salesforce report type",
+     "A rule that blocks an LLM from answering"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Prompts are carefully written instructions guiding an LLM's response; when they lay out a logical plan, that is a reasoning strategy."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

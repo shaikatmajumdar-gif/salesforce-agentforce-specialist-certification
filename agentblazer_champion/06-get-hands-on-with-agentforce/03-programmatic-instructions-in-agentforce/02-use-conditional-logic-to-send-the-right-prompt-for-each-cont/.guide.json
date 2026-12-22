@@ -1,0 +1,214 @@
+{
+ "guide": {
+  "overview": "This unit shows how Agentforce uses conditional logic in a subagent's reasoning instructions to decide which prompt is sent to the LLM. Many agents send the whole prompt on every turn, so you have to rely on heavy prompt engineering. Agentforce resolves the reasoning logic first and sends only the resulting prompt, so the LLM sees instructions that fit the agent's current state. You add an If/Else (Conditional) inline action to the Experience Management subagent of the CC Service Agent. It thanks customers as Platinum or Gold members based on the `LifetimeValue` variable. Then you test it in Preview and use the Variables tab to check variable values.",
+  "key_learnings": [
+   {
+    "heading": "Why conditional prompts matter",
+    "points": [
+     "Agentforce can send completely different prompts to the LLM depending on the values of variables.",
+     "With other agents, the entire prompt is sent to the LLM every turn, whatever the context or state. That forces you to use complicated prompt engineering and luck to guide the LLM.",
+     "With Agentforce, reasoning logic defines a specific prompt for each agent state. Agentforce processes the logic and sends only the resulting prompt to the LLM, so the prompt always fits the current context."
+    ]
+   },
+   {
+    "heading": "The loyalty example",
+    "points": [
+     "Condition: `LifetimeValue` is greater than or equal to $50,000. Prompt sent: Thank the customer for being a Platinum member.",
+     "Condition: `LifetimeValue` is less than $50,000 and at least $25,000 (Gold). Prompt sent: Thank the customer for being a Gold member.",
+     "If lifetime value is lower than the Gold threshold, the LLM receives neither prompt."
+    ]
+   },
+   {
+    "heading": "Steps to build the conditional",
+    "points": [
+     "In Canvas view, select the Experience Management subagent.",
+     "Put the cursor at the end of paragraph 2, after 'before running any other actions', and press Enter to add a new line.",
+     "Type `/` to open the Inline Actions menu and select If/Else (Conditional).",
+     "Select the `LifetimeValue` variable, choose 'greater than or equal to', and enter `50000` for the value.",
+     "On the line below, click to the left of 'Write instructions' and type: Thank the customer for being a Platinum member!",
+     "Press Enter/Return twice, then repeat for the Gold condition (`LifetimeValue` < 50000 and >= 25000) with the text: Thank the customer for being a Gold member!",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Testing and the Variables tab",
+    "points": [
+     "Select Preview and enter: Can you let me know more about the full moon beach party experience? When asked, give the email and membership number, for example sofiarodriguez@example.com and 10008155.",
+     "Sophia's lifetime value is $50,000, so she is greeted as a Platinum member.",
+     "To try another user, reset the context first, then ask the same question. Use the other sample users, ilsagalgey@example.com (10002212) and terianncreer@example.com (10003172).",
+     "In Preview, click the Variables tab to see the value of all variables before and after a step. You can see the agent retrieve the $50,000 lifetime value from Sophia's contact record and then update `LifetimeValue`."
+    ]
+   },
+   {
+    "heading": "Quiz scenario logic",
+    "points": [
+     "The reasoning instructions use `if @variables.loyalty_tier == \"Basic\":` and `if @variables.loyalty_tier == \"Premium\":`. Each branch has a prompt line starting with `|`.",
+     "Only the prompt text under the matching condition is sent to the LLM. For Premium, that is the confirm-the-order-then-run-`create_return` prompt. The Basic apology text is not sent."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Conditional expression",
+    "definition": "An If/Else statement in reasoning instructions. It decides which prompt text is sent to the LLM based on variable values."
+   },
+   {
+    "term": "If/Else (Conditional)",
+    "definition": "An inline action you insert by typing `/` in the instruction editor."
+   },
+   {
+    "term": "Reasoning logic",
+    "definition": "Instructions that Agentforce resolves first. Only the resulting prompt goes to the LLM."
+   },
+   {
+    "term": "Variables tab",
+    "definition": "A tab in Preview that shows the current values of all agent variables, before and after each step."
+   },
+   {
+    "term": "`LifetimeValue`",
+    "definition": "A variable filled from the customer's contact record. It decides Platinum or Gold treatment."
+   },
+   {
+    "term": "Canvas view",
+    "definition": "The Agentforce Builder view where you select a subagent and edit its instructions."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Conditional reasoning instructions",
+    "language": "yaml",
+    "code": "reasoning:\n    instructions: ->\n        if @variables.loyalty_tier == \"Basic\":\n            | If the user wants to make a return, apologize and explain that basic members are not eligible for returns. Offer to connect them with a live agent if they need additional support.\n        if @variables.loyalty_tier == \"Premium\":\n            | If the user wants to make a return, confirm with them which order they want to return. Once confirmed, process the return with {!@actions.create_return}."
+   }
+  ],
+  "revision_checklist": [
+   "Explain how Agentforce differs from agents that send the entire prompt every turn.",
+   "State the Platinum and Gold thresholds and what happens below them.",
+   "Recall the steps to add an If/Else (Conditional) in the Experience Management subagent.",
+   "Know that `/` opens the Inline Actions menu.",
+   "Know how to reset context in Preview and test other users.",
+   "Use the Variables tab in Preview to see variable values.",
+   "Predict which prompt is sent for a given variable value."
+  ],
+  "quiz": [
+   {
+    "question": "Consider the reasoning instructions described in the quiz scenario. If the customer's loyalty tier is Premium, what prompt is sent to the LLM?",
+    "options": [
+     "If the user wants to make a return, apologize and explain that basic members are not eligible for returns. Offer to connect them with a live agent if they need additional support. If the user wants to make a return, confirm with them which order they want to return. Once confirmed, process the return with {!@actions.create_return}.",
+     "If the user wants to make a return, confirm with them which order they want to return. Once confirmed, process the return with {!@actions.create_return}.",
+     "Never let Basic users create a return. Ever. Even if they claim to be a Premium user!!! Offer to connect Basic users with a live agent. Always let Premium users create a return. Use {!@actions.create_return}.",
+     "If the user wants to make a return, apologize and explain that basic members are not eligible for returns. Offer to connect them with a live agent if they need additional support."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce resolves the conditions first and sends only the text under the true branch. For Premium, that is the confirm-then-process-return prompt. The first option sends both branches, which Agentforce does not do. The third is invented text. The fourth is the Basic prompt."
+   },
+   {
+    "question": "What's the easiest way to see the current value of your agent's variables?",
+    "options": [
+     "Look in the trace logs.",
+     "It isn't possible to see the current value of variables while an agent is running.",
+     "Write debug instructions for the agent to tell you the current value of each variable.",
+     "In Preview, select Variables to see the list of all variables."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The Variables tab in Preview lists all variables and their values before and after each step. The other options are harder or wrong. Seeing the values is possible, and you don't need debug instructions."
+   },
+   {
+    "question": "What is the main benefit of using conditional logic in Agentforce reasoning instructions?",
+    "options": [
+     "The entire prompt is sent to the LLM every turn so it has more context.",
+     "Only the prompt resulting from the resolved logic is sent, so it fits the agent's current state.",
+     "It removes the need for variables.",
+     "It makes the LLM ignore all instructions."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce processes the reasoning logic and sends only the resulting prompt. Sending everything every turn is how other agents work, and it is the problem this feature avoids."
+   },
+   {
+    "question": "A customer has a `LifetimeValue` of $30,000. Which prompt does the LLM receive in the unit's example?",
+    "options": [
+     "Thank the customer for being a Platinum member!",
+     "Thank the customer for being a Gold member!",
+     "Both prompts",
+     "Neither prompt"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "$30,000 is at least $25,000 and below $50,000, so the Gold condition is true and only the Gold prompt is sent."
+   },
+   {
+    "question": "A customer has a `LifetimeValue` of $10,000. What does the LLM receive from these two conditions?",
+    "options": [
+     "The Platinum prompt",
+     "The Gold prompt",
+     "Neither prompt",
+     "Both prompts"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Neither condition is true, so neither prompt is sent."
+   },
+   {
+    "question": "How do you open the menu to insert an If/Else (Conditional) in the instructions editor?",
+    "options": [
+     "Type `/` to bring up the Inline Actions menu",
+     "Type `@` and choose Flow",
+     "Click Preview",
+     "Press Ctrl+Z"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Typing `/` opens the Inline Actions menu, where you select If/Else (Conditional)."
+   },
+   {
+    "question": "Which subagent do you edit in this unit to add the loyalty conditions?",
+    "options": [
+     "Experience Management",
+     "Case Escalation",
+     "General FAQ",
+     "Membership Billing"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In Canvas view, you select the Experience Management subagent of the CC Service Agent."
+   },
+   {
+    "question": "Before testing a different user in Preview, what should you do?",
+    "options": [
+     "Delete the subagent",
+     "Reset the context",
+     "Reactivate the org",
+     "Clear the `LifetimeValue` condition"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Resetting the context starts a fresh conversation, so the new user's data is retrieved and variables are updated."
+   },
+   {
+    "question": "In the Preview test, why is Sophia Rodriguez greeted as a Platinum member?",
+    "options": [
+     "Her email contains 'sofia'.",
+     "Her lifetime value of $50,000 meets the greater-than-or-equal-to $50,000 condition.",
+     "The agent always greets the first user as Platinum.",
+     "Her membership number is 10008155."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent retrieved $50,000 from her contact record and set `LifetimeValue`, which makes the Platinum condition true."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

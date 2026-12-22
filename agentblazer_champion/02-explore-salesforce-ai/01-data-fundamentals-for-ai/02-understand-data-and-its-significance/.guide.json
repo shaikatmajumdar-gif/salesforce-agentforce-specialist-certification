@@ -1,0 +1,266 @@
+{
+ "guide": {
+  "overview": "This unit introduces the basics of data for AI. It covers how data is classified (structured, unstructured, semi-structured), the formats data comes in (tabular, text, image, geospatial, time-series), and the quantitative vs. qualitative split. It also covers where data comes from (internal, external, public), how it is collected, labeled and cleaned, and why data quality matters for AI training, bias, generalization, trust and governance. Poor, incomplete, outdated or erroneous data leads to inaccurate or biased decisions and AI results.",
+  "key_learnings": [
+   {
+    "heading": "Data classification",
+    "points": [
+     "Data falls into three main categories: structured, unstructured and semi-structured.",
+     "Structured data has a well-defined format and is easily searchable and analyzable. Examples are spreadsheets and databases.",
+     "Unstructured data has no specific format. It includes text, documents, images, audio recordings and videos. It is harder to analyze but gives valuable insight into customer behavior and market trends. Examples are social media posts, customer reviews, and emails or Slack posts.",
+     "Semi-structured data mixes structured and unstructured elements, with some defined structure. Examples are XML and JSON files."
+    ]
+   },
+   {
+    "heading": "Data formats",
+    "points": [
+     "Tabular data is structured data in rows and columns, like a spreadsheet.",
+     "Text data is unstructured data in text documents, such as emails or reports.",
+     "Image data is visual information such as brand logos, charts and infographics.",
+     "Geospatial data covers geographic coordinates and shapes such as country maps, and describes the Earth's surface.",
+     "Time-series data holds information over a period of time, such as daily stock prices over the past year.",
+     "Audio and video are also data formats named in the learning objectives, and they count as unstructured data."
+    ]
+   },
+   {
+    "heading": "Types of data: quantitative vs. qualitative",
+    "points": [
+     "Quantitative data is numerical and can be measured and analyzed statistically. Examples are sales figures, customer counts by location and website traffic.",
+     "Qualitative data is non-numerical, such as text, images and videos. It is often harder to analyze but gives insight into preferences and opinions. Examples are customer reviews, social media posts and survey responses.",
+     "Both types matter in data analytics. Categorizing data helps organizations choose the right analysis approach."
+    ]
+   },
+   {
+    "heading": "Data sources",
+    "points": [
+     "Internal sources are generated within the organization, such as sales data and customer data.",
+     "External sources come from outside the organization, such as market research and social media data.",
+     "Public datasets are freely available for analysis and research."
+    ]
+   },
+   {
+    "heading": "Collection, labeling and cleaning",
+    "points": [
+     "Data collection is gathering data from various sources.",
+     "Data labeling assigns tags or labels, such as age groups or product categories, so data is easier to search and analyze.",
+     "Data cleaning removes or corrects errors and inconsistencies to improve quality and accuracy. It includes removing duplicates, correcting spelling errors and filling in missing data.",
+     "Collection techniques are surveys (a set of questions to a group, online or in person), interviews (one-on-one, more detailed but time-consuming), observation (watching and listening to people or events) and web scraping (software tools that collect data from websites, such as on competitors, trends and reviews).",
+     "Exploratory data analysis (EDA) is usually the first step in a data project. It aims to learn general patterns and key characteristics of the data."
+    ]
+   },
+   {
+    "heading": "Importance of data quality in AI",
+    "points": [
+     "Good data is current, accurate, complete and representative of the population being studied. Incomplete, outdated or erroneous data leads to inaccurate or biased results and poor decisions.",
+     "Training and performance: the quality of training data directly affects model performance and the reliability of predictions.",
+     "Accuracy and bias: biased or inaccurate data produces biased outcomes that can reinforce inequality, so quality supports fairness.",
+     "Generalization and robustness: diverse, relevant data helps models handle new, unfamiliar situations.",
+     "Trust and transparency: quality assurance and transparent data practices build confidence and accountability.",
+     "Data governance and compliance: data must meet privacy, security and legal standards.",
+     "High data quality needs a robust data lifecycle that focuses on diversity, representativeness and bias. The lifecycle stages are collection, storage, processing, analysis, sharing, retention and disposal. Quality matters at every stage."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Structured data",
+    "definition": "Data with a well-defined format that is easy to search and analyze, such as spreadsheets and databases."
+   },
+   {
+    "term": "Unstructured data",
+    "definition": "Data with no specific format, such as text, documents, images, audio and video."
+   },
+   {
+    "term": "Semi-structured data",
+    "definition": "Data with some defined structure plus unstructured elements, such as XML or JSON."
+   },
+   {
+    "term": "Tabular data",
+    "definition": "Structured data organized in rows and columns."
+   },
+   {
+    "term": "Geospatial data",
+    "definition": "Data on geographic coordinates and shapes, such as maps."
+   },
+   {
+    "term": "Time-series data",
+    "definition": "Data that captures information over a period of time, such as daily stock prices."
+   },
+   {
+    "term": "Quantitative data",
+    "definition": "Numerical data that can be measured and analyzed statistically."
+   },
+   {
+    "term": "Qualitative data",
+    "definition": "Non-numerical data such as text, images and videos that shows opinions and preferences."
+   },
+   {
+    "term": "Data labeling",
+    "definition": "Assigning tags or labels to data so it is easier to search and analyze."
+   },
+   {
+    "term": "Data cleaning",
+    "definition": "Removing or correcting errors and inconsistencies in data to improve quality and accuracy."
+   },
+   {
+    "term": "Web scraping",
+    "definition": "Using software tools to collect data from websites."
+   },
+   {
+    "term": "Exploratory data analysis (EDA)",
+    "definition": "Usually the first step in a data project, used to learn general patterns and key characteristics of the data."
+   },
+   {
+    "term": "Data lifecycle",
+    "definition": "The stages of data: collection, storage, processing, analysis, sharing, retention and disposal."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name and describe structured, unstructured and semi-structured data with examples.",
+   "I can list the data formats: tabular, text, image, geospatial, time-series (plus audio and video).",
+   "I can distinguish quantitative from qualitative data.",
+   "I can tell internal, external and public data sources apart.",
+   "I can define data collection, labeling and cleaning.",
+   "I can describe surveys, interviews, observation and web scraping.",
+   "I know EDA is usually the first step in a data project.",
+   "I can explain how data quality affects AI training, bias, generalization, trust and compliance.",
+   "I can list the data lifecycle stages."
+  ],
+  "quiz": [
+   {
+    "question": "What are the three main classifications of data?",
+    "options": [
+     "Numerical, categorical, and time-series",
+     "Structured, unstructured, and semi-structured",
+     "Quantitative, qualitative, and mixed",
+     "Tabular, image, and text"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data is classified as structured, unstructured or semi-structured. Quantitative/qualitative is a classification by type, and tabular, image, text and time-series are formats."
+   },
+   {
+    "question": "True or false: Data cleaning is the process of removing or correcting errors and inconsistencies in the data to improve its quality and accuracy.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "This is the definition of data cleaning. It includes removing duplicates, correcting spelling errors and filling in missing data."
+   },
+   {
+    "question": "Which of the following is an example of semi-structured data?",
+    "options": [
+     "A spreadsheet",
+     "A JSON file",
+     "A video recording",
+     "A relational database table"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "JSON and XML files have some defined structure but can contain unstructured elements. Spreadsheets and database tables are structured, and video is unstructured."
+   },
+   {
+    "question": "Which are examples of quantitative data?",
+    "options": [
+     "Sales figures",
+     "Website traffic",
+     "Customer reviews",
+     "Survey comments"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Sales figures and website traffic are numerical and can be analyzed statistically. Reviews and survey comments are non-numerical, so they are qualitative."
+   },
+   {
+    "question": "Which data format holds information over a period of time, such as daily stock prices over the past year?",
+    "options": [
+     "Geospatial data",
+     "Tabular data",
+     "Time-series data",
+     "Image data"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Time-series data captures information across time. Geospatial data is about geographic location and shape."
+   },
+   {
+    "question": "A company uses its own sales data and customer records for analysis. What kind of data source is this?",
+    "options": [
+     "External",
+     "Public dataset",
+     "Internal",
+     "Web scraped"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Internal sources are generated within the organization, such as sales and customer data. External data comes from outside, such as market research."
+   },
+   {
+    "question": "Which collection technique uses software tools to gather data on competitors, market trends and customer reviews from websites?",
+    "options": [
+     "Surveys",
+     "Interviews",
+     "Observation",
+     "Web scraping"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Web scraping collects data from websites with software tools. Surveys use question sets, interviews are one-on-one, and observation means watching and listening."
+   },
+   {
+    "question": "Why can biased or inaccurate training data be a problem for AI?",
+    "options": [
+     "It makes models run faster",
+     "It can lead to biased outcomes that reinforce inequalities",
+     "It removes the need for data governance",
+     "It only affects data storage costs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Biased or inaccurate data leads to biased outcomes and can perpetuate unfair practices. Data quality supports fairness."
+   },
+   {
+    "question": "Which is usually the first step in a data project, aimed at learning general patterns and key characteristics of the data?",
+    "options": [
+     "Data disposal",
+     "Exploratory data analysis (EDA)",
+     "Model deployment",
+     "Data sharing"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "EDA is usually the first step. It helps you understand patterns and characteristics before further work."
+   },
+   {
+    "question": "Which are stages of the data lifecycle?",
+    "options": [
+     "Collection",
+     "Retention and disposal",
+     "Sharing",
+     "Monetization"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The lifecycle is collection, storage, processing, analysis, sharing, retention and disposal. Monetization is not listed."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

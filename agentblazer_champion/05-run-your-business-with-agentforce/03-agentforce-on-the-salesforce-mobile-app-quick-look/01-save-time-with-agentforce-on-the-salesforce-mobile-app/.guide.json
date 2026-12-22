@@ -1,0 +1,201 @@
+{
+ "guide": {
+  "overview": "This unit explains how to use Agentforce in the Salesforce mobile app. Once your admin has enabled Agentforce and set up an agent in your org, you need no extra mobile setup. All Agentforce features are available in the mobile app by default. The unit covers the ways to reach Agentforce on a phone: the Ask Agentforce box and microphone in the app, iOS Shortcuts, iOS widgets, the Control Center and lock screen, and Siri. It also gives two example uses: summarizing an account and its opportunities, and updating a record field by voice.",
+  "key_learnings": [
+   {
+    "heading": "Setup for mobile",
+    "points": [
+     "The admin completes the normal Agentforce setup first: enabling Agentforce and setting up an agent in the org.",
+     "After that, you need no additional steps to use Agentforce on the Salesforce mobile app.",
+     "All the features and functions of Agentforce are available by default in the Salesforce mobile app.",
+     "Mobile works natively, with no extra development time."
+    ]
+   },
+   {
+    "heading": "Access points in the mobile app",
+    "points": [
+     "Open the Salesforce mobile app. An Ask Agentforce box appears at the bottom of the screen automatically.",
+     "Type a question or request in the Ask Agentforce box.",
+     "To use voice, tap the microphone icon. Give the app access to speech recognition and the microphone if you haven't already.",
+     "Opt in to using Agentforce, and you're ready to go."
+    ]
+   },
+   {
+    "heading": "Access points on iOS devices",
+    "points": [
+     "Shortcuts: The Shortcuts app includes the actions Open Agentforce and Talk to Agentforce. Tapping the shortcut opens the Salesforce mobile app at the Agentforce interface.",
+     "Widgets: A widget lets you reach Agentforce without opening the Salesforce mobile app. To add one, touch and hold the home screen until the apps jiggle, tap Edit, tap Add Widget, search for Salesforce, select the Agentforce widget, and tap Add Widget.",
+     "With the widget, tap the microphone or keyboard to start using Agentforce right away.",
+     "Control Center and lock screen: You can add the shortcut to Control Center and reach your CRM data with one tap from the lock screen.",
+     "In iOS 18 and later, long-tap the home screen to customize it, for example replacing the flashlight control with the Agentforce one.",
+     "Siri: Say 'Hey Siri, Ask Agentforce' to open Agentforce by voice."
+    ]
+   },
+   {
+    "heading": "Agentforce in action",
+    "points": [
+     "Out-of-the-box actions are ready to use when you have a default agent set up.",
+     "Example 1, account summary: before a meeting with an unfamiliar account, tap the microphone and say 'Summarize the Acme account and its opportunities'. Agentforce gives you a rundown.",
+     "Example 2, record update: on an account record with a wrong mailing ZIP code, use the microphone and say 'Update the ZIP code to 12345'. Agentforce asks you to confirm the update is correct. If it is, ask Agentforce to save the updated record.",
+     "Watch for updates to out-of-the-box topics and actions in Agentforce. They work seamlessly on the mobile app.",
+     "Resources: Salesforce Help 'Design and Implement Agents' and the Salesforce Release Notes."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Ask Agentforce box",
+    "definition": "The input at the bottom of the Salesforce mobile app screen where you type or speak requests to Agentforce."
+   },
+   {
+    "term": "Agentforce widget",
+    "definition": "An iOS home screen widget that gives quick access to Agentforce, by microphone or keyboard, without opening the Salesforce mobile app."
+   },
+   {
+    "term": "Shortcut actions",
+    "definition": "The iOS Shortcuts app actions Open Agentforce and Talk to Agentforce, which open the Salesforce mobile app at the Agentforce interface."
+   },
+   {
+    "term": "Hey Siri, Ask Agentforce",
+    "definition": "The voice command that opens Agentforce through Siri on iOS."
+   },
+   {
+    "term": "Default agent",
+    "definition": "The agent set up in the org that provides the out-of-the-box topics and actions you use on mobile."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I know no extra mobile setup is needed once the admin has set up Agentforce and an agent.",
+   "I can find the Ask Agentforce box and the microphone in the mobile app.",
+   "I know that voice needs access to speech recognition and the microphone.",
+   "I can name the iOS access points: Shortcuts, widget, Control Center and lock screen, and Siri.",
+   "I can list the steps to add the Agentforce widget.",
+   "I remember the Siri phrase 'Hey Siri, Ask Agentforce'.",
+   "I can describe the account summary and ZIP code update examples, including the confirm-then-save step."
+  ],
+  "quiz": [
+   {
+    "question": "What additional steps do you need to take so that Agentforce works on the Salesforce mobile app?",
+    "options": [
+     "Use the Mobile Setup in Agentforce page in Salesforce Setup.",
+     "Nothing. It’s all done for you when you set up Agentforce.",
+     "Install the Agentforce in Mobile AgentExchange Package.",
+     "Use Apex to set up Agentforce on your mobile device."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Once Agentforce and an agent are set up in the org, all features are available in the Salesforce mobile app by default. The other options describe a page, a package, and Apex work that the unit never mentions."
+   },
+   {
+    "question": "How can you turn on voice controls in Agentforce on your iOS device?",
+    "options": [
+     "Enable the Bluetooth setting on your device.",
+     "Attach an external microphone.",
+     "Give access to speech recognition and your microphone.",
+     "Enable the microphone setting in your org on your desktop."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "When you tap the microphone icon, you give the app access to speech recognition and the microphone. Bluetooth, an external microphone, and an org setting on desktop aren't required."
+   },
+   {
+    "question": "Which phrase opens Agentforce using Siri?",
+    "options": [
+     "Hey Siri, Open Salesforce",
+     "Hey Siri, Ask Agentforce",
+     "Hey Siri, Start Agent",
+     "Hey Siri, Talk to CRM"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit names 'Hey Siri, Ask Agentforce' as the command that opens Agentforce."
+   },
+   {
+    "question": "Which iOS Shortcuts app actions are available for Agentforce?",
+    "options": [
+     "Open Agentforce",
+     "Talk to Agentforce",
+     "Delete Agentforce",
+     "Install Agentforce"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The Shortcuts app includes Open Agentforce and Talk to Agentforce. There are no delete or install actions."
+   },
+   {
+    "question": "What is an advantage of the Agentforce widget on iOS?",
+    "options": [
+     "It lets you reach Agentforce without opening the Salesforce mobile app.",
+     "It replaces the need for an admin to set up an agent.",
+     "It works only on desktop.",
+     "It disables the Ask Agentforce box."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The widget gives quick access to Agentforce from the home screen, where you tap the microphone or keyboard. It doesn't replace admin setup."
+   },
+   {
+    "question": "In what order do you add the Agentforce widget to an iOS home screen?",
+    "options": [
+     "Touch and hold the home screen, tap Edit, tap Add Widget, search for Salesforce, select the Agentforce widget, tap Add Widget",
+     "Open Setup, search for Widgets, enable Agentforce",
+     "Tap the microphone, then say 'Add widget'",
+     "Install a package, then restart the device"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit lists these exact steps: touch and hold until the apps jiggle, tap Edit, tap Add Widget, search for Salesforce, select the Agentforce widget, and tap Add Widget."
+   },
+   {
+    "question": "You ask Agentforce to 'Update the ZIP code to 12345' on an account record. What happens next?",
+    "options": [
+     "The record is saved automatically with no confirmation.",
+     "Agentforce asks if the update is correct, and you then ask it to save the record.",
+     "The request is rejected because voice cannot update records.",
+     "You must open the desktop site to finish the update."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "After the update, Agentforce asks you to confirm it. If it's correct, you ask Agentforce to save the updated record."
+   },
+   {
+    "question": "Where do you see the Ask Agentforce box in the Salesforce mobile app?",
+    "options": [
+     "At the bottom of the screen",
+     "Only in Setup",
+     "Only in the lock screen",
+     "In the Shortcuts app"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "When you open the Salesforce mobile app, an easy way to interact with Agentforce appears automatically at the bottom of the screen."
+   },
+   {
+    "question": "Which of these are example out-of-the-box uses shown for Agentforce on mobile?",
+    "options": [
+     "Summarizing an account and its opportunities",
+     "Updating a field such as the mailing ZIP code on an account",
+     "Building a new Apex class",
+     "Deploying a package to production"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit shows summarizing the Acme account and its opportunities, and updating the ZIP code. Apex and deployment aren't mentioned."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,230 @@
+{
+ "guide": {
+  "overview": "This unit puts you in the role of a Coral Cloud Resort front-desk employee who must resolve an urgent guest problem. Lucy Todd's room has been flooded by an overflowing bathtub in the room above. Using the Guest Agent (an Agentforce employee agent) in the Employee Agent panel, you look up her reservation, check whether the Presidential Suite is available for her remaining 4 nights, move her to it, verify the change on the Reservation record, and generate a confirmation email. You complete the work in your own Agentforce Playground and earn 500 points by passing the Hands On Challenge.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and scenario",
+    "points": [
+     "After this unit you can use an employee agent to view guest reservations and to upgrade a guest to a new room.",
+     "Scenario: Ruth, head of housekeeping, reports that Ms. Lucy Todd came back from breakfast to a soaking wet floor and water dripping from the bathroom ceiling. Maintenance said the guest in the room above fell asleep while filling his bathtub and it overflowed.",
+     "Ms. Todd needs a new room immediately for the remaining 4 days of her stay, and an upgrade is preferred if possible. You check the Presidential Suite, the fanciest room at the resort."
+    ]
+   },
+   {
+    "heading": "Setting up the Guest Agent",
+    "points": [
+     "Make sure you are in the Coral Cloud Resort app.",
+     "Refresh your browser so your agents are active, then open the Employee Agent panel.",
+     "Click the arrow next to the agent name to expand the Select Agent menu, which lists the Coral Cloud Employee Agents you can access.",
+     "Guest Agent should be selected already. If not, select Guest Agent and click Select.",
+     "If the agent name keeps pulsing with a spinning loading icon, refresh the browser. If you see the error 'Something went wrong, refresh and try again', check that Einstein is toggled On.",
+     "If you see a message starting 'You're about to use Agentforce...', scroll to the bottom and click Got It.",
+     "If you get an error message when prompting, make sure Guest Agent is the selected agent."
+    ]
+   },
+   {
+    "heading": "Viewing the reservation and upgrading the room",
+    "points": [
+     "Prompt: 'Show me Lucy Todd's reservation.' The agent returns her reservation details.",
+     "Click her Reservation Record Number, R-00000016, to open the Reservation Details page.",
+     "Prompt: 'Is the Presidential Suite available for the next 4 nights?' The agent says it is available, gives room details, and asks whether to book it.",
+     "Prompt: 'Please move Lucy Todd from her current room to the Presidential Suite.' The agent confirms she was successfully moved.",
+     "To verify, close the Guest Agent panel, open the Reservations tab, and in the Recently Viewed list view click R-00000016. The refreshed record shows the Room Type changed to the Presidential Suite."
+    ]
+   },
+   {
+    "heading": "Generating a confirmation email",
+    "points": [
+     "Reopen the Employee Agent panel if needed and confirm Guest Agent is still selected.",
+     "Prompt: 'Please generate an email letting Lucy know that her reservation has been upgraded to the Presidential Suite. Include the dates of her reservation in the email.'",
+     "The email may take a minute to populate. Review that it contains the reservation change details.",
+     "Do not send the email in this module. It is a test environment and sending may cause an error, but the error does not prevent you from passing the Hands On Challenge."
+    ]
+   },
+   {
+    "heading": "Playground and challenge",
+    "points": [
+     "This badge requires a new custom Agentforce Playground with limited life. If the org expires before you finish all units, you lose your work and must start over.",
+     "Click Check Challenge to earn 500 points after completing the steps.",
+     "Estimated time for this unit is about 10 minutes."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Guest Agent",
+    "definition": "A Coral Cloud employee agent used to view guest reservations, check room availability, move guests to new rooms, and draft emails."
+   },
+   {
+    "term": "Employee Agent panel",
+    "definition": "The Agentforce conversation window in the Coral Cloud Resort app where you select an agent and type prompts."
+   },
+   {
+    "term": "Select Agent menu",
+    "definition": "The menu, opened by the arrow next to the agent name, that lists the Coral Cloud Employee Agents you have access to."
+   },
+   {
+    "term": "Reservation Record Number",
+    "definition": "The identifier of a reservation record; Lucy Todd's is R-00000016."
+   },
+   {
+    "term": "Presidential Suite",
+    "definition": "The fanciest room at Coral Cloud Resort, used as the upgrade for Ms. Todd."
+   },
+   {
+    "term": "Agentforce Playground",
+    "definition": "A limited-time Trailhead org used to complete hands-on challenges for Agentforce badges."
+   },
+   {
+    "term": "Einstein toggle",
+    "definition": "A setting that must be On for the agent to work; check it if you see 'Something went wrong, refresh and try again'."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe the flooded-room scenario and why Ms. Todd needs a move.",
+   "I can open the Employee Agent panel and select Guest Agent.",
+   "I know the fixes for agent loading problems: refresh the browser and check that Einstein is On.",
+   "I can prompt the agent to show a reservation and open record R-00000016.",
+   "I can ask whether the Presidential Suite is available for the next 4 nights and request the move.",
+   "I can verify the Room Type change from the Reservations tab, Recently Viewed list view.",
+   "I can prompt the agent to generate a confirmation email that includes reservation dates, and I know not to send it.",
+   "I know the challenge is worth 500 points and the Playground is time-limited."
+  ],
+  "quiz": [
+   {
+    "question": "Why does Lucy Todd need a new room?",
+    "options": [
+     "Her room was double-booked",
+     "Water from an overflowing bathtub in the room above flooded her room",
+     "Housekeeping found a broken air conditioner",
+     "She requested a view of the beach"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Maintenance said the guest upstairs fell asleep while filling his bathtub and it overflowed, causing water to drip into Ms. Todd's room."
+   },
+   {
+    "question": "Which agent should be selected to complete this unit's tasks?",
+    "options": [
+     "Guest Agent",
+     "Housekeeping Agent",
+     "Service Agent",
+     "Experience Agent"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit instructs you to select Guest Agent in the Select Agent menu, and to check this if you get an error."
+   },
+   {
+    "question": "What is Lucy Todd's Reservation Record Number?",
+    "options": [
+     "R-00000006",
+     "R-00000016",
+     "R-00000160",
+     "R-00001600"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent provides her reservation record number R-00000016."
+   },
+   {
+    "question": "Which room do you check for availability to upgrade Ms. Todd?",
+    "options": [
+     "Ocean View Room",
+     "Garden Bungalow",
+     "Presidential Suite",
+     "Standard Double"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Presidential Suite is the fanciest room at the resort and is the upgrade you check for the next 4 nights."
+   },
+   {
+    "question": "You see the error 'Something went wrong, refresh and try again' above the agent chat window. What should you check?",
+    "options": [
+     "That Einstein is toggled On",
+     "That the email was sent",
+     "That the reservation number is correct",
+     "That you are in the Experience app"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says to check that Einstein is toggled On. Refreshing the browser also helps."
+   },
+   {
+    "question": "How do you confirm the room change was applied to the reservation?",
+    "options": [
+     "Trust the agent's message only",
+     "Open the Reservations tab, Recently Viewed, click R-00000016, and check Room Type",
+     "Send the email and wait for a reply",
+     "Delete and recreate the reservation"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Opening the refreshed reservation record shows the Room Type changed to the Presidential Suite."
+   },
+   {
+    "question": "What should you do with the generated confirmation email in this unit?",
+    "options": [
+     "Send it, since it is required to pass",
+     "Review it but don't send it, because this is a test environment",
+     "Delete it immediately",
+     "Forward it to Ruth"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You review the email but do not send it. Sending may produce an error, which won't block the challenge."
+   },
+   {
+    "question": "Which are learning objectives of this unit? (Select all that apply.)",
+    "options": [
+     "View guest reservations with an employee agent",
+     "Upgrade a guest to a new room with an employee agent",
+     "Build a custom agent topic",
+     "Write Apex triggers"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The objectives are to view reservations and upgrade a guest's room using an employee agent. Building topics and Apex are not covered."
+   },
+   {
+    "question": "What happens if your Agentforce Playground expires before you finish all units?",
+    "options": [
+     "Nothing, progress is saved",
+     "You lose access to your work and must start over",
+     "You get extra time automatically",
+     "Only the last unit is reset"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "If you don't complete all units before the org expires, you lose access to your work and must start over."
+   },
+   {
+    "question": "How many points does the Hands On Challenge award?",
+    "options": [
+     "100",
+     "250",
+     "500",
+     "1000"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Clicking Check Challenge awards 500 points."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

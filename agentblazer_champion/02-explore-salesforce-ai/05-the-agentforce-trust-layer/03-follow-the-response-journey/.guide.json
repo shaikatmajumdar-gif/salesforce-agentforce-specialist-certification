@@ -1,0 +1,249 @@
+{
+ "guide": {
+  "overview": "This unit follows what happens after a prompt leaves Salesforce: how the external LLM (OpenAI in the example) generates a response, why zero data retention keeps customer data from being stored by the LLM provider, and how the Einstein Trust Layer checks the response for toxic language, demasks data, supports feedback and records an audit trail. The running example is Jessica, a service agent using Service Replies to answer a customer. Note: the source says some Trust Layer features in this module are beta, so purchase decisions should be based on generally available features.",
+  "key_learnings": [
+   {
+    "heading": "Quick review of the prompt journey",
+    "points": [
+     "A prompt template (for example from Service Replies) is pulled in automatically for the case.",
+     "Merge fields in the template are populated with trusted, secure data from the org.",
+     "Relevant knowledge articles and details from other objects are retrieved to add context (grounding).",
+     "Personally identifiable information (PII) is masked.",
+     "Extra security guardrails are applied to the prompt.",
+     "The prompt then passes through the Secure LLM Gateway to the external LLM."
+    ]
+   },
+   {
+    "heading": "The Secure LLM Gateway",
+    "points": [
+     "The prompt leaves the Salesforce Trust Boundary through the Secure LLM Gateway to a connected LLM. In the example the connected LLM is OpenAI.",
+     "The LLM uses the prompt to generate a relevant, high-quality response.",
+     "The prompt may interact with the Trust Layer differently when the LLM lives inside the Salesforce Trust Boundary, such as Salesforce-developed in-house LLMs."
+    ]
+   },
+   {
+    "heading": "Zero data retention",
+    "points": [
+     "Without a robust trust layer, a consumer-facing LLM tool could store the prompt, the customer data in it and the response for model training.",
+     "For external API-based LLM partners, Salesforce requires an agreement called zero data retention: no customer data, including prompt text and generated responses, is stored outside of Salesforce.",
+     "LLM providers such as OpenAI normally keep prompts and responses for a time to monitor for abuse, such as prompt injection attacks. Under zero data retention, Salesforce handles that content and abuse moderation instead.",
+     "The model forgets the prompt and the responses as soon as the response is sent back to Salesforce.",
+     "Users like Jessica don't need to worry about LLM providers retaining and using their customers' data."
+    ]
+   },
+   {
+    "heading": "Toxic language detection",
+    "points": [
+     "As the response returns into the Salesforce Trust Boundary, the Trust Layer uses machine learning models to identify and flag toxic content in prompts and responses.",
+     "The five categories are violence, sexual, profanity, hate and physical.",
+     "The scores from all detected categories combine into an overall toxicity score from 0 to 1, where 1 is the most toxic.",
+     "The score for the initial response is returned with the response to the calling application (here, Service Replies).",
+     "It matters because it protects users and their customers from toxic output, and because Salesforce handles moderation itself."
+    ]
+   },
+   {
+    "heading": "Data demasking and sources",
+    "points": [
+     "The returned response still contains placeholders such as `<NAME_1>` and `<COMPANY_1>`.",
+     "The Trust Layer demasks them using the same tokenized data saved when the data was originally masked, so the response is personal and relevant.",
+     "Once demasked, the response is shown to the user.",
+     "Knowledge Article Creation adds credibility by including a Source link to the contributing knowledge articles."
+    ]
+   },
+   {
+    "heading": "Feedback framework",
+    "points": [
+     "The user can accept the response as is, edit it before sending, or ignore it.",
+     "The user can give a thumbs up or thumbs down and, if it wasn't helpful, say why.",
+     "This feedback is collected and can later be securely used to improve the quality of prompts."
+    ]
+   },
+   {
+    "heading": "Audit trail",
+    "points": [
+     "Because the Trust Layer handles toxicity scoring and moderation internally, it tracks every step of the prompt-to-response journey.",
+     "The audit trail is timestamped metadata. It includes the prompt, the original unfiltered response, toxic language scores and feedback collected.",
+     "It adds accountability so users can be sure customer data is protected.",
+     "Every Salesforce generative AI solution goes through the same Trust Layer journey."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Zero data retention",
+    "definition": "An agreement with external LLM partners that no customer data, including prompt text and generated responses, is stored outside Salesforce. The LLM forgets the prompt and response once the response is returned."
+   },
+   {
+    "term": "Secure LLM Gateway",
+    "definition": "The path through which a prompt leaves the Salesforce Trust Boundary to reach connected LLMs."
+   },
+   {
+    "term": "Salesforce Trust Boundary",
+    "definition": "The protected environment inside which Salesforce data is handled. Prompts leave it for external LLMs and responses return into it."
+   },
+   {
+    "term": "Toxic language detection",
+    "definition": "Machine learning models that identify and flag toxic content in prompts and responses across violence, sexual, profanity, hate and physical categories."
+   },
+   {
+    "term": "Toxicity score",
+    "definition": "An overall score from 0 to 1 combining detected categories. 1 is the most toxic."
+   },
+   {
+    "term": "Data demasking",
+    "definition": "Replacing masked placeholders in the response with the original data, using the tokenized data saved during masking."
+   },
+   {
+    "term": "Feedback framework",
+    "definition": "Lets users accept, edit or ignore a response and give thumbs up or down with a reason. The feedback can securely help improve prompts."
+   },
+   {
+    "term": "Audit trail",
+    "definition": "Timestamped metadata of the whole interaction: the prompt, the original unfiltered response, toxicity scores and feedback."
+   },
+   {
+    "term": "Prompt injection attack",
+    "definition": "An attack that tries to manipulate an LLM via malicious prompt instructions. Under zero data retention, Salesforce handles abuse moderation instead of the LLM provider."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe the steps of the prompt journey before the LLM.",
+   "I can explain what the Secure LLM Gateway does.",
+   "I can define zero data retention and why Salesforce handles moderation.",
+   "I can name the five toxicity categories and the 0 to 1 score.",
+   "I can explain how demasking works.",
+   "I can list the feedback options and what the audit trail contains."
+  ],
+  "quiz": [
+   {
+    "question": "What does zero data retention mean?",
+    "options": [
+     "The person who receives the response manually deletes the prompt and all its data.",
+     "The response remains masked.",
+     "The prompt remains masked.",
+     "The prompt, its responses, and all related data are forgotten by the LLM."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Under zero data retention the external LLM does not store the prompt, the response or related data, and forgets them once the response is returned to Salesforce. Nothing is deleted manually, and masking is a separate feature."
+   },
+   {
+    "question": "How is a response scanned for toxic language?",
+    "options": [
+     "The end user reviews the response.",
+     "The response is sent to a panel of reviewers.",
+     "The machine learning models are used to identify toxic content.",
+     "A third-party LLM checks and stores the response."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Trust Layer uses machine learning models to detect and flag toxic content. It doesn't rely on manual review, and a third-party LLM storing the response would violate zero data retention."
+   },
+   {
+    "question": "Which of the following are categories used in toxic language detection?",
+    "options": [
+     "Violence",
+     "Profanity",
+     "Hate",
+     "Sarcasm",
+     "Physical"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "explanation": "The five categories are violence, sexual, profanity, hate and physical. Sarcasm isn't one of them."
+   },
+   {
+    "question": "What does an overall toxicity score of 1 indicate?",
+    "options": [
+     "The response is the least toxic",
+     "The response is the most toxic",
+     "The response has been demasked",
+     "The response was ignored by the user"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The overall score ranges from 0 to 1, with 1 being the most toxic."
+   },
+   {
+    "question": "Why does the Trust Layer demask data in the response?",
+    "options": [
+     "To make the response personal and relevant before the user sees it",
+     "To send PII to the LLM for training",
+     "To increase the toxicity score",
+     "To remove the source links"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The LLM response contains placeholders like `<NAME_1>`. The Trust Layer uses the tokenized data saved at masking time to restore the real values, so the response is personal."
+   },
+   {
+    "question": "Why does Salesforce handle content and abuse moderation itself under zero data retention?",
+    "options": [
+     "LLM providers can't generate responses",
+     "LLM providers aren't allowed to retain prompts and responses, which they would otherwise keep to monitor for abuse",
+     "Users must moderate every response manually",
+     "Toxicity scores are only valid inside OpenAI"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "OpenAI would normally keep prompts and responses for a time to monitor abuse. Zero data retention prevents that, so Salesforce does the moderation."
+   },
+   {
+    "question": "What can a user do with a generated response before sending it?",
+    "options": [
+     "Accept it as is",
+     "Edit it",
+     "Ignore it",
+     "Only accept it, with no other choice"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The user can accept, edit or ignore the response, and can also give thumbs up or down feedback."
+   },
+   {
+    "question": "Which items are included in the audit trail?",
+    "options": [
+     "The prompt",
+     "The original unfiltered response",
+     "Toxic language scores",
+     "Feedback collected"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The audit trail is timestamped metadata covering the prompt, the original unfiltered response, toxicity scores and feedback."
+   },
+   {
+    "question": "What is the purpose of the Source link shown under a response?",
+    "options": [
+     "It lets the LLM retain the response",
+     "It adds credibility by linking to the contributing knowledge articles",
+     "It shows the toxicity score",
+     "It unmasks PII"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Knowledge Article Creation adds credibility to responses by including links to helpful source articles."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

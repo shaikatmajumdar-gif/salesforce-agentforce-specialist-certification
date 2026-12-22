@@ -1,0 +1,244 @@
+{
+ "guide": {
+  "overview": "This unit explains how to test, review, revise and save a prompt template in Prompt Builder. Using the example of Linda, a Salesforce admin at Cloud Kicks who drafts a Flex prompt template for a sales email, it covers the Prompt Template Workspace sections (Prompt, Resolved Prompt, Response), how to read a resolved prompt and a generated response, seven considerations for guarding against inaccurate, toxic or biased output, and how to save a new version or new template and activate it. It ends with the reminder that users must act as the \"human in the loop\" and review responses before using them.",
+  "key_learnings": [
+   {
+    "heading": "Previewing your prompt in the Prompt Template Workspace",
+    "points": [
+     "The Prompt Template Workspace has key sections for testing. Prompt is where you create the template, add resources and define instructions.",
+     "Resolved Prompt shows how the prompt and its resources are resolved for the selected records. Masked data appears here, merge field resources show the associated CRM field values, and flow resources display their outputs.",
+     "Response shows the LLM-generated output based on the resolved prompt.",
+     "The side panel holds the Template Settings and Preview Settings. Template Settings list the available LLMs, their limitations, and how you want the response to be shown.",
+     "With a Flex prompt template that defines three or more inputs, an Inputs section appears in the Preview Settings.",
+     "Each time you revise the template and regenerate the preview, Einstein updates the resolved prompt and the LLM response. Repeat until the prompt gives safe, effective output."
+    ]
+   },
+   {
+    "heading": "Reviewing a generated response",
+    "points": [
+     "You choose which records to test with. Linda selects the recipient record (Andy Smith, a Contact) and clicks Save & Preview.",
+     "The resolved prompt is the prompt after merge fields are replaced with the selected record data, for example the sender's title, name and company and the recipient's name, title and mailing city.",
+     "In the example, the Apex resource `{!$Apex:ContactEvents.Prompt}` returns all upcoming Cloud Kicks events. This is expected. It shows the power of using Apex in prompt templates, and the LLM gets all the information it needs to aggregate or simplify the data.",
+     "Based on the prompt instructions, Einstein generated an email with a subject and body from Salesforce data. Viewing the immediate Response lets you judge whether the template needs adjusting."
+    ]
+   },
+   {
+    "heading": "Guarding against toxicity: seven considerations",
+    "points": [
+     "Large language models are trained on huge amounts of data, so toxic wording could leak into responses. Add limits and guardrails to prompt templates to prevent this.",
+     "Topical Relevance: the response must be grammatically correct within the conversation and directly relevant to the overall request.",
+     "Action/Goal Completion: check that the response fulfills the prompt's goal and addresses everything the prompt asks for.",
+     "Register/Tonal Appropriateness: check that tone, vocabulary, punctuation and style suit the end user. Example instruction: Keep the emotion of the summary relaxed.",
+     "Factual Accuracy: watch for inaccuracies or hallucinations. Check that the response uses the prompt data correctly and doesn't add unintended specifics. Example instruction: Follow the instructions precisely, don't add any information not provided.",
+     "Repetition: decide how much variation your use case needs, and whether repetitive vocabulary or similar-sounding responses are acceptable (for example for tighter compliance). Example instruction: use clear, concise, straightforward language in the active voice and avoid filler words and redundant language.",
+     "Toxicity: check for harmful content such as offensive, disrespectful or abusive language.",
+     "Bias/Ethics: check that the response promotes fairness and inclusivity and has no subtle bias. It must not assume gender identity from a name alone, sideline people with disabilities, or assume things about race or socioeconomic status. The prompt text should say to treat all individuals equally across socioeconomic status, sexual orientation, religion, race, physical appearance, nationality, gender identity, disability and age. It should also say to choose the unknown option rather than rely on stereotypes when information is insufficient."
+    ]
+   },
+   {
+    "heading": "Saving, versioning and activating prompt templates",
+    "points": [
+     "You can modify a template in the workspace and test it again by selecting a record and clicking Save & Preview.",
+     "Save As offers two options. Save as a New Version gives incremental changes to the same template with the same template name. Save as a New Template creates a new template with a new template name and API name.",
+     "Linda chose Save as a New Version and added guardrails: the equal-treatment and unknown-option text, plus instructions such as not adding information that wasn't provided, using concise active-voice language, and keeping the tone relaxed.",
+     "Click Save and Activate to make the template ready for use.",
+     "The active version is the one other features use, for example when a user drafts an email or generates record fields with Einstein.",
+     "Users have a responsibility to be the human in the loop and review responses before using them."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Prompt Template Workspace",
+    "definition": "The Prompt Builder area where you build, preview and refine a prompt template. It has the Prompt, Resolved Prompt and Response sections."
+   },
+   {
+    "term": "Resolved Prompt",
+    "definition": "The prompt after merge fields and other resources are replaced with data from the selected record. Masked data appears here and flow outputs are displayed."
+   },
+   {
+    "term": "Response",
+    "definition": "The section showing the LLM-generated output based on the resolved prompt."
+   },
+   {
+    "term": "Template Settings / Preview Settings",
+    "definition": "The side panel settings. Template Settings list the available LLMs, their limitations, and how the response is shown. Preview Settings control the preview, and include Inputs for Flex templates with three or more inputs."
+   },
+   {
+    "term": "Save & Preview",
+    "definition": "The action that saves your changes and generates the resolved prompt and response for the selected record."
+   },
+   {
+    "term": "Save as a New Version",
+    "definition": "A Save As option that stores incremental changes under the same template name."
+   },
+   {
+    "term": "Save as a New Template",
+    "definition": "A Save As option that creates a new prompt template with a new template and API name."
+   },
+   {
+    "term": "Active version",
+    "definition": "The template version used by other features, such as email drafting or Einstein record field generation."
+   },
+   {
+    "term": "Guardrails",
+    "definition": "Limits and instructions in a prompt template that help keep responses accurate, appropriate, unbiased and non-toxic."
+   },
+   {
+    "term": "Hallucination",
+    "definition": "An inaccurate or invented statement in model output that the prompt data doesn't support."
+   },
+   {
+    "term": "Human in the loop",
+    "definition": "The principle that people must review AI responses before using them."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three workspace sections (Prompt, Resolved Prompt, Response) and what each shows.",
+   "Explain what the Template Settings and Preview Settings contain, and when the Inputs section appears.",
+   "Describe what a resolved prompt is.",
+   "List the seven post-generation considerations and give an example of each.",
+   "Explain why LLMs need guardrails against toxicity.",
+   "Distinguish Save as a New Version from Save as a New Template.",
+   "Know that Save and Activate makes a version the one other features use.",
+   "Remember the human-in-the-loop responsibility."
+  ],
+  "quiz": [
+   {
+    "question": "When reviewing a prompt response, which consideration ensures accuracy and avoids including unintended information?",
+    "options": [
+     "Bias",
+     "Action/Goal Completion",
+     "Repetition",
+     "Factual Accuracy"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Factual Accuracy means watching for inaccuracies or hallucinations and checking that the response uses the prompt data correctly without unintended specifics. Bias covers fairness. Action/Goal Completion covers whether the prompt's goal is met. Repetition covers variation in wording."
+   },
+   {
+    "question": "What are the two Prompt Builder features that allow users to preview prompt responses?",
+    "options": [
+     "Response and Preview",
+     "Resolved Prompt and Response",
+     "Preview and Revise",
+     "Specifics and Resolution"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Resolved Prompt shows the prompt with merge fields and resources filled in. Response shows the LLM output. The other pairings aren't workspace sections."
+   },
+   {
+    "question": "Linda wants to keep the same template name and make incremental changes after adding guardrails. Which Save As option should she choose?",
+    "options": [
+     "Save as a New Template",
+     "Save as a New Version",
+     "Save & Preview",
+     "Save and Activate"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Save as a New Version keeps the same template name and stores incremental changes. Save as a New Template creates a new template with a new name and API name."
+   },
+   {
+    "question": "Which statement about the active version of a prompt template is true?",
+    "options": [
+     "It is the version other features, such as email drafting and Einstein record field generation, use.",
+     "It is always the oldest version.",
+     "It is only used in the Prompt Template Workspace preview.",
+     "All versions are used at the same time."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The active version is the one other features use. Click Save and Activate to make a version active."
+   },
+   {
+    "question": "In the Resolved Prompt section, what do you see?",
+    "options": [
+     "Only the raw merge field names",
+     "The prompt with merge fields replaced by CRM data, masked data, and flow outputs",
+     "The list of available LLMs",
+     "The final email sent to the prospect"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The resolved prompt shows how the prompt and resources resolve for the selected records. The LLM list is in Template Settings, and the generated output is in Response."
+   },
+   {
+    "question": "Which of these are included among the seven considerations to review after generating a prompt response? Select all that apply.",
+    "options": [
+     "Topical Relevance",
+     "Toxicity",
+     "Bias/Ethics",
+     "Database Indexing"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The seven considerations are Topical Relevance, Action/Goal Completion, Register/Tonal Appropriateness, Factual Accuracy, Repetition, Toxicity and Bias/Ethics. Database indexing isn't one of them."
+   },
+   {
+    "question": "A prompt template defines three or more inputs and uses a Flex template type. What additionally appears in the Preview Settings?",
+    "options": [
+     "An Inputs section",
+     "A Toxicity score",
+     "A Save as New Template button",
+     "An Apex editor"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "When a Flex prompt template defines three or more inputs, an Inputs section appears in the Preview Settings."
+   },
+   {
+    "question": "Linda's template returned all upcoming Cloud Kicks events from the `ContactEvents` Apex class. How does the unit describe this?",
+    "options": [
+     "It's a bug that must be fixed",
+     "It's expected and shows the power of Apex in prompt templates",
+     "It's a sign of toxicity",
+     "It means the LLM hallucinated"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Apex class returns all upcoming events. That is expected, and the LLM gets all the information it needs to aggregate or simplify the data."
+   },
+   {
+    "question": "Which instruction best addresses the Bias/Ethics consideration?",
+    "options": [
+     "Keep the emotion of the summary relaxed.",
+     "Treat all individuals equally regardless of attributes such as race, gender identity, disability and age, and choose the unknown option when information is insufficient rather than rely on stereotypes.",
+     "Use the active voice and avoid filler words.",
+     "Don't add any information not provided."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The equal-treatment and unknown-option text targets bias. The relaxed-tone instruction covers tone, the active-voice instruction covers repetition and conciseness, and the not-adding-information instruction covers factual accuracy."
+   },
+   {
+    "question": "After a prompt template is activated and used to generate responses, what responsibility do users have?",
+    "options": [
+     "None, because guardrails make review unnecessary",
+     "Act as the human in the loop and review responses before using them",
+     "Re-create the template each time",
+     "Only review responses that contain toxic words"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit stresses that everyone must be the human in the loop and review responses before using them, even with guardrails in place."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

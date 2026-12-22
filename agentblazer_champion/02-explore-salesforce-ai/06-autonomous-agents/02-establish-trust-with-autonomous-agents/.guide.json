@@ -1,0 +1,216 @@
+{
+ "guide": {
+  "overview": "This unit explains why safety and trust matter when you use autonomous agents in your business, and introduces seven guardrails that keep agents safe and trusted. It uses a healthcare example: an agent that schedules appointments or follows up on prescriptions must protect personal health information (PHI), comply with HIPAA, check symptoms against up-to-date medical guidelines, and say clearly that it is not a replacement for a doctor. The seven guardrails are: define clear boundaries, implement robust security measures, monitor and audit, integrate human oversight, ensure transparency, test thoroughly, and continuously learn and improve (in a controlled way).",
+  "key_learnings": [
+   {
+    "heading": "Why safety is the number one priority",
+    "points": [
+     "Autonomous agents bring great benefits, but they must operate safely and keep customer trust.",
+     "Healthcare is the example: demand for medical services and patient support is rising, and timely support improves patient outcomes and satisfaction.",
+     "An agent that schedules appointments or follows up on prescriptions must keep personal health information (PHI) confidential and comply with HIPAA.",
+     "If an agent recommends that a patient see a doctor based on symptoms, it must cross-check against up-to-date medical guidelines to assess severity and urgency accurately.",
+     "The agent must clearly communicate its limitations. Patients need to understand that it is not a replacement for a doctor's consultation.",
+     "Trust and safety ensure the agent provides accurate, secure and reliable assistance. The guardrails apply in any industry."
+    ]
+   },
+   {
+    "heading": "Seven guardrails: boundaries, security, monitoring",
+    "points": [
+     "Define clear boundaries: set what agents can and can't do. For example, limit financial transactions above a certain amount, or block access to sensitive personal information without explicit permission. This prevents misuse and keeps agents within safe and ethical limits.",
+     "Implement robust security measures: use encryption, secure data storage, access controls and regular security audits. Comply with data protection regulations such as GDPR or CCPA to maintain customer trust and avoid legal issues.",
+     "Monitor and audit: regularly monitor agent performance and audit agent actions. This catches errors or inappropriate behavior early, lets you make adjustments, and lets you gather user feedback to keep improving."
+    ]
+   },
+   {
+    "heading": "Seven guardrails: oversight, transparency, testing, learning",
+    "points": [
+     "Integrate human oversight: agents handle many tasks independently, but complex or sensitive interactions need humans. Create clear guidelines for when and how human representatives step in. This is a safety net.",
+     "Ensure transparency: tell customers how your organization uses autonomous agents. Tell them when they are interacting with an agent, and offer the option to speak with a human. This builds trust and supports compliance with bot disclosure regulations.",
+     "Test thoroughly: before deployment, test with a variety of scenarios and edge cases so agents handle unexpected situations gracefully. Testing catches bugs and confirms the agents perform as expected.",
+     "Continuous learning and improvement: agents should keep learning, but the learning must be controlled and monitored so they don't develop harmful behaviors. Use reinforcement learning with clear positive and negative feedback to guide their development."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Autonomous agent",
+    "definition": "An AI agent that handles tasks independently, such as scheduling appointments or following up on prescriptions, and so needs safety guardrails."
+   },
+   {
+    "term": "Guardrail",
+    "definition": "A precaution or control that keeps an autonomous agent safe, trusted and within defined limits."
+   },
+   {
+    "term": "PHI",
+    "definition": "Personal health information, which a healthcare agent must keep confidential."
+   },
+   {
+    "term": "HIPAA",
+    "definition": "The healthcare regulation that an agent handling patient data must comply with."
+   },
+   {
+    "term": "GDPR / CCPA",
+    "definition": "Data protection regulations that agents handling customer data should comply with."
+   },
+   {
+    "term": "Human oversight",
+    "definition": "Having human representatives step in on complex or sensitive interactions, following clear guidelines."
+   },
+   {
+    "term": "Transparency",
+    "definition": "Telling customers how and when autonomous agents are used, and offering a human option."
+   },
+   {
+    "term": "Reinforcement learning",
+    "definition": "Learning guided by clear positive and negative feedback, used to steer an agent's development in a controlled way."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why safety and trust matter, using the healthcare example (PHI, HIPAA, medical guidelines, stated limitations).",
+   "I can list all seven guardrails: clear boundaries, robust security, monitor and audit, human oversight, transparency, thorough testing, continuous learning and improvement.",
+   "I can give an example of a clear boundary, such as a financial transaction limit.",
+   "I know that security covers encryption, secure storage, access controls, audits, and GDPR/CCPA compliance.",
+   "I know transparency means disclosing agent use and offering a human option.",
+   "I know learning must be controlled and monitored, using reinforcement learning with positive and negative feedback."
+  ],
+  "quiz": [
+   {
+    "question": "Which of the following is an important guardrail to consider when building and integrating autonomous agents?",
+    "options": [
+     "After successfully testing your agent, keep it from evolving any further.",
+     "Provide human oversight for more complex or sensitive interactions.",
+     "Limit your agent's ability to communicate directly with customers.",
+     "Never allow your agent to handle financial transactions."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Human oversight for complex or sensitive interactions is one of the seven guardrails. Agents should keep learning in a controlled, monitored way, so freezing them is wrong. The unit does not say to limit customer communication. It suggests limiting financial transactions above a certain amount, not banning them."
+   },
+   {
+    "question": "When you deploy an autonomous agent to interact with customers, it’s important to be transparent about what?",
+    "options": [
+     "How and when customers are interacting with an autonomous agent",
+     "The agent’s name",
+     "The large language model the agent uses",
+     "The agent’s testing mechanism"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Transparency means telling customers how your organization uses agents and when they are talking to one, and offering a human option. The other options are not named in the unit."
+   },
+   {
+    "question": "Why must a healthcare scheduling agent clearly communicate its limitations?",
+    "options": [
+     "So patients understand it is not a replacement for a doctor's consultation",
+     "So it can avoid HIPAA compliance",
+     "So it can skip cross-checking medical guidelines",
+     "So it can store PHI without access controls"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says the agent must make clear that it isn't a replacement for a doctor. It must still comply with HIPAA, check medical guidelines and protect PHI."
+   },
+   {
+    "question": "Which measures belong to the 'robust security measures' guardrail? Select all that apply.",
+    "options": [
+     "Encryption",
+     "Access controls",
+     "Regular security audits",
+     "Allowing unrestricted access to personal data"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Encryption, secure storage, access controls and regular security audits protect customer data. Unrestricted access to personal data goes against the boundaries and security guardrails."
+   },
+   {
+    "question": "What is the purpose of the 'monitor and audit' guardrail?",
+    "options": [
+     "To catch errors or inappropriate behavior early and make adjustments",
+     "To replace all testing before deployment",
+     "To stop the agent from ever learning",
+     "To hide agent actions from customers"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Regular monitoring and auditing find problems early, allow adjustments, and gather user feedback for continuous improvement. It does not replace testing, stop learning, or hide anything."
+   },
+   {
+    "question": "Which is an example of defining clear boundaries?",
+    "options": [
+     "Limiting an agent's ability to make financial transactions above a certain amount",
+     "Encrypting stored customer data",
+     "Running the agent through edge-case scenarios",
+     "Giving customers the option to talk to a human"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Boundaries set what an agent can and can't do, such as transaction limits or no access to sensitive personal information without explicit permission. The other options are security, testing and transparency."
+   },
+   {
+    "question": "How should testing be done before deploying an autonomous agent?",
+    "options": [
+     "With a variety of scenarios and edge cases",
+     "With only the most common happy-path scenario",
+     "Only after the agent is live",
+     "Testing is unnecessary if the agent uses encryption"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Thorough testing uses varied scenarios and edge cases so the agent handles unexpected situations gracefully and bugs are caught before deployment."
+   },
+   {
+    "question": "What does the unit say about continuous learning for autonomous agents?",
+    "options": [
+     "It should be controlled and monitored, using reinforcement learning with clear positive and negative feedback",
+     "It should be unrestricted so agents improve fastest",
+     "It should be disabled once the agent passes testing",
+     "It should rely only on customers' PHI"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agents should keep improving, but under control and monitoring so they don't develop harmful behaviors. Reinforcement learning with clear positive and negative feedback guides them."
+   },
+   {
+    "question": "Which regulations does the unit name for data protection, and which for healthcare?",
+    "options": [
+     "GDPR and CCPA for data protection; HIPAA for healthcare",
+     "HIPAA for data protection; GDPR for healthcare",
+     "Only CCPA applies to both",
+     "None are mentioned"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit names GDPR and CCPA as data protection regulations and HIPAA for protecting PHI in healthcare."
+   },
+   {
+    "question": "A customer is talking to an autonomous agent. Which transparency practices apply? Select all that apply.",
+    "options": [
+     "Inform them they are interacting with an agent",
+     "Provide an option to speak with a human representative",
+     "Hide the agent's use to avoid discomfort",
+     "Support compliance with bot disclosure regulations"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Transparency means disclosing agent use and offering a human option. It builds trust and supports compliance with bot disclosure rules. Hiding the use of an agent contradicts this."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

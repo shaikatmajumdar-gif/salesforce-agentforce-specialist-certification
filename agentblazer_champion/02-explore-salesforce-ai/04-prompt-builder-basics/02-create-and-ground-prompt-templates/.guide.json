@@ -1,0 +1,251 @@
+{
+ "guide": {
+  "overview": "This unit shows how a Salesforce admin, Linda Rosenberg at Cloud Kicks, uses Prompt Builder to create a Sales Email prompt template and ground it with CRM data. You start with a hard-coded prompt for one sender and one recipient. You then make it reusable by adding merge fields (Sender and Recipient resources). Finally, you add an Apex class that supplies logic, here finding a local event close to a contact. Grounding means making a prompt specific by giving it context and data. Resources (merge fields, Apex, Flow) let Prompt Builder access Salesforce data securely.",
+  "key_learnings": [
+   {
+    "heading": "What grounding is and why it matters",
+    "points": [
+     "Grounding provides context and specificity to a prompt so the generated response is relevant. A specific template is a grounded template.",
+     "A hard-coded prompt (one named sender, one named recipient) is fine for one-time use. A prompt template must work for any sender and recipient, so it needs CRM data pulled in automatically.",
+     "Merge fields, Apex, and Flow are the resources that let Prompt Builder securely access Salesforce data to ground a prompt."
+    ]
+   },
+   {
+    "heading": "Prerequisites and the Prompt Builder Explore page",
+    "points": [
+     "To create a sales email prompt template, your org needs the Einstein for Sales, Einstein for Platform, or Einstein for Service add-on, and you must enable Einstein for Sales in Setup.",
+     "Open Prompt Builder from Setup. The first page is the Explore page. It has guidance on Prompt Builder features and access to walkthroughs and examples. It lists all existing prompt templates with their type, category, and status, and lets you edit and delete templates.",
+     "You create a template from the Explore page with the New Prompt Template button.",
+     "Have a clear goal before you set up a template. Think about who the customers are and what the sales team wants them to see."
+    ]
+   },
+   {
+    "heading": "Template type setup for the sales email",
+    "points": [
+     "Prompt Template Type: Sales Email.",
+     "Prompt Template Name: Invite Customer to Local Product Event.",
+     "API Name: Invite_Customer_to_Local_Product_Event.",
+     "Template Description: Email customer to invite to local product event.",
+     "Recipient: Contact. The email may go to any Cloud Kicks contact.",
+     "Related Object: Account."
+    ]
+   },
+   {
+    "heading": "Drafting and adding merge fields",
+    "points": [
+     "You draft and ground the prompt in the Prompt Template Workspace. The first draft names the sender, the recipient, their titles and company, the event, a word limit (no more than 70 words), the benefits of attending, and an offer to chat further at the event or online.",
+     "In the workspace, use the Resources picklist to choose a resource type. For sales email templates the options include Current Organization, Sender, and Recipient.",
+     "Selecting Sender and Recipient lets you pick fields such as title, name, and company. These replace hard-coded values with merge fields.",
+     "The merge field syntax is {!$Input:Sender.Title}, {!$Input:Sender.Name}, {!$Input:Sender.CompanyName}, {!$Input:Recipient.Name}, {!$Input:Recipient.Title}, and {!$Input:Recipient.MailingCity}. The {!$Resource} syntax in the module makes it easy to copy and paste text into the workspace.",
+     "Merge fields alone are not enough for the event name and date. 'Floating on Clouds' is a nationwide event with local events by city, so the template needs logic to find the right local event. Options include Apex or Template-Triggered Prompt Flows."
+    ]
+   },
+   {
+    "heading": "Adding Apex to a prompt template",
+    "points": [
+     "Use Apex when you want data from a SOQL query or an external API, well-formatted JSON, or programmatic data filtering.",
+     "Linda creates an Apex class named `ContactEvents` in the Developer Console. It finds events close to a given contact and returns the event name, subject, location, and start time.",
+     "The class has a method annotated with `InvocableMethod`. The method must accept `List<Request>`, where the inputs defined in the `Request` class match the inputs within the prompt. The method must also be labeled with the `CapabilityType` that matches the template type.",
+     "After the class exists, Apex appears as a resource in the Prompt Template Workspace. Add it with Resources, then Apex.",
+     "The updated prompt removes the hard-coded event and adds: Add the following event information to the email: {!$Apex:ContactEvents.Prompt}. The Apex class now returns an event close to the specified contact."
+    ]
+   },
+   {
+    "heading": "Further resources",
+    "points": [
+     "Salesforce Help: Ground with Apex Merge Fields.",
+     "Salesforce Help: Set Up Sales Emails.",
+     "Trailhead: Prompt Fundamentals."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Grounding",
+    "definition": "Providing context and specificity, such as CRM data, to a prompt so responses are relevant and accurate."
+   },
+   {
+    "term": "Prompt Builder",
+    "definition": "The Setup tool for creating, editing, and managing prompt templates."
+   },
+   {
+    "term": "Explore page",
+    "definition": "The first page in Prompt Builder. It has guidance, walkthroughs, examples, and a list of existing templates with type, category, and status."
+   },
+   {
+    "term": "Prompt Template Workspace",
+    "definition": "The area where you draft and ground a prompt and add resources."
+   },
+   {
+    "term": "Merge field",
+    "definition": "A placeholder such as {!$Input:Recipient.Name} that is replaced with Salesforce record data."
+   },
+   {
+    "term": "Resources picklist",
+    "definition": "The workspace picklist for choosing what to insert into a prompt. For sales email it includes Current Organization, Sender, Recipient, and Apex."
+   },
+   {
+    "term": "Recipient",
+    "definition": "The object (here Contact) that the email is sent to."
+   },
+   {
+    "term": "Related Object",
+    "definition": "An additional object the template relates to (here Account)."
+   },
+   {
+    "term": "InvocableMethod",
+    "definition": "An Apex annotation. In prompt templates, it marks the method that accepts `List<Request>` and supplies data to the prompt."
+   },
+   {
+    "term": "CapabilityType",
+    "definition": "The label on the invocable method that must match the prompt template type."
+   },
+   {
+    "term": "Template-Triggered Prompt Flow",
+    "definition": "A Flow-based way to add logic and data to a prompt template, as an alternative to Apex."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Prompt template grounded with merge fields and Apex",
+    "language": "text",
+    "code": "You’re a {!$Input:Sender.Title} and your name is {!$Input:Sender.Name} from {!$Input:Sender.CompanyName}. Your prospect is {!$Input:Recipient.Name}, a {!$Input:Recipient.Title}. They are based in {!$Input:Recipient.MailingCity}.\n\nIn the email, invite the prospect to attend an event for customers of Cloud Kicks new and old to network and preview upcoming products, in no more than 70 words. Explain to the prospect the possible benefits of attending the event and mention that you would be happy to chat with them further at the event or online if they need more information.\n\nAdd the following event information to the email: {!$Apex:ContactEvents.Prompt}."
+   }
+  ],
+  "revision_checklist": [
+   "I can define grounding as giving a prompt context and specificity.",
+   "I know the add-ons needed (Einstein for Sales, Platform, or Service) and that Einstein for Sales must be enabled in Setup.",
+   "I can describe what the Prompt Builder Explore page shows and how to start a new template.",
+   "I can list the template type setup values for the sales email example, including Recipient: Contact and Related Object: Account.",
+   "I know the Resources picklist options for sales email: Current Organization, Sender, Recipient, and Apex.",
+   "I can read merge field syntax such as {!$Input:Recipient.MailingCity}.",
+   "I know when to use Apex (SOQL, external API, JSON, filtering) and the requirements for the invocable method.",
+   "I can insert Apex output with {!$Apex:ContactEvents.Prompt}."
+  ],
+  "quiz": [
+   {
+    "question": "True or false: Grounding is a technique used to provide context and specificity to prompt responses.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Grounding makes a prompt specific by supplying context and CRM data, so it is true."
+   },
+   {
+    "question": "In a sales email prompt template, which resource provides merge fields like Name, Title, and MailingCity to personalize the email for each customer?",
+    "options": [
+     "Sender",
+     "Grounding",
+     "Recipient",
+     "ChatGPT-4 Prompt"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Recipient exposes fields of the person receiving the email, such as Name, Title, and MailingCity. Sender covers the person sending the email. Grounding is a technique, not a resource. ChatGPT-4 Prompt is not a resource."
+   },
+   {
+    "question": "Which add-on is needed to create a sales email prompt template? Select all that apply.",
+    "options": [
+     "Einstein for Sales",
+     "Einstein for Platform",
+     "Einstein for Service",
+     "Marketing Cloud Account Engagement"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The org needs Einstein for Sales, Einstein for Platform, or Einstein for Service. You must also enable Einstein for Sales in Setup. Account Engagement is not listed."
+   },
+   {
+    "question": "Why did Linda replace the names in her first draft with merge fields?",
+    "options": [
+     "To make the prompt shorter than 70 words",
+     "So the template works for any sender and recipient instead of one hard-coded pair",
+     "So the template can be deleted from the Explore page",
+     "Because merge fields send the email automatically"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A hard-coded prompt only fits one sender and recipient. Merge fields pull in CRM data so the template is reusable."
+   },
+   {
+    "question": "Which Recipient and Related Object did Linda choose for the template?",
+    "options": [
+     "Recipient: Account; Related Object: Contact",
+     "Recipient: Lead; Related Object: Opportunity",
+     "Recipient: Contact; Related Object: Account",
+     "Recipient: User; Related Object: Case"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The email may go to any Cloud Kicks contact, so Contact is the recipient and Account is the related object."
+   },
+   {
+    "question": "Why were merge fields not enough for the event name and date?",
+    "options": [
+     "Merge fields cannot reference the Sender",
+     "The event is local to each customer's city, so the template needs logic to find the right event",
+     "Merge fields only work in Flow",
+     "Prompt Builder does not allow dates"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Floating on Clouds is a nationwide event with local events by city. Choosing the right one needs logic such as Apex or a Template-Triggered Prompt Flow."
+   },
+   {
+    "question": "Which requirements apply to the Apex class used in a prompt template? Select all that apply.",
+    "options": [
+     "It has a method annotated with `InvocableMethod`",
+     "The method accepts `List<Request>` with inputs matching the prompt inputs",
+     "The method is labeled with the `CapabilityType` matching the template type",
+     "It must be written as a Lightning web component"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The invocable method must accept `List<Request>` matching the prompt inputs and carry the `CapabilityType` for the template type. An LWC is not involved."
+   },
+   {
+    "question": "Which scenarios suit Apex in a prompt template? Select all that apply.",
+    "options": [
+     "Using data from a SOQL query",
+     "Using data from an external API",
+     "Generating well-formatted JSON or programmatic data filtering",
+     "Choosing the template's API Name"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Apex suits SOQL data, external API data, JSON formatting, and programmatic filtering. The API Name is set in the template type setup."
+   },
+   {
+    "question": "What syntax inserts the output of the `ContactEvents` Apex class into the prompt?",
+    "options": [
+     "{!$Input:ContactEvents}",
+     "{!$Apex:ContactEvents.Prompt}",
+     "{!$Flow:ContactEvents}",
+     "{!Recipient.ContactEvents}"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Apex resources use the `{!$Apex:ClassName.Prompt}` form, so it is `{!$Apex:ContactEvents.Prompt}`. `$Input` is used for Sender and Recipient fields."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

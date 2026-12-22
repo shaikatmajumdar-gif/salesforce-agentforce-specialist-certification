@@ -1,0 +1,247 @@
+{
+ "guide": {
+  "overview": "This unit explains how Salesforce uses large language models (LLMs) in a trusted way. It covers the Einstein Trust Layer, how Agentforce agents use LLMs, how to choose the right model for a use case, and the three ways to access LLMs: Salesforce-managed models, Salesforce-hosted third-party models, and Bring Your Own LLM (BYOLLM). It takes about 5 minutes to read.",
+  "key_learnings": [
+   {
+    "heading": "Leading with Trust",
+    "points": [
+     "Trust is Salesforce's number one value, so LLMs are used in a secure and trusted way.",
+     "The Einstein Trust Layer keeps generative AI secure. It uses data and privacy controls built into the Salesforce end-user experience.",
+     "These controls let Einstein use retrieval augmented generation (RAG) to ground responses in your customer and company data without adding security risks.",
+     "In its simplest form, the Trust Layer is a sequence of gateways and retrieval mechanisms that work together to enable trusted and open generative AI."
+    ]
+   },
+   {
+    "heading": "Trusted Salesforce Agents",
+    "points": [
+     "Agentforce agents use leading LLMs through the Einstein Trust Layer.",
+     "They use RAG to build secure prompts with Salesforce data and Data 360 data.",
+     "Agents do more than suggest. They can complete tasks independently, such as handling customer inquiries, troubleshooting issues, and making sales recommendations without human intervention.",
+     "The Trust Layer secures the data and supports confident responses."
+    ]
+   },
+   {
+    "heading": "Choose the Best Large Language Model",
+    "points": [
+     "All Agentforce reasoning engine calls use OpenAI GPT-4o as the default model. In some cases they use Azure OpenAI GPT-4o. You can choose other models that fit your business needs.",
+     "Using the right model for the right task helps you start with generative AI faster and get the results you expect.",
+     "Salesforce provides deployment capabilities for many LLMs. It also helps companies meet their data privacy, security, residency, and compliance goals.",
+     "Businesses often use different LLMs for specific use cases, such as coding, sentiment analysis, or content generation. You may therefore need more than one LLM.",
+     "When you choose a model, consider its capabilities, cost, response quality, and speed.",
+     "Geo-aware models automatically route LLM requests to a nearby data center. The data center is chosen based on where Data 360 is provisioned for your org. This gives you greater control over data residency and reduces latency."
+    ]
+   },
+   {
+    "heading": "Use Salesforce-Managed LLMs",
+    "points": [
+     "Salesforce-managed LLMs are a quick way to start with generative AI.",
+     "You can customize your AI implementation with different Salesforce-managed models by using the Models API or Prompt Builder.",
+     "Salesforce enables a variety of models by default, which speeds up configuration.",
+     "The current list of models is in the Large Language Model Support help documentation."
+    ]
+   },
+   {
+    "heading": "Use Salesforce Hosted Third-Party LLMs",
+    "points": [
+     "You can host models inside Salesforce. Einstein is designed to host LLMs from Amazon, Anthropic, Cohere, and others entirely within the Salesforce infrastructure.",
+     "Einstein helps keep customer prompts and responses inside the Salesforce infrastructure.",
+     "Salesforce and OpenAI have a shared trust partnership to securely deliver content through the Einstein Trust Layer."
+    ]
+   },
+   {
+    "heading": "Bring Your Own Large Language Model (BYOLLM)",
+    "points": [
+     "If you already invest in your own LLM, you can connect it to Salesforce and use it in custom Prompt Builder templates.",
+     "You can benefit from Einstein even if you trained domain-specific models outside Salesforce and store data on your own infrastructure.",
+     "A prompt run through a connected external LLM works the same as one run through an internally connected LLM. The request goes through the LLM Gateway and the Einstein Trust Layer before content is shared with users.",
+     "BYOLLM options are changing quickly, so check the resources for updates."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Large Language Model (LLM)",
+    "definition": "An AI model that understands and generates human-like text. Salesforce lets you use several kinds of LLMs for generative AI."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "A sequence of gateways and retrieval mechanisms with data and privacy controls that keep generative AI secure in Salesforce."
+   },
+   {
+    "term": "Retrieval Augmented Generation (RAG)",
+    "definition": "A technique that grounds LLM responses in your customer and company data."
+   },
+   {
+    "term": "Agentforce agent",
+    "definition": "An AI agent that uses LLMs through the Einstein Trust Layer and can complete tasks independently."
+   },
+   {
+    "term": "Geo-aware model",
+    "definition": "A model that routes LLM requests to a nearby data center based on where Data 360 is provisioned. This gives more control over data residency and lower latency."
+   },
+   {
+    "term": "Salesforce-managed LLM",
+    "definition": "A model Salesforce manages and enables by default. You can use it through the Models API or Prompt Builder."
+   },
+   {
+    "term": "Salesforce hosted third-party LLM",
+    "definition": "A model from a provider such as Amazon, Anthropic, or Cohere that is hosted entirely within the Salesforce infrastructure."
+   },
+   {
+    "term": "BYOLLM",
+    "definition": "Bring Your Own Large Language Model. You connect your own LLM to Salesforce for use in custom Prompt Builder templates."
+   },
+   {
+    "term": "LLM Gateway",
+    "definition": "The route that requests from a connected external LLM take, along with the Einstein Trust Layer, before content reaches users."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain the role of the Einstein Trust Layer and RAG.",
+   "Describe what Agentforce agents can do and how they use LLMs.",
+   "Name the default model for Agentforce reasoning engine calls.",
+   "List the factors for choosing a model: capabilities, cost, response quality, and speed.",
+   "Explain what a geo-aware model does and its benefits.",
+   "Distinguish Salesforce-managed, Salesforce-hosted third-party, and BYOLLM options.",
+   "Remember that BYOLLM requests still go through the LLM Gateway and Trust Layer.",
+   "Remember that you may need more than one LLM."
+  ],
+  "quiz": [
+   {
+    "question": "True or false? You may need to use more than one LLM to meet your organization's use cases.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Businesses often use different LLMs for specific use cases, such as coding, sentiment analysis, or content generation. So you may need more than one."
+   },
+   {
+    "question": "What is a benefit of using a geo-aware model?",
+    "options": [
+     "Reduced control over data residency.",
+     "Greater latency.",
+     "Greater control over data residency.",
+     "It skips the Einstein Trust Layer."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Geo-aware models route requests to a nearby data center based on where Data 360 is provisioned. This gives greater control over data residency and reduces latency. Latency is reduced, not increased. The Trust Layer is not skipped."
+   },
+   {
+    "question": "What is the key to Salesforce using LLMs in a secure and trusted way?",
+    "options": [
+     "The Einstein Trust Layer",
+     "Only using third-party models",
+     "Disabling RAG",
+     "Storing all prompts outside Salesforce"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Einstein Trust Layer uses data and privacy controls and gateways to keep generative AI secure. RAG is used, not disabled."
+   },
+   {
+    "question": "What does RAG do in the Einstein Trust Layer context?",
+    "options": [
+     "Grounds responses with your customer and company data",
+     "Trains a new LLM from scratch",
+     "Removes the need for prompts",
+     "Replaces the LLM Gateway"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Retrieval augmented generation grounds responses in your customer and company data without introducing security risks."
+   },
+   {
+    "question": "Which model is the default for Agentforce reasoning engine calls?",
+    "options": [
+     "OpenAI GPT-4o (and in some cases Azure OpenAI GPT-4o)",
+     "Anthropic only",
+     "Cohere only",
+     "A customer-provided BYOLLM"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce reasoning engine calls default to OpenAI GPT-4o, and in some cases Azure OpenAI GPT-4o. You can choose other models."
+   },
+   {
+    "question": "Which factors should you keep in mind when choosing a model for a use case? Select all that apply.",
+    "options": [
+     "Model capabilities",
+     "Cost",
+     "Response quality",
+     "Speed"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit lists capabilities, cost, response quality, and speed as the factors to consider."
+   },
+   {
+    "question": "Which tools can you use to customize your AI implementation with Salesforce-managed models?",
+    "options": [
+     "Models API",
+     "Prompt Builder",
+     "Flow Debugger",
+     "Data Loader"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "You can use the Models API or Prompt Builder to work with Salesforce-managed models. The other two are not mentioned for this purpose."
+   },
+   {
+    "question": "Which providers' LLMs is Einstein designed to host entirely within the Salesforce infrastructure?",
+    "options": [
+     "Amazon, Anthropic, Cohere, and others",
+     "Only OpenAI",
+     "Only models you train yourself",
+     "None; all models must be external"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Einstein is designed to host LLMs from Amazon, Anthropic, Cohere, and others inside Salesforce. OpenAI has a separate shared trust partnership."
+   },
+   {
+    "question": "You have trained your own domain-specific LLM and store data on your own infrastructure. How do you use it with Salesforce?",
+    "options": [
+     "Connect it with BYOLLM and use it in custom Prompt Builder templates",
+     "It cannot be used with Salesforce",
+     "Replace the Einstein Trust Layer with it",
+     "Host it inside the Trust Layer"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "BYOLLM lets you connect your own model for use in custom Prompt Builder templates. Requests still go through the LLM Gateway and the Einstein Trust Layer."
+   },
+   {
+    "question": "When you run a prompt through a connected external LLM, what happens before content is shared with users?",
+    "options": [
+     "The request is routed through the LLM Gateway and the Einstein Trust Layer",
+     "It bypasses Salesforce entirely",
+     "It is stored only in the external model",
+     "It is manually approved by Salesforce staff"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "An external LLM works just like an internally connected one and routes through the LLM Gateway and Trust Layer."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

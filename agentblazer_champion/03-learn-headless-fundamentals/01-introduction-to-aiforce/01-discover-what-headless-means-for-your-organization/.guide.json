@@ -1,0 +1,232 @@
+{
+ "guide": {
+  "overview": "This unit introduces AIforce and headless functionality in Salesforce. Headless means the business logic, data, workflows, permissions, and governance in Salesforce are accessible from anywhere, without anyone needing to open the Salesforce UI. Humans and agents can work in tools such as Slack, Teams, ChatGPT, VS Code, Cursor, and Windsurf, and they inherit Salesforce security and governance. The unit covers what headless means, why it is an \"and,\" not an \"or,\" the Salesforce Headless Toolkit, the opportunities for developers and business users, and the four business value pillars: adoption, reach, speed, and AI agent strategy.",
+  "key_learnings": [
+   {
+    "heading": "The shift to the agentic enterprise",
+    "points": [
+     "Work no longer happens in a single app. Developers build in VS Code, Cursor, or Windsurf. Business users respond to customers in Slack, WhatsApp, and Microsoft Teams. AI agents route requests, summarize information, and act across systems.",
+     "An agentic enterprise is one where agents span every system and workflow, work moves autonomously, and needs are anticipated.",
+     "The challenge is that most enterprises are stuck and say they can't meet AI demand safely. AIforce is Salesforce's answer to that gap."
+    ]
+   },
+   {
+    "heading": "What headless means",
+    "points": [
+     "Traditionally, Salesforce was accessed through Lightning Experience, a browser-based UI.",
+     "Headless means the business logic, data, workflows, permissions, and governance in Salesforce are accessible from anywhere, without requiring anyone to open the Salesforce UI.",
+     "Agents don't only get access to data. They inherit security and governance, so every permission, compliance rule, and approval chain travels with the platform wherever it is accessed.",
+     "Headless lets Salesforce meet users and agents where they already are, instead of asking them to come to Salesforce.",
+     "AIforce is the platform and functionality that lets humans and agents work together across any surface, tool, or environment."
+    ]
+   },
+   {
+    "heading": "An \"and,\" not an \"or\"",
+    "points": [
+     "Headless does not replace Lightning Experience or the Salesforce UI. It expands where Salesforce capabilities can be used.",
+     "AIforce exposes Salesforce through skills, Model Context Protocols (MCPs), APIs, metadata, and the Headless Experience Layer.",
+     "Teams can work in Teams, developers can build in Cursor or Claude Code, and organizations can build custom experiences in the framework of their choice. All of them use the same Salesforce data, workflows, security, and governance."
+    ]
+   },
+   {
+    "heading": "Opportunities for developers: the Salesforce Headless Toolkit",
+    "points": [
+     "Developers outside the Salesforce ecosystem used to face a steep learning curve. Now a developer using Claude Code, Cursor, or Windsurf can build on Salesforce without learning a new IDE or platform from scratch.",
+     "Skills: 30+ prebuilt skills give any coding agent the knowledge to discover, understand, and act on Salesforce natively.",
+     "MCP/APIs: 60+ MCP tools and a full suite of Salesforce APIs give external developers deep, native access to the platform.",
+     "Metadata: rich org-aware grounding gives agents and tools an understanding of your data model, objects, fields, and configurations.",
+     "Headless Experience Layer (HXL): a flexible rendering layer that lets agents and apps surface experiences in any channel or interface, such as Slack, Teams, WhatsApp, and Voice.",
+     "Developers get the full power of Salesforce from any tool while staying within a secure, governed, and trusted foundation."
+    ]
+   },
+   {
+    "heading": "Opportunities for business users",
+    "points": [
+     "Business users in Slack, Microsoft Teams, WhatsApp, or ChatGPT can see Salesforce data, trigger workflows, and take action directly in those environments.",
+     "The experience is seamless. Users get the power of the Salesforce Platform without opening the Salesforce UI."
+    ]
+   },
+   {
+    "heading": "Four business value pillars",
+    "points": [
+     "Adoption: bringing workflows to where users already live removes the friction of getting them to log in to Salesforce consistently.",
+     "Reach: frontline workers, field teams, and external partners who never had Salesforce access can join Salesforce-powered workflows through Slack or Teams.",
+     "Speed: less app switching improves daily productivity.",
+     "AI agent strategy: agents get real business data, governed workflows, and accountability, which helps them move from pilot to production."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "AIforce",
+    "definition": "The platform and functionality that lets humans and agents work together across any surface, tool, or environment, with Salesforce data, logic, and governance accessible from anywhere."
+   },
+   {
+    "term": "Headless",
+    "definition": "Salesforce business logic, data, workflows, permissions, and governance are accessible from anywhere without requiring anyone to open the Salesforce UI."
+   },
+   {
+    "term": "Agentic enterprise",
+    "definition": "An organization where agents span every system and workflow, work moves autonomously, and needs are anticipated."
+   },
+   {
+    "term": "Salesforce Headless Toolkit",
+    "definition": "The set of components that powers AIforce for developers: skills, MCP/APIs, metadata, and the Headless Experience Layer."
+   },
+   {
+    "term": "Skills",
+    "definition": "30+ prebuilt skills that give coding agents the knowledge to discover, understand, and act on Salesforce natively."
+   },
+   {
+    "term": "MCP (Model Context Protocol)",
+    "definition": "A way of exposing Salesforce capabilities to agents. The toolkit includes 60+ MCP tools alongside Salesforce APIs."
+   },
+   {
+    "term": "Metadata",
+    "definition": "Org-aware grounding that gives agents and tools an understanding of your data model, objects, fields, and configurations."
+   },
+   {
+    "term": "Headless Experience Layer (HXL)",
+    "definition": "A flexible rendering layer that lets agents and apps surface experiences across channels such as Slack, Teams, WhatsApp, and Voice."
+   },
+   {
+    "term": "Lightning Experience",
+    "definition": "The traditional browser-based Salesforce UI. Headless extends it and does not replace it."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what an agentic enterprise is.",
+   "I can define headless and say why it doesn't replace Lightning Experience.",
+   "I can explain how agents inherit security and governance.",
+   "I can name the four Headless Toolkit components: skills, MCP/APIs, metadata, and HXL.",
+   "I can describe how developers and business users benefit.",
+   "I can list the four value pillars: adoption, reach, speed, and AI agent strategy."
+  ],
+  "quiz": [
+   {
+    "question": "What is the primary purpose of headless functionality in Salesforce?",
+    "options": [
+     "To replace the Salesforce Lightning Experience.",
+     "To make Salesforce data, logic, workflows, and governance accessible from anywhere.",
+     "To require developers to use Salesforce-specific development tools.",
+     "To eliminate the need for AI agents."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Headless makes Salesforce data, logic, workflows, and governance reachable from any tool or surface. It expands Lightning Experience and doesn't replace it. It doesn't force Salesforce-specific tools, and it supports AI agents."
+   },
+   {
+    "question": "How do headless experiences drive adoption and reach for business users?",
+    "options": [
+     "It requires all users to undergo extensive training in the Lightning UI.",
+     "It brings workflows directly to the surfaces users already use, like Slack and Microsoft Teams.",
+     "It requires business users to learn how to write code to access their data.",
+     "It automatically migrates all legacy data into a separate AI database."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Bringing workflows to tools users already use, such as Slack and Teams, removes login friction and extends access to people who never had Salesforce. The other options describe things headless doesn't do."
+   },
+   {
+    "question": "Which of the following are components of the Salesforce Headless Toolkit?",
+    "options": [
+     "Skills",
+     "MCP/APIs",
+     "Metadata",
+     "Headless Experience Layer (HXL)",
+     "Visualforce pages only"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The toolkit consists of skills, MCP/APIs, metadata, and the HXL. Visualforce pages are not listed as a component."
+   },
+   {
+    "question": "What do agents inherit when they access Salesforce through headless?",
+    "options": [
+     "Only read access to data",
+     "Security and governance, including permissions, compliance rules, and approval chains",
+     "Nothing, so governance must be rebuilt in each tool",
+     "Only the Lightning UI components"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agents inherit the security and governance built in Salesforce. These travel with the platform wherever it is accessed."
+   },
+   {
+    "question": "Which component is a flexible rendering layer that surfaces experiences in channels like Slack, Teams, WhatsApp, and Voice?",
+    "options": [
+     "Skills",
+     "Metadata",
+     "Headless Experience Layer (HXL)",
+     "Lightning Experience"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The HXL renders experiences across any channel or interface. Skills teach coding agents about Salesforce, and metadata grounds agents in the org."
+   },
+   {
+    "question": "What does the metadata component provide to agents and tools?",
+    "options": [
+     "Prebuilt UI themes",
+     "Org-aware grounding in your data model, objects, fields, and configurations",
+     "A replacement for APIs",
+     "Billing information"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Metadata gives rich org-aware grounding so agents can act intelligently within your specific Salesforce environment."
+   },
+   {
+    "question": "Which are the four core value pillars of headless experiences?",
+    "options": [
+     "Adoption, reach, speed, and AI agent strategy",
+     "Cost, security, branding, and storage",
+     "Training, migration, licensing, and reporting",
+     "Adoption, retention, pricing, and hardware"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit names adoption, reach, speed, and AI agent strategy as the four pillars."
+   },
+   {
+    "question": "A developer using Cursor or Windsurf wants to build on Salesforce. What does headless change for them?",
+    "options": [
+     "They must learn a new IDE first.",
+     "They can build on Salesforce without learning a new IDE or platform from scratch.",
+     "They must leave their tool and use Lightning Experience.",
+     "They can't use APIs."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Headless Toolkit lets developers use their existing tools while accessing Salesforce through skills, MCP tools, APIs, and metadata."
+   },
+   {
+    "question": "Which statement about headless and Lightning Experience is correct?",
+    "options": [
+     "Headless is an \"and,\" not an \"or\": it expands where Salesforce can be used.",
+     "Headless makes Lightning Experience obsolete.",
+     "Headless is only for external partners.",
+     "Headless requires a separate security model."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Headless extends Salesforce beyond traditional interfaces while using the same data, workflows, security, and governance. It does not replace Lightning Experience."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

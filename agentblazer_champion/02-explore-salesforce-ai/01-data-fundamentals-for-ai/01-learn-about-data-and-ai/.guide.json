@@ -1,0 +1,205 @@
+{
+ "guide": {
+  "overview": "This unit introduces three foundations: what data is and why it matters, how data-driven decision-making differs from traditional decision-making, and what artificial intelligence (AI) is and why it matters across industries. It takes about 5 minutes. The key idea is that data fuels better decisions, and data is also what enables AI to learn and do work that would normally require human intelligence. The unit ends with a challenge worth 100 points. The next unit goes deeper into data types, data cleaning, and data sources.",
+  "key_learnings": [
+   {
+    "heading": "The Importance of Data",
+    "points": [
+     "Data is a collection of facts, figures, statistics, documents, images, videos, and anything else that gives insight into aspects of the world.",
+     "Data is an essential part of modern life and the economy. Technology lets businesses collect, store, and analyze vast amounts of data to understand their operations and customers.",
+     "Data can be considered the most valuable asset in the modern world. It is collected in many forms and generated at an unprecedented rate.",
+     "Businesses and governments use data to understand consumer behavior, market trends, and other important factors.",
+     "Business and Finance: analyzing data helps businesses identify new opportunities and develop products and services that meet customer needs.",
+     "Healthcare and Medicine: analyzing data helps researchers find patterns and correlations that can lead to breakthrough discoveries, and it plays a crucial role in developing new treatments and cures.",
+     "Other industries: data can improve operations and drive business success in almost any industry."
+    ]
+   },
+   {
+    "heading": "Data-Driven Decision-Making",
+    "points": [
+     "Data-driven decision-making means making decisions based on data analysis rather than intuition or personal experience.",
+     "It is increasingly important in modern organizations because so much data is available. It can give more accurate and reliable insights into business operations, customer behavior, and market trends.",
+     "Traditional decision-making relies on intuition, personal experience, and other subjective factors. It can work in some situations, but it can lead to biased decisions and missed opportunities.",
+     "To implement it, organizations must collect, store, and analyze data effectively. Tools and techniques include data visualization, statistical analysis, and machine learning (ML).",
+     "Benefit - Provides insights: analysis reveals patterns and correlations that may not be apparent otherwise, leading to more-informed decisions.",
+     "Benefit - Improves performance: it helps identify where to reduce costs, improve efficiency, and optimize operations.",
+     "Benefit - Increases competitiveness: insights into customer behavior and market trends help organizations develop products and services that better serve customers."
+    ]
+   },
+   {
+    "heading": "The Significance of AI",
+    "points": [
+     "AI is a branch of computer science in which computer systems use data to draw inferences, perform tasks, and solve problems with human-like reasoning.",
+     "AI matters because it can automate tasks, improve efficiency, and reduce costs. It is used in healthcare, finance, transportation, and manufacturing.",
+     "Data is essential in enabling AI to learn and perform work that would normally require human intelligence.",
+     "Healthcare: AI needs large datasets of medical images and patient data to identify health risks. Applications are medical imaging (more accurate detection of diseases and injuries), drug discovery (developing drugs more quickly), and real-time patient monitoring (more personalized care).",
+     "Finance: AI analyzes large amounts of financial data to make investment decisions and detect fraud. Applications are fraud detection, credit scoring (more accurate assessments of creditworthiness), and investment management.",
+     "Manufacturing: AI uses sensor and production data to monitor equipment, spot maintenance issues, and optimize production. Applications are quality control (identifying defects), predictive maintenance (reducing downtime), and supply chain optimization.",
+     "By using AI, businesses can improve operations and serve customers better, leading to increased competitiveness and better outcomes."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data",
+    "definition": "A collection of facts, figures, statistics, documents, images, videos, and anything else that provides insight into aspects of the world."
+   },
+   {
+    "term": "Data-driven decision-making",
+    "definition": "Making decisions based on data analysis rather than intuition or personal experience."
+   },
+   {
+    "term": "Traditional decision-making",
+    "definition": "Decision-making that relies on intuition, personal experience, and other subjective factors. It can lead to bias and missed opportunities."
+   },
+   {
+    "term": "Artificial intelligence (AI)",
+    "definition": "A branch of computer science in which computer systems use data to draw inferences, perform tasks, and solve problems with human-like reasoning."
+   },
+   {
+    "term": "Machine learning (ML)",
+    "definition": "A technique used, along with data visualization and statistical analysis, to analyze data for data-driven decision-making."
+   },
+   {
+    "term": "Predictive maintenance",
+    "definition": "An AI application in manufacturing that reduces downtime and improves efficiency by identifying maintenance issues."
+   },
+   {
+    "term": "Fraud detection",
+    "definition": "An AI application in finance that helps institutions identify fraudulent transactions more quickly and accurately."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define data and give examples of its forms (facts, figures, statistics, documents, images, videos).",
+   "I can explain why data is considered a valuable asset and give examples from business and finance and from healthcare.",
+   "I can contrast data-driven and traditional decision-making.",
+   "I can list the tools used for data-driven decision-making: data visualization, statistical analysis, and ML.",
+   "I can name the three benefits: provides insights, improves performance, and increases competitiveness.",
+   "I can define AI and explain why it matters (automation, efficiency, lower cost).",
+   "I can give AI applications for healthcare, finance, and manufacturing.",
+   "I know the next unit covers data types, data cleaning, and data sources."
+  ],
+  "quiz": [
+   {
+    "question": "What’s the difference between data-driven decision-making and traditional decision-making?",
+    "options": [
+     "Data-driven decision-making is based on intuition and personal experience, while traditional decision-making is based on data analysis.",
+     "Data-driven decision-making is based on data analysis, while traditional decision-making is based on intuition and personal experience.",
+     "Data-driven decision-making and traditional decision making are the same.",
+     "Traditional decision-making is becoming more important in modern organizations, while data-driven decision-making was more prominent in the past."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data-driven decision-making relies on data analysis. Traditional decision-making relies on intuition, personal experience, and other subjective factors. The first option reverses the two. The third is wrong because they differ. The fourth is wrong because data-driven decision-making is increasingly important."
+   },
+   {
+    "question": "True or false: AI is a technology that enables machines to learn and perform tasks that would normally require human intelligence.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "True. Data enables AI to learn and perform work that would normally require human intelligence."
+   },
+   {
+    "question": "Which of the following is listed as a risk of traditional decision-making?",
+    "options": [
+     "It can lead to biased decisions and missed opportunities.",
+     "It requires machine learning.",
+     "It needs large datasets of medical images.",
+     "It can only be used in manufacturing."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Because it relies on subjective factors, traditional decision-making can lead to biased decisions and missed opportunities. The other options are unrelated to it."
+   },
+   {
+    "question": "Which tools and techniques does the unit mention for implementing data-driven decision-making?",
+    "options": [
+     "Data visualization",
+     "Statistical analysis",
+     "Machine learning",
+     "Guesswork based on personal experience"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Data visualization, statistical analysis, and machine learning are the tools named. Relying on personal experience is traditional decision-making."
+   },
+   {
+    "question": "Which is a key benefit of data-driven decision-making described in the unit?",
+    "options": [
+     "It identifies patterns and correlations that may not be apparent through other means.",
+     "It removes the need to collect data.",
+     "It guarantees lower prices for customers.",
+     "It replaces all human employees."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The \"Provides insights\" benefit is that analysis reveals patterns and correlations that may not be apparent otherwise. The other statements are not claims made in the unit."
+   },
+   {
+    "question": "Which best defines AI as described in this unit?",
+    "options": [
+     "A branch of computer science in which computer systems use data to draw inferences, perform tasks, and solve problems with human-like reasoning.",
+     "A storage system for documents and images.",
+     "A method of making decisions using intuition.",
+     "A type of data visualization chart."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "AI is a branch of computer science where systems use data to draw inferences, perform tasks, and solve problems with human-like reasoning."
+   },
+   {
+    "question": "Which AI application belongs to the finance industry?",
+    "options": [
+     "Fraud detection",
+     "Predictive maintenance",
+     "Medical imaging",
+     "Supply chain optimization"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Fraud detection, credit scoring, and investment management are finance applications. Predictive maintenance and supply chain optimization are manufacturing. Medical imaging is healthcare."
+   },
+   {
+    "question": "In manufacturing, what kind of data does AI use to monitor equipment performance and identify maintenance issues?",
+    "options": [
+     "Sensor and production data",
+     "Medical images",
+     "Credit scores",
+     "Social media posts"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says manufacturing AI uses sensor and production data. Medical images are for healthcare, and credit scores relate to finance."
+   },
+   {
+    "question": "Why is data described as essential to AI?",
+    "options": [
+     "It enables AI to learn and perform work that would normally require human intelligence.",
+     "It makes AI unnecessary.",
+     "It is only used to store results.",
+     "It is only needed in healthcare."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data is what AI learns from and uses to draw inferences. It matters across industries, including healthcare, finance, and manufacturing."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

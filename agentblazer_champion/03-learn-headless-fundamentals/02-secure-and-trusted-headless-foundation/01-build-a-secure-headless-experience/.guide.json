@@ -1,0 +1,262 @@
+{
+ "guide": {
+  "overview": "This unit introduces security and governance for headless Salesforce experiences, where users, apps and agents reach Salesforce data and processes outside the traditional Salesforce UI. It explains your role (everyone can be a builder, so everyone asks the right questions, sets up governance and monitoring, and responds to issues). It also covers the four-step approach to governance and monitoring and the \"tree\" model of visible and unseen security layers. Finally, it covers the first principle, \"open access, not open bypass\", and the three tools that control what agents can reach through Salesforce Hosted MCP Servers. The unit takes about 10 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Why headless needs governance",
+    "points": [
+     "Headless capabilities expand access to Salesforce data and processes beyond the traditional Salesforce interface, creating new places where users, apps and agents can request access.",
+     "Admins don't need to become security engineers. The usual access questions still apply: Who needs access, at what level, and what can they do?",
+     "The badge covers AI security and governance in headless experiences, how to determine access, how to monitor activity, and how to create a response plan."
+    ]
+   },
+   {
+    "heading": "Your role in headless security",
+    "points": [
+     "In headless, traditional roles have shifted and any user can choose to be a builder, including people who identify as admins.",
+     "Admin builders don't have to code or investigate every part themselves. All users need to ask the right questions, establish governance and monitoring processes, and address issues when they occur.",
+     "Understanding the mechanics and tools behind a secure, trusted headless experience helps in both personal and professional use cases."
+    ]
+   },
+   {
+    "heading": "Governance and monitoring",
+    "points": [
+     "Governance and monitoring for headless use cases is the set of rules and tools used to manage, track and secure disconnected front-end apps and back-end services.",
+     "Governance sets policies for data access and who accesses it, whether a human or an agent. Monitoring observes processes to catch and fix issues quickly.",
+     "Know the task: understand the use case, owner, users, data and actions.",
+     "Limit access: grant only the access the use case or task needs.",
+     "Monitor: watch the task, know what's normal, and identify which critical steps require review.",
+     "Stop issues: know how to stop a task, who to contact, and how access can be cut off if needed."
+    ]
+   },
+   {
+    "heading": "Grow a strong tree: seen and unseen layers",
+    "points": [
+     "The tree analogy: a tree can look healthy, but weak roots mean it can't withstand strong wind. Headless architecture needs attention to all layers, not just what is visible.",
+     "Visible surface (limbs and leaves): user-facing touchpoints such as Slack, conversational chat interfaces and visible user actions.",
+     "Trust Layer (trunk): the Einstein Trust Layer is the central pillar, mediating traffic, enforcing data masking, and supporting secure execution between hidden policies and surface-level requests.",
+     "Underground foundation (roots): back-end security controls such as role-based policies, access rules and fundamental user permissions.",
+     "The unseen roots include identity and authentication, access controls and permissions, field-level security (FLS), role-based access control (RBAC), compliance and audit trails, data lineage and traceability, real-time monitoring, network security (encryption in transit, network isolation) and data loss prevention.",
+     "When these elements are missing, failures compound and can appear unexpectedly, for example an agent sharing or deleting data it shouldn't.",
+     "With a DIY integration connecting external AI tools to Salesforce data, you can build beautiful trees, but you must also create the security and governance controls yourself. If even one root is missing or shallow, there is risk.",
+     "The Salesforce Platform provides these capabilities for traditional and headless deployments, based on two principles about access and controls. This unit covers the first."
+    ]
+   },
+   {
+    "heading": "Principle 1: Open access, not open bypass",
+    "points": [
+     "A headless call, from Claude Code or any external agent, inherits the exact same governance as a traditional Salesforce call. The connection or surface changes, but the security model and credential checks are identical.",
+     "Salesforce Hosted MCP Servers are disabled by default. Admins explicitly enable the servers agents can access, so nothing is exposed until an admin deliberately opens it.",
+     "When an agent calls a Hosted MCP Server to retrieve a customer record, it goes through the same identity verification, field-level security checks and governance enforcement as a user clicking a button in the UI.",
+     "Read-only servers expose data without allowing write operations, limiting the blast radius of any agent error.",
+     "Named queries are parameterized query expressions scoped to what the agent needs.",
+     "Custom Apex actions expose only specific operations, defined with `@InvocableMethod`, for precise control over what agents can do.",
+     "The next unit moves to actionable security: the principle of least privilege and scoping permissions for headless agents."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Headless experience",
+    "definition": "Access to Salesforce data and processes from front-end apps, services or agents outside the traditional Salesforce interface."
+   },
+   {
+    "term": "Governance",
+    "definition": "Policies for data access and who (human or agent) accesses it."
+   },
+   {
+    "term": "Monitoring",
+    "definition": "Observing processes to catch and fix issues quickly."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "The trunk of the tree model. It mediates traffic, enforces data masking and supports secure execution between hidden policies and surface requests."
+   },
+   {
+    "term": "Field-level security (FLS)",
+    "definition": "Controls which specific fields within a record are visible."
+   },
+   {
+    "term": "Role-based access control (RBAC)",
+    "definition": "Controls what actions a role can perform."
+   },
+   {
+    "term": "Open access, not open bypass",
+    "definition": "Principle that headless calls inherit the same governance and credential checks as traditional Salesforce calls."
+   },
+   {
+    "term": "Salesforce Hosted MCP Server",
+    "definition": "A Salesforce-hosted server that agents call to access Salesforce. It is disabled by default and must be explicitly enabled by an admin."
+   },
+   {
+    "term": "Read-only server",
+    "definition": "An MCP server that exposes data without write operations, limiting the blast radius of agent errors."
+   },
+   {
+    "term": "Named query",
+    "definition": "A parameterized query expression scoped to what the agent needs."
+   },
+   {
+    "term": "Custom Apex action",
+    "definition": "An operation exposed to agents via `@InvocableMethod`, giving precise control over what agents can do."
+   },
+   {
+    "term": "DIY integration",
+    "definition": "A do-it-yourself integration connecting external AI tools to Salesforce data, where you must build the security and governance controls yourself."
+   },
+   {
+    "term": "Data lineage",
+    "definition": "The ability to track where data originated."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why headless access needs governance and what the shifted builder role means.",
+   "I can list the four governance steps: know the task, limit access, monitor, stop issues.",
+   "I can map the tree analogy: visible surface, Trust Layer trunk and underground foundation roots.",
+   "I can name at least six unseen foundation elements, such as FLS, RBAC, audit trails and DLP.",
+   "I can state \"open access, not open bypass\" and explain it.",
+   "I know Hosted MCP Servers are disabled by default and must be enabled by an admin.",
+   "I can name the three access-control tools: read-only servers, named queries and custom Apex actions with `@InvocableMethod`.",
+   "I can explain the risk of DIY integrations."
+  ],
+  "quiz": [
+   {
+    "question": "Which component represents an unseen foundation that secures a headless architecture in Salesforce?",
+    "options": [
+     "Slack and conversational chat interfaces",
+     "Field-level security and role-based access controls",
+     "User-facing action buttons",
+     "External model provider prompt logs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "FLS and RBAC are part of the underground foundation (roots) of access controls and permissions. Slack, chat interfaces and action buttons are the visible surface. Prompt logs from an external provider are not described as part of the foundation."
+   },
+   {
+    "question": "What does the \"open access, not open bypass\" principle mean for headless calls to Salesforce?",
+    "options": [
+     "External agents bypass security checks to reduce API latency.",
+     "Admins must grant full system administrator permissions to external AI tools.",
+     "A headless call inherits the exact same governance and security checks as a traditional user call.",
+     "Hosted MCP Servers are automatically enabled for all connected apps."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Headless calls get the same identity verification, FLS checks and governance as UI calls. Nothing is bypassed, no blanket admin permissions are needed, and Hosted MCP Servers are disabled by default."
+   },
+   {
+    "question": "What is the default state of Salesforce Hosted MCP Servers?",
+    "options": [
+     "Enabled for all users",
+     "Disabled until an admin explicitly enables them",
+     "Enabled for read-only access",
+     "Enabled only for Slack"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "They are disabled by default, and nothing is exposed until an admin makes a deliberate decision to open it."
+   },
+   {
+    "question": "In the tree analogy, what does the Einstein Trust Layer represent?",
+    "options": [
+     "Roots",
+     "Limbs and leaves",
+     "Trunk",
+     "Soil"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Einstein Trust Layer is the trunk, the central pillar that mediates traffic and enforces data masking. The roots are back-end security controls, and the limbs and leaves are the visible surface."
+   },
+   {
+    "question": "Which are tools for controlling what agents can access through Hosted MCP servers?",
+    "options": [
+     "Read-only servers",
+     "Named queries",
+     "Custom Apex actions using `@InvocableMethod`",
+     "Unrestricted API tokens"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The three tools are read-only servers, named queries and custom Apex actions. Unrestricted tokens would contradict the governance approach."
+   },
+   {
+    "question": "Which step of the governance approach covers knowing how to stop a task, who to contact, and how access can be cut off?",
+    "options": [
+     "Know the task",
+     "Limit access",
+     "Monitor",
+     "Stop issues"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The Stop issues step covers how to stop a task, who to contact and how to revoke access. Monitoring is about watching for what is normal and identifying critical steps."
+   },
+   {
+    "question": "Why does a read-only MCP server help security?",
+    "options": [
+     "It encrypts all data",
+     "It limits the blast radius of an agent error by disallowing write operations",
+     "It removes the need for field-level security",
+     "It disables identity checks"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "By exposing data without write operations, a read-only server limits the damage an agent mistake can cause. It doesn't replace FLS or identity checks."
+   },
+   {
+    "question": "Which statement about your role in headless security is accurate?",
+    "options": [
+     "Only developers need to think about security",
+     "Admins must personally investigate every part of a headless experience",
+     "All users should ask the right questions, establish governance and monitoring, and address issues",
+     "Security is entirely handled by the external AI tool"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Any user can be a builder in headless. Admin builders don't need to code or investigate everything, but everyone asks the right questions, sets up governance and monitoring, and responds to issues."
+   },
+   {
+    "question": "Which of these are part of the unseen underground foundation?",
+    "options": [
+     "Identity and authentication",
+     "Compliance and audit trails",
+     "Data loss prevention",
+     "Conversational chat interface"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Identity, audit trails and data loss prevention are unseen roots. The chat interface is part of the visible surface."
+   },
+   {
+    "question": "What is the main risk of a DIY integration connecting external AI tools to Salesforce data?",
+    "options": [
+     "It can't display a user interface",
+     "You must build the security and governance controls yourself, and a missing or shallow control can cause failures such as an agent sharing or deleting data it shouldn't",
+     "It always uses Hosted MCP Servers",
+     "It prevents any monitoring"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A DIY integration can look good on the surface, but you are responsible for building the roots. Missing controls compound into unexpected failures."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

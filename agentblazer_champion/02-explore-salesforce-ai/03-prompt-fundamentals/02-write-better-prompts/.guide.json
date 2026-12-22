@@ -1,0 +1,209 @@
+{
+ "guide": {
+  "overview": "This unit teaches you how to write prompts that give consistent, reliable results. You learn how to fence off input data with triple quotes (\"\"\") so the model treats it as data and not as extra instructions. You also learn five best practices: be specific, use the reference-once principle, use consistent formatting, test and iterate, and document your prompts. A complete example for Tranquil Trails Resort shows a well-structured prompt with Role, Context, Task, Instructions, Format, Constraints and a data block. The main point is that a well-structured prompt produces a repeatable output, which is what makes prompts useful in business.",
+  "key_learnings": [
+   {
+    "heading": "Organizing complex prompts with triple quotes",
+    "points": [
+     "When a prompt mixes instructions with information, the model can treat that information as extra instructions.",
+     "Triple quotes (\"\"\") act as a fence around data. Everything outside the fence is what you want the model to do. Everything inside is the information to work with.",
+     "Triple quotes are different from regular quotation marks. Regular quotes mark spoken words. Triple quotes mark a block of input data, such as a case record, an email thread or merge field values.",
+     "Triple quotes don't quote the customer. They tell the model that the block is data to use, not instructions to follow.",
+     "Fencing the data keeps a customer's words from being treated as extra commands. It also makes the prompt easier to scan and update.",
+     "In the refund example, the 'before' prompt mixes the customer's words with instructions. The 'after' prompt separates them into a role, a Task, an Instructions list and a Case Details block fenced in triple quotes."
+    ]
+   },
+   {
+    "heading": "Five best practices for better prompts",
+    "points": [
+     "Be specific. Instead of 'Write a good email', say 'Write a professional email apologizing for a 3-week refund delay, explaining the refund process, and promising resolution within 5 business days.'",
+     "Use the reference-once principle. Repeating the same data in a single prompt can lead to unexpected or inconsistent results. This matters most in Prompt Builder, where multiple merge fields may reference overlapping data.",
+     "Use consistent formatting. Format prompts the same way every time so they are easier to reuse and update.",
+     "Test and iterate. Always test with real data. If the output isn't what you expected, refine the prompt and try again.",
+     "Document your prompts. Keep notes on what works and what doesn't so you build better prompts faster."
+    ]
+   },
+   {
+    "heading": "Real-world example: Tranquil Trails Resort",
+    "points": [
+     "The prompt is organized into labeled parts: Role (guest services manager), Context (luxury mountain resort known for hiking, spa services and farm-to-table dining), Task (a thank-you email after checkout), Instructions, Format and Constraints.",
+     "Instructions include thanking the guest, mentioning specific activities, referencing something personal from their comment, including a special offer, keeping a warm tone and closing with an invitation to return.",
+     "Format asks for a professional email with a subject line and body text only (no HTML).",
+     "Constraints keep the email under 200 words and make it feel personal, not generic.",
+     "The guest data (name, stay, room, activities, comment) sits inside triple quotes, separate from the instructions.",
+     "A well-structured prompt produces a repeatable output, not just a better one.",
+     "The next unit covers four design patterns for the most common prompting tasks."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Triple quotes (\"\"\")",
+    "definition": "A fence placed around input data in a prompt. It tells the model the block is data to use, not instructions to follow."
+   },
+   {
+    "term": "Reference-once principle",
+    "definition": "Avoid repeating the same data multiple times in a single prompt, because repetition can cause unexpected or inconsistent results."
+   },
+   {
+    "term": "Merge field",
+    "definition": "A placeholder in Prompt Builder that inserts record data into a prompt. Several merge fields may reference overlapping data."
+   },
+   {
+    "term": "Prompt Builder",
+    "definition": "The Salesforce tool for creating prompts that use merge fields to bring in data."
+   },
+   {
+    "term": "Consistent formatting",
+    "definition": "Structuring prompts the same way every time so they are easy to reuse and update."
+   },
+   {
+    "term": "Test and iterate",
+    "definition": "Test a prompt with real data and refine it until the output matches what you expect."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Refund email prompt fenced with triple quotes",
+    "language": "",
+    "code": "You are a customer service representative.\nTask: Write a response email to this customer\nInstructions:\n- Start with a sincere apology\n- Explain our refund process\n- Provide a specific timeline for resolution\n- Keep the response under 100 words\n- Use a professional but empathetic tone\nCase Details:\n\"\"\"\nCase Number: 00012345\nIssue: Refund delay\nWait time: 3 weeks\nCustomer message:\nI've been waiting 3 weeks for my refund. I'm very frustrated.\n\"\"\""
+   },
+   {
+    "title": "Tranquil Trails structured prompt",
+    "language": "",
+    "code": "Role: You are a guest services manager for Tranquil Trails Resort\nContext: Tranquil Trails is a luxury mountain resort known for hiking, spa services, and farm-to-table dining. This guest has just completed their stay.\nTask: Write a thank-you email to send after a guest checks out\nInstructions:\n- Thank them for their stay\n- Mention specific activities they enjoyed\n- Reference something personal from their comment\n- Include a special offer for their next visit\n- Keep a warm, personal tone\n- Close with an invitation to return\nFormat:\n- Professional email format\n- Subject line included\n- Body text only (no HTML)\nConstraints:\n- Keep the email under 200 words\n- Make it feel personal, not generic\n\"\"\"\nGuest Details:\n- Name: Sarah Martinez\n- Stayed: 3 nights (March 10-13)\n- Room: Mountain View Suite\n- Activities: Spa treatments, guided hiking tour, farm-to-table dinner\n- Comment: \"Best vacation ever. Can't wait to come back!\"\n\"\"\""
+   }
+  ],
+  "revision_checklist": [
+   "I can explain why triple quotes separate instructions from data.",
+   "I can tell triple quotes apart from regular quotation marks.",
+   "I can name the five best practices.",
+   "I can explain the reference-once principle and why it matters in Prompt Builder.",
+   "I can name the parts of the Tranquil Trails prompt: Role, Context, Task, Instructions, Format, Constraints and data.",
+   "I know a well-structured prompt gives repeatable output."
+  ],
+  "quiz": [
+   {
+    "question": "What is the primary purpose of using triple quotes (\"\"\") in a prompt?",
+    "options": [
+     "To clearly separate instructions from data",
+     "To make the prompt look more professional",
+     "To increase the word count of the prompt",
+     "To indicate the end of the prompt"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Triple quotes fence off input data so the model treats it as information to use, not as instructions. The other options describe effects that aren't the purpose."
+   },
+   {
+    "question": "According to the reference-once principle, what should you avoid doing in prompts?",
+    "options": [
+     "Using technical terminology",
+     "Providing too much context",
+     "Using bullet points in instructions",
+     "Repeating the same data multiple times in a single prompt"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Repeating the same data in one prompt can cause unexpected or inconsistent results, especially with overlapping merge fields in Prompt Builder. Terminology, context and bullets are not what the principle addresses."
+   },
+   {
+    "question": "Which of these is NOT one of the five best practices in this unit?",
+    "options": [
+     "Be specific",
+     "Test and iterate",
+     "Use as many merge fields as possible",
+     "Document your prompts"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The five practices are: be specific, use the reference-once principle, use consistent formatting, test and iterate, and document your prompts. Adding many merge fields can cause overlapping data, which goes against reference-once."
+   },
+   {
+    "question": "Why can mixing customer text directly into instructions be a problem?",
+    "options": [
+     "The model may treat the customer text as extra instructions",
+     "The model refuses to read quotation marks",
+     "The prompt becomes too short",
+     "Merge fields stop working"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Without a fence, the model can treat information as additional commands. Triple quotes mark the text as data."
+   },
+   {
+    "question": "Which is the most specific version of a prompt request?",
+    "options": [
+     "Write a good email",
+     "Write an email about a refund",
+     "Write a professional email apologizing for a 3-week refund delay, explaining the refund process, and promising resolution within 5 business days",
+     "Write a long email to the customer"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "It states the tone, purpose, content and timeline. The others are vague."
+   },
+   {
+    "question": "In the Tranquil Trails prompt, what is placed inside the triple quotes?",
+    "options": [
+     "The Role and Context",
+     "The guest details",
+     "The Constraints",
+     "The Format requirements"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The guest's name, stay, room, activities and comment are data, so they are fenced in triple quotes. Role, Context, Format and Constraints are instructions outside the fence."
+   },
+   {
+    "question": "Which practices help make prompts reusable and easier to update? (Select all that apply.)",
+    "options": [
+     "Use consistent formatting",
+     "Document your prompts",
+     "Change the structure every time",
+     "Use triple quotes to separate data"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Consistent formatting, documentation and a fenced data block make prompts easy to scan, reuse and update. Changing the structure each time does the opposite."
+   },
+   {
+    "question": "What should you do if a prompt's output isn't what you expected?",
+    "options": [
+     "Accept it",
+     "Refine the prompt and test again with real data",
+     "Repeat the same data several times in the prompt",
+     "Remove all instructions"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Test and iterate: refine the prompt and try again. Repeating data breaks the reference-once principle."
+   },
+   {
+    "question": "How do triple quotes differ from regular quotation marks?",
+    "options": [
+     "Triple quotes mark spoken words; regular quotes mark data blocks",
+     "Triple quotes mark a block of input data; regular quotes mark spoken words",
+     "They are identical",
+     "Triple quotes end the prompt"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Regular quotes mark spoken words. Triple quotes mark a block of input data such as a case record, email thread or merge field values."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

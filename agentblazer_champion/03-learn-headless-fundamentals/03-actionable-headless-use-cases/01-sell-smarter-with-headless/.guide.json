@@ -1,0 +1,237 @@
+{
+ "guide": {
+  "overview": "This unit shows how Salesforce data reaches sellers without them opening a browser. Using a headless approach, an AI assistant such as Slackbot can answer deal questions and take actions by calling Salesforce through APIs and Model Context Protocol (MCP) endpoints. Two MCP Servers work together: the Slack MCP Server supplies conversational context, and the Salesforce-Hosted MCP Server exposes Agentforce Sales data and logic through tools such as Opportunity Summary, Account Health, Activity Logging and Pipeline Summary. Momentum, built on Einstein Activity Capture and Einstein Conversation Insights, grounds the answers in real seller activity. The unit assumes you have completed Introduction to Salesforce Headless 360.",
+  "key_learnings": [
+   {
+    "heading": "The problem: scattered information",
+    "points": [
+     "Before a customer call, a rep often switches between Salesforce, email and messaging channels to piece together the latest deal status.",
+     "The information exists in Salesforce, but finding it takes time. The goal is to let reps ask a question in a messaging app and get the answer without leaving the conversation."
+    ]
+   },
+   {
+    "heading": "Headless functionality for sales",
+    "points": [
+     "Headless means Salesforce data and business logic are available anywhere, not just in the Salesforce UI.",
+     "In a traditional setup, a rep logs in, navigates to a record and reads it. In a headless setup, Salesforce works in the background and powers AI tools, custom apps and third-party surfaces through APIs and MCP endpoints.",
+     "Example: a rep asks Slackbot, 'What are my top deals closing this quarter?' and gets a Salesforce answer without logging in to Salesforce. Salesforce still does the work, but it is invisible."
+    ]
+   },
+   {
+    "heading": "Two MCP Servers: conversation versus data",
+    "points": [
+     "You need to separate where the conversation happens from where the data lives.",
+     "The Slack MCP Server connects the AI assistant to the team's conversational data (messages, channels, canvases). This gives the agent context about what the rep is working on and who they are talking to.",
+     "The Salesforce-Hosted MCP Server securely exposes Agentforce Sales data, workflows and business logic as API endpoints that the AI assistant can call directly, with no Salesforce UI involved.",
+     "Flow: the assistant understands the chat context through the Slack MCP Server, then calls the Salesforce-Hosted MCP Server to get live data from Agentforce Sales. The answer comes back in the conversation.",
+     "Each call runs through Salesforce trusted business logic and data guardrails. Neither the rep nor the assistant needs to log in to Salesforce."
+    ]
+   },
+   {
+    "heading": "Agentforce Sales MCP tools",
+    "points": [
+     "Opportunity Summary: pulls deal stage, amount, close date and next steps for any opportunity.",
+     "Account Health: surfaces account status, open cases, recent activity and renewal signals.",
+     "Activity Logging: lets a rep log a call note or update a deal stage directly from Slack, and it writes back to Salesforce in real time.",
+     "Pipeline Summary: gives a rep or manager a snapshot of deals by stage, risk and close date without running a report."
+    ]
+   },
+   {
+    "heading": "Grounding the agent in real seller activity",
+    "points": [
+     "A sales agent is only as good as the data grounding it. Headless capabilities use Momentum built on Einstein Activity Capture and Einstein Conversation Insights.",
+     "Email and Calendar Sync: automatically syncs emails and calendar events from the seller's inbox (such as Gmail or Outlook) into Salesforce with no manual logging. Each item is associated with the right opportunity or account.",
+     "Call Intelligence: analyzes call recordings and surfaces key moments such as competitor mentions, pricing objections, next steps and action items. These insights feed directly into the opportunity record.",
+     "Together they ensure that when a rep asks 'What did we discuss on the last call?', the answer reflects what actually happened and not just what was manually logged."
+    ]
+   },
+   {
+    "heading": "Wrap-up",
+    "points": [
+     "Headless capability surfaces Agentforce Sales intelligence in tools sellers already use, such as Slack, to keep them in flow.",
+     "The Slack MCP Server provides context and Salesforce-Hosted MCP Servers provide trusted data. The result is live Salesforce-powered insight without opening a browser.",
+     "Resources: Salesforce Developers on Salesforce Hosted MCP Servers, and the Salesforce Developer Guide on MCP Solutions for Developers."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Headless",
+    "definition": "An approach that makes Salesforce data and business logic available anywhere, through APIs and MCP endpoints, not just inside the Salesforce UI."
+   },
+   {
+    "term": "Model Context Protocol (MCP)",
+    "definition": "A protocol through which AI assistants call tools and data endpoints, such as those exposed by Salesforce and Slack."
+   },
+   {
+    "term": "Slack MCP Server",
+    "definition": "The MCP Server that gives the AI assistant conversational context: messages, channels and canvases."
+   },
+   {
+    "term": "Salesforce-Hosted MCP Server",
+    "definition": "The MCP Server that securely exposes Agentforce Sales data, workflows and business logic as API endpoints the assistant can call without the Salesforce UI."
+   },
+   {
+    "term": "Opportunity Summary",
+    "definition": "MCP tool that returns deal stage, amount, close date and next steps for an opportunity."
+   },
+   {
+    "term": "Account Health",
+    "definition": "MCP tool that returns account status, open cases, recent activity and renewal signals."
+   },
+   {
+    "term": "Activity Logging",
+    "definition": "MCP tool that lets a rep log a call note or update a deal stage from Slack, writing back to Salesforce in real time."
+   },
+   {
+    "term": "Pipeline Summary",
+    "definition": "MCP tool that gives a snapshot of deals by stage, risk and close date without running a report."
+   },
+   {
+    "term": "Momentum",
+    "definition": "The capability, built on Einstein Activity Capture and Einstein Conversation Insights, that grounds the agent in real seller activity."
+   },
+   {
+    "term": "Email and Calendar Sync",
+    "definition": "Automatically syncs emails and calendar events from Gmail or Outlook into Salesforce and associates them with the right opportunity or account."
+   },
+   {
+    "term": "Call Intelligence",
+    "definition": "Analyzes call recordings to surface competitor mentions, pricing objections, next steps and action items, feeding them into the opportunity record."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what headless means for sellers: Salesforce works invisibly via APIs and MCP endpoints.",
+   "I can describe the difference between the Slack MCP Server (context) and the Salesforce-Hosted MCP Server (data and logic).",
+   "I can name the four Agentforce Sales MCP tools and what each does.",
+   "I can say which tool to use for open cases and renewal signals (Account Health).",
+   "I can explain how Momentum, Einstein Activity Capture and Einstein Conversation Insights ground the agent.",
+   "I can distinguish Email and Calendar Sync from Call Intelligence.",
+   "I know that calls run through Salesforce trusted business logic and data guardrails."
+  ],
+  "quiz": [
+   {
+    "question": "A sales rep asks a question to an AI assistant in Slack, “What's the status of our top renewal this quarter?” The assistant returns the deal stage, renewal amount, and open case count all from Salesforce within seconds. What Salesforce capability made this response possible?",
+    "options": [
+     "A Lightning web component embedded inside the Slack message",
+     "A manual data export from Salesforce synced to Slack every week",
+     "A scheduled Salesforce report emailed to the rep each morning",
+     "The Salesforce-Hosted MCP Server, which exposes sales data as API endpoints that the AI assistant can call in real time"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The Salesforce-Hosted MCP Server exposes Agentforce Sales data as API endpoints the assistant calls live. The other options are weekly, scheduled or UI-embedded approaches that are not real-time headless access."
+   },
+   {
+    "question": "A sales rep needs to quickly check an account's open cases and renewal signals without leaving their messaging app. Which Agentforce Sales MCP tool should the AI assistant call to retrieve this data?",
+    "options": [
+     "Opportunity Summary",
+     "Account Health",
+     "Pipeline Summary",
+     "Activity Logging"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Account Health surfaces account status, open cases, recent activity and renewal signals. Opportunity Summary covers deal details, Pipeline Summary covers deals by stage, risk and close date, and Activity Logging writes updates back."
+   },
+   {
+    "question": "What role does the Slack MCP Server play?",
+    "options": [
+     "It stores opportunity records",
+     "It gives the assistant conversational context such as messages, channels and canvases",
+     "It analyzes call recordings",
+     "It syncs Outlook calendars"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Slack MCP Server provides conversation context. Data comes from the Salesforce-Hosted MCP Server, and call analysis comes from Call Intelligence."
+   },
+   {
+    "question": "Which tool lets a rep log a call note or update a deal stage directly from Slack, writing back to Salesforce in real time?",
+    "options": [
+     "Activity Logging",
+     "Pipeline Summary",
+     "Account Health",
+     "Opportunity Summary"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Activity Logging is the write-back tool. The others are used to read deal, pipeline or account information."
+   },
+   {
+    "question": "A sales manager wants a snapshot of deals by stage, risk and close date without running a report. Which tool fits?",
+    "options": [
+     "Opportunity Summary",
+     "Account Health",
+     "Pipeline Summary",
+     "Call Intelligence"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Pipeline Summary gives deals by stage, risk and close date. Opportunity Summary focuses on one opportunity, and Call Intelligence analyzes recordings."
+   },
+   {
+    "question": "Which are true of the headless sales setup described in this unit? Select all that apply.",
+    "options": [
+     "The rep does not need to log in to Salesforce to get the answer",
+     "Calls run through Salesforce trusted business logic and data guardrails",
+     "The assistant reads only data that reps logged manually",
+     "Salesforce powers AI tools, custom apps and third-party surfaces through APIs and MCP endpoints"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Headless means the rep gets Salesforce-powered answers without logging in, with guardrails applied. Data is not limited to manual logging because Momentum syncs email, calendar and call insights automatically."
+   },
+   {
+    "question": "Which capability analyzes call recordings and surfaces competitor mentions, pricing objections, next steps and action items?",
+    "options": [
+     "Email and Calendar Sync",
+     "Call Intelligence",
+     "Account Health",
+     "Slack MCP Server"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Call Intelligence, part of Momentum via Einstein Conversation Insights, analyzes call recordings and feeds insights into the opportunity record."
+   },
+   {
+    "question": "What does Email and Calendar Sync do?",
+    "options": [
+     "Requires reps to manually log each email",
+     "Automatically syncs emails and calendar events from Gmail or Outlook into Salesforce and associates them with the right opportunity or account",
+     "Replaces the Salesforce-Hosted MCP Server",
+     "Generates pipeline reports"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "It is automatic (via Einstein Activity Capture), so the agent's answers reflect real activity without manual logging."
+   },
+   {
+    "question": "Why does the unit stress grounding the sales agent with Momentum?",
+    "options": [
+     "So the agent's answers reflect what actually happened, not just what was manually logged",
+     "So reps must open Salesforce before asking questions",
+     "So Slack channels are archived",
+     "So MCP endpoints are disabled"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A sales agent is only as good as its grounding data. Momentum captures real seller activity so answers such as 'What did we discuss on the last call?' are accurate."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,237 @@
+{
+ "guide": {
+  "overview": "This unit is a short, hands-on scenario set at Coral Cloud Resorts. A guest has left her diaper bag in a beach cabana. You use the Customer Service employee agent in the Employee Agent panel to create a case to find the bag. You then reassign the case to the Housekeeping team and escalate it. The unit takes about 10 minutes and ends with a hands-on challenge (+500 points) in your own Agentforce Playground. The skills are choosing the right employee agent, creating a record with a natural-language prompt, and updating a record (owner and status) through the agent conversation.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Use an agent to create a case to find the missing diaper bag.",
+     "Use an agent to reassign a case to the proper team."
+    ]
+   },
+   {
+    "heading": "The scenario",
+    "points": [
+     "A guest left her diaper bag in a beach cabana. A new family now occupies the cabana and hasn't seen it. The need is urgent.",
+     "The front desk has diapers and supplies for the guest until the bag is found.",
+     "Housekeeping cleans the beach cabanas between guests, so they are the right team to look for the bag.",
+     "Other staff already use employee agents. The pool attendant used one to create a maintenance case for sunglasses and to assign a housekeeping case to restock towels. The Beach Bootcamp coach uses the Guest Agent to book drop-in guests into sessions.",
+     "This unit uses the Customer Service employee agent to create a high-status case."
+    ]
+   },
+   {
+    "heading": "Create the case",
+    "points": [
+     "In the Coral Cloud Resorts app, expand the Employee Agent panel if it isn't visible.",
+     "Click the arrow next to Guest Agent to open the Select Agent menu. Choose the Customer Service Agent, then click Select. Confirm the correct agent is selected.",
+     "In the Agentforce panel, enter the prompt: `Create a case to find the lost blue and white striped diaper bag.`",
+     "The agent replies that the case was created. If case details aren't shown, ask the agent to show you the case."
+    ]
+   },
+   {
+    "heading": "Assign the case to Housekeeping and escalate",
+    "points": [
+     "Assignment Rules are not set up in this org, so the Case Owner is initially you. You must reassign the case manually.",
+     "Click the case number in the agent response (00001068) to open the Case Feed.",
+     "In the agent conversation window, enter: `Reassign the case to Housekeeping.`",
+     "Because the case needs immediate attention, enter: `Change the Status to Escalated.`",
+     "If the agent has trouble changing the status, prompt it again.",
+     "If the Case Owner or Status field on the Case Feed doesn't update automatically, click the case number again in the Agentforce panel to refresh the Case object."
+    ]
+   },
+   {
+    "heading": "Challenge and environment",
+    "points": [
+     "The unit is completed in your own Agentforce Playground. The badge requires a new custom Agentforce Playground.",
+     "The playground has a limited lifetime. If you don't finish all units before the org expires, you lose your work and must start over.",
+     "The challenge is worth +500 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Employee agent",
+    "definition": "An Agentforce agent that helps employees get work done inside Salesforce, for example by creating or updating records from prompts."
+   },
+   {
+    "term": "Customer Service Agent",
+    "definition": "The employee agent selected in this unit to create and update the case."
+   },
+   {
+    "term": "Guest Agent",
+    "definition": "The employee agent selected by default in the panel. Staff use it for tasks such as booking drop-in guests into sessions. Switch away from it for this unit."
+   },
+   {
+    "term": "Employee Agent panel",
+    "definition": "The panel in the Coral Cloud Resorts app where you select an agent and chat with it."
+   },
+   {
+    "term": "Case Owner",
+    "definition": "The user or team responsible for a case. Here it starts as you because Assignment Rules aren't set up, and you reassign it to Housekeeping."
+   },
+   {
+    "term": "Assignment Rules",
+    "definition": "Rules that automatically assign cases to owners. They are not configured in this org."
+   },
+   {
+    "term": "Case Feed",
+    "definition": "The view of a case, opened by clicking the case number in the agent response. You continue the agent conversation from there."
+   },
+   {
+    "term": "Escalated",
+    "definition": "The case Status value you set so the case gets immediate attention."
+   },
+   {
+    "term": "Agentforce Playground",
+    "definition": "A temporary org used to complete hands-on challenges for this badge."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can select the Customer Service Agent from the Select Agent menu in the Employee Agent panel.",
+   "I can recall the prompt that creates the case for the lost blue and white striped diaper bag.",
+   "I know why the Case Owner is initially me (no Assignment Rules).",
+   "I can open the Case Feed by clicking the case number (00001068).",
+   "I can reassign the case to Housekeeping with an agent prompt.",
+   "I can escalate the case by changing its Status to Escalated.",
+   "I know how to refresh the case if the Owner or Status doesn't update.",
+   "I know the playground expires, so I should finish the challenge while the org is active."
+  ],
+  "quiz": [
+   {
+    "question": "Which agent do you select to create the case for the missing diaper bag?",
+    "options": [
+     "Guest Agent",
+     "Customer Service Agent",
+     "Housekeeping Agent",
+     "Maintenance Agent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit has you open the Select Agent menu and choose the Customer Service Agent. The Guest Agent is the default and is used for tasks like booking guests into sessions."
+   },
+   {
+    "question": "Why do you have to reassign the case to Housekeeping yourself?",
+    "options": [
+     "Housekeeping cannot own cases",
+     "Assignment Rules are not set up in this org, so the owner defaults to you",
+     "The agent cannot create cases",
+     "Cases can only be assigned by administrators"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Without Assignment Rules, the Case Owner is the creating user (you), so you reassign the case through the agent."
+   },
+   {
+    "question": "What is the case number used in this unit?",
+    "options": [
+     "00001068",
+     "00000001",
+     "00010680",
+     "00001086"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The agent response shows case number 00001068. Clicking it opens the Case Feed."
+   },
+   {
+    "question": "How do you open the Case Feed from the agent response?",
+    "options": [
+     "Search for Cases in the App Launcher",
+     "Click the case number in the agent response",
+     "Ask Housekeeping to send a link",
+     "Refresh the browser"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says to click the case number, 00001068, in the agent response."
+   },
+   {
+    "question": "Which prompt reassigns the case?",
+    "options": [
+     "Close the case.",
+     "Reassign the case to Housekeeping.",
+     "Delete the case.",
+     "Create a case for Housekeeping."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The prompt used is 'Reassign the case to Housekeeping.' It updates the existing case rather than creating a new one."
+   },
+   {
+    "question": "Why does the unit tell you to change the Status to Escalated?",
+    "options": [
+     "Because the case was created in error",
+     "Because the case needs immediate attention to get the response it needs",
+     "Because escalating assigns the owner automatically",
+     "Because the agent requires it"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The diaper bag is urgent, so the case is escalated for faster attention. Escalating does not assign an owner."
+   },
+   {
+    "question": "The Case Owner or Status on the Case Feed hasn't updated after the agent says it succeeded. What should you do?",
+    "options": [
+     "Create a new case",
+     "Click the case number again in the Agentforce panel to refresh the Case object",
+     "Log out and delete the org",
+     "Nothing; it can't be fixed"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Clicking the case number again refreshes the Case object so the changes show. If the status change fails, you can also prompt the agent again."
+   },
+   {
+    "question": "What should you do if the agent says the case was created but doesn't show the case information?",
+    "options": [
+     "Ask the agent to show you the case",
+     "Restart the playground",
+     "Switch to the Guest Agent",
+     "Create a second case"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit's note says to ask the agent to show you the case."
+   },
+   {
+    "question": "Which statements about the Agentforce Playground for this badge are true? Select all that apply.",
+    "options": [
+     "It's temporary and expires",
+     "If the org expires before you finish, you lose your work and must start over",
+     "It is permanent and never expires",
+     "The badge requires a new custom playground"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The playground has limited time, and unfinished work is lost on expiry. The badge requires a new custom playground. It is not permanent."
+   },
+   {
+    "question": "Why is Housekeeping the right team for this case?",
+    "options": [
+     "They restock towels only",
+     "They clean beach cabanas between guests, where the bag was left",
+     "They run the Beach Bootcamp",
+     "They manage the front desk"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The housekeeping team cleans the cabanas between guests, so they are likely to find and turn in the bag."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

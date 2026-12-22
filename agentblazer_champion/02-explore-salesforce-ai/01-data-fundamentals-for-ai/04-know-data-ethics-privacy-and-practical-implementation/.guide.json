@@ -1,0 +1,246 @@
+{
+ "guide": {
+  "overview": "This unit explains why ethics matters when data is collected and analyzed for AI. It covers the main ethical issues: privacy violations, data breaches and bias. It then covers ways to protect privacy and confidentiality: encryption, anonymization and access controls. It lists strategies for reducing bias and promoting fairness. It introduces four legal and regulatory frameworks: CCPA, HIPAA, GDPR and the EU AI Act. It also covers best practices for data lifecycle management. Finally, it shows how the Einstein Trust Layer puts these principles into practice in Salesforce generative AI.",
+  "key_learnings": [
+   {
+    "heading": "Ethical issues in data collection and analysis",
+    "points": [
+     "Data collection and analysis are critical to AI and machine learning, but they raise ethical concerns about how data is collected, analyzed and used.",
+     "Privacy violations: collecting and analyzing personal information without consent, or using it for purposes other than those it was collected for.",
+     "Data breaches: unauthorized access to or release of sensitive data, which can cause financial or reputational harm to individuals or organizations.",
+     "Bias: systematic errors or inaccuracies in data, algorithms or decision-making processes that can cause unfair or discriminatory outcomes. Bias can be introduced at any stage of the data lifecycle, from collection to algorithmic decision-making."
+    ]
+   },
+   {
+    "heading": "Ensuring data privacy, consent and confidentiality",
+    "points": [
+     "Encryption: protects sensitive data so that only authorized users can access it.",
+     "Anonymization: removes personally identifiable information so data can't be linked back to specific individuals.",
+     "Access controls: limit access to sensitive data to authorized users and make sure data is used only for its intended purpose.",
+     "Privacy and confidentiality matter across the whole data lifecycle, not only at collection."
+    ]
+   },
+   {
+    "heading": "Addressing bias and promoting fairness",
+    "points": [
+     "Diversify data sources so data is representative of the target population and biases in one source are balanced by others.",
+     "Improve data quality: make data accurate, complete and representative, and find and correct errors or biases.",
+     "Conduct bias audits: regularly review data and algorithms for patterns that indicate bias, and take corrective action.",
+     "Incorporate fairness metrics: measure the impact of decisions on different groups and make sure decisions are fair.",
+     "Promote transparency: make data and algorithms available where appropriate, explain how decisions are made, and gather stakeholder feedback."
+    ]
+   },
+   {
+    "heading": "Legal and regulatory frameworks",
+    "points": [
+     "CCPA (California Consumer Privacy Act): applies to companies that do business in California and collect personal data of California residents.",
+     "HIPAA (Health Insurance Portability and Accountability Act): applies to healthcare organizations and governs the use and disclosure of protected health information in the United States.",
+     "GDPR (General Data Protection Regulation): applies to all organizations that process the personal data of European Union residents.",
+     "EU AI Act: comprehensive AI regulation that bans systems with unacceptable risk and sets specific legal requirements for high-risk applications.",
+     "Government agencies enforce these laws. They investigate complaints and data breaches, conduct audits and inspections, impose fines and penalties for noncompliance, and give guidance to organizations."
+    ]
+   },
+   {
+    "heading": "Best practices for data lifecycle management",
+    "points": [
+     "Implement data governance policies and procedures for responsible and ethical collection and use.",
+     "Conduct regular audits and assessments to find weaknesses or vulnerabilities in the data lifecycle.",
+     "Ensure data is accurate, complete and representative of the target population.",
+     "Store data securely and grant access only to authorized users.",
+     "Use data only for its intended purpose and share it only responsibly and ethically.",
+     "Put appropriate safeguards in place to protect data.",
+     "Have data retention policies and securely delete data once it is no longer needed."
+    ]
+   },
+   {
+    "heading": "The Einstein Trust Layer",
+    "points": [
+     "The Einstein Trust Layer is a secure AI architecture built into the Salesforce platform.",
+     "It is a set of agreements, security technology, and data and privacy controls that keep your company safe while you explore generative AI.",
+     "It includes masking sensitive data and merging relevant record data with prompts for more accurate results.",
+     "It lets you use innovations like agents and generative features without risking your reputation."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Bias",
+    "definition": "Systematic errors or inaccuracies in data, algorithms or decision-making that can cause unfair or discriminatory outcomes."
+   },
+   {
+    "term": "Encryption",
+    "definition": "Protecting sensitive data so only authorized users can access it."
+   },
+   {
+    "term": "Anonymization",
+    "definition": "Removing personally identifiable information so data can't be linked back to individuals."
+   },
+   {
+    "term": "Access controls",
+    "definition": "Limits on who can access sensitive data, ensuring it is used only for its intended purpose."
+   },
+   {
+    "term": "Bias audit",
+    "definition": "A regular review of data and algorithms to identify and correct bias."
+   },
+   {
+    "term": "Fairness metrics",
+    "definition": "Measures of how decisions affect different groups of people, used to keep decisions fair."
+   },
+   {
+    "term": "CCPA",
+    "definition": "California Consumer Privacy Act; applies to companies doing business in California that collect personal data of California residents."
+   },
+   {
+    "term": "HIPAA",
+    "definition": "Health Insurance Portability and Accountability Act; governs use and disclosure of protected health information in the US."
+   },
+   {
+    "term": "GDPR",
+    "definition": "General Data Protection Regulation; applies to organizations that process personal data of EU residents."
+   },
+   {
+    "term": "EU AI Act",
+    "definition": "EU regulation that bans AI systems with unacceptable risk and sets legal requirements for high-risk applications."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "Secure AI architecture built into the Salesforce platform, with agreements, security technology, and data and privacy controls for generative AI."
+   },
+   {
+    "term": "Data retention policy",
+    "definition": "A policy defining how long data is kept so it can be securely deleted when no longer needed."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three ethical issues: privacy violations, data breaches and bias.",
+   "Explain encryption, anonymization and access controls.",
+   "List the five bias and fairness strategies.",
+   "Match CCPA, HIPAA, GDPR and EU AI Act to their scope.",
+   "Recall the data lifecycle best practices, including retention and secure deletion.",
+   "Describe the Einstein Trust Layer and what it provides."
+  ],
+  "quiz": [
+   {
+    "question": "True or false: Ensuring data privacy and confidentiality is only important at the data collection stage.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "False. Privacy and confidentiality must be protected throughout the data lifecycle, including storage, use, sharing and deletion."
+   },
+   {
+    "question": "What is GDPR?",
+    "options": [
+     "A data protection law in the United States",
+     "A data protection law that protects European Union residents’ data",
+     "A data protection law in Australia",
+     "A data protection law protecting health data in the US"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "GDPR applies to all organizations that process the personal data of EU residents. The US health data law is HIPAA, and the US state law is CCPA."
+   },
+   {
+    "question": "Which strategy removes personally identifiable information so data can't be linked back to individuals?",
+    "options": [
+     "Encryption",
+     "Anonymization",
+     "Access controls",
+     "Bias audit"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Anonymization removes PII. Encryption restricts readability to authorized users, and access controls limit who can reach the data."
+   },
+   {
+    "question": "Which are strategies for addressing bias and promoting fairness? (Select all that apply.)",
+    "options": [
+     "Diversifying data sources",
+     "Conducting bias audits",
+     "Incorporating fairness metrics",
+     "Keeping algorithms secret from all stakeholders"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists diversifying data sources, improving data quality, bias audits, fairness metrics and transparency. Keeping algorithms secret contradicts promoting transparency."
+   },
+   {
+    "question": "Which regulation governs the use and disclosure of protected health information in the United States?",
+    "options": [
+     "CCPA",
+     "HIPAA",
+     "GDPR",
+     "EU AI Act"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "HIPAA applies to healthcare organizations and protected health information. CCPA covers California residents' personal data, GDPR covers EU residents, and the EU AI Act regulates AI systems."
+   },
+   {
+    "question": "What does the EU AI Act do?",
+    "options": [
+     "Governs only healthcare data in the US",
+     "Bans AI systems with unacceptable risk and sets legal requirements for high-risk applications",
+     "Applies only to California businesses",
+     "Replaces the Einstein Trust Layer"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The EU AI Act is comprehensive AI regulation that bans unacceptable-risk systems and sets requirements for high-risk applications."
+   },
+   {
+    "question": "Which is a data lifecycle best practice?",
+    "options": [
+     "Keep all data indefinitely",
+     "Use data for any purpose once collected",
+     "Have retention policies and securely delete data no longer needed",
+     "Grant broad access to all employees"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Retention policies and secure deletion are recommended. Data should be used only for its intended purpose and accessed only by authorized users."
+   },
+   {
+    "question": "What is the Einstein Trust Layer?",
+    "options": [
+     "A secure AI architecture built into the Salesforce platform with agreements, security technology, and data and privacy controls",
+     "A third-party encryption tool sold separately",
+     "A law protecting California residents",
+     "A bias audit report template"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Einstein Trust Layer is Salesforce's built-in secure AI architecture, which includes masking sensitive data and merging record data with prompts."
+   },
+   {
+    "question": "Using personal information for a purpose other than the one it was collected for is an example of which ethical issue?",
+    "options": [
+     "Privacy violation",
+     "Data breach",
+     "Anonymization",
+     "Fairness metric"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Collecting personal information without consent, or using it for other purposes, is a privacy violation. A data breach is unauthorized access to or release of data."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

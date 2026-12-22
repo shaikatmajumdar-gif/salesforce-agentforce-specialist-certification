@@ -1,0 +1,232 @@
+{
+ "guide": {
+  "overview": "This unit introduces the Human-AI Collaboration Model, which helps you work with AI intentionally instead of using the same approach for every task. The model has four collaboration modes: AI as a Tool (you are the Operator), AI as an Assistant (you are the Delegator), AI as a Contributor (you are the Partner) and AI as a Catalyst (you are the Visionary). You choose a mode by assessing the task's complexity, your goal, and how much context, strategy and oversight the situation needs. You then improve results by writing clear prompts (task, context, format, constraints) and iterating with follow-up questions. Treat each AI output as a draft, not a final product. The unit follows Isabelle Givens, Digital Marketing Manager at Northern Trail Outfitters (NTO), through a seasonal product launch. The next unit covers evaluating AI results with critical human judgment.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and purpose",
+    "points": [
+     "Differentiate between the four human-AI collaboration modes.",
+     "Select the appropriate collaboration mode based on the task and situational context.",
+     "Iterate on your AI prompts to enhance human-AI collaboration outcomes.",
+     "The best strategy depends on your situational context and desired outcome. The model helps you move beyond simple task execution toward strategic innovation."
+    ]
+   },
+   {
+    "heading": "The four collaboration modes",
+    "points": [
+     "AI as a Tool: you are the Operator. You command the AI to perform a single task. It augments personal productivity. Example: summarize a meeting transcript into a follow-up email.",
+     "AI as an Assistant: you are the Delegator. You delegate a multi-step process and provide oversight and approval. It accelerates workflows. Example: scan next week's calendar, cross-reference it with project deadlines, and propose a prioritized to-do list for you to approve.",
+     "AI as a Contributor: you are the Partner. You engage in a fluid dialogue to solve complex problems. It structures problem solving and refines analysis. Example: given a project plan and status reports, identify three potential causes of a bottleneck and brainstorm solutions.",
+     "AI as a Catalyst: you are the Visionary. You use AI to explore new possibilities and uncover breakthroughs. It sparks breakthroughs. Example: synthesize public data on top competitors, predict their next strategic moves, and propose three counter-strategies.",
+     "Moving from AI as a tool for tactical execution to AI as a catalyst for innovation unlocks the true value of human and AI teamwork."
+    ]
+   },
+   {
+    "heading": "Selecting the appropriate mode",
+    "points": [
+     "Make intentional choices rather than defaulting to the same mode for every task. Your choice affects the level of human oversight required and the expected quality of the result.",
+     "Assess the situation before engaging AI. Ask: Is this task a simple summary or a strategic exploration? How much personal context, business strategy and oversight will it require?",
+     "Choosing well balances human intuition, business strategy and AI capabilities.",
+     "Isabelle as Operator (Tool): she needs speed and accuracy for a simple, repeatable task, so she summarizes key metrics from dense performance reports.",
+     "Isabelle as Delegator (Assistant): she needs a starting point for her own review, so AI drafts a campaign timeline and project plan that she polishes and adjusts.",
+     "Isabelle as Partner (Contributor): she pressure-tests her theories on engagement and works through an iterative dialogue to find the root causes behind shifting audience trends.",
+     "Isabelle as Visionary (Catalyst): she needs AI to challenge internal assumptions, so she synthesizes market data and uncovers insights she might not see alone to shape her future strategy."
+    ]
+   },
+   {
+    "heading": "Improving prompts",
+    "points": [
+     "Clear prompts improve the quality and relevance of outputs. Cover the task, context, format and constraints.",
+     "Tool example: change 'Draft a Slack note' to a first draft of a Slack note to the project team explaining that the deadline moved, in an encouraging tone.",
+     "Assistant example: change 'Make a project plan' to an initial plan for the new launch with key phases, specific tasks and a suggested timeline for the next month.",
+     "Contributor example: change 'Review my strategy' to analyzing the proposed strategy and giving three to five alternative perspectives or counter-arguments to force a deeper quality of solution.",
+     "Catalyst example: change 'What are the industry trends for my sector?' to analyzing this quarter's trends and proposing an innovative, future-state strategy based on a synthesis of the external data.",
+     "Your first prompt is a starting point, not a final command. AI-native communication is an iterative, back-and-forth dialogue, and AI-native teams create conversations with AI to co-create."
+    ]
+   },
+   {
+    "heading": "The power of the follow-up",
+    "points": [
+     "Rarely is the first output the final version. Treat it as a draft that needs your expert direction, then use follow-ups to sharpen focus, apply business logic or adjust tone.",
+     "Fundamental questions aim at accuracy and clarity. Examples: 'What assumptions are you making?', 'Are there any details I can add to clarify my instructions?', 'What else should I consider for this specific task?'",
+     "Strategic questions aim at insight and impact. Examples: 'What obstacles are common with this challenge, and how can I avoid them?', 'What are some unconventional possibilities we haven't discussed yet?', 'What do you need from me to provide a more high-impact solution?'",
+     "Effective collaboration is a continuous loop of refinement, and it ensures the result meets your professional standards."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Human-AI Collaboration Model",
+    "definition": "A framework with four modes (Tool, Assistant, Contributor, Catalyst) that matches how you work with AI to the task's complexity and goal."
+   },
+   {
+    "term": "AI as a Tool (Operator)",
+    "definition": "You command AI to perform a single task to augment personal productivity."
+   },
+   {
+    "term": "AI as an Assistant (Delegator)",
+    "definition": "You delegate a multi-step process to AI and provide oversight and approval, which accelerates workflows."
+   },
+   {
+    "term": "AI as a Contributor (Partner)",
+    "definition": "You engage in fluid dialogue with AI to solve complex problems. It structures problem solving and refines analysis."
+   },
+   {
+    "term": "AI as a Catalyst (Visionary)",
+    "definition": "You use AI to explore new possibilities and uncover breakthroughs."
+   },
+   {
+    "term": "Iteration",
+    "definition": "Refining prompts and outputs through back-and-forth dialogue, treating each AI response as a draft."
+   },
+   {
+    "term": "Fundamental follow-up question",
+    "definition": "A follow-up that improves accuracy and clarity, such as 'What assumptions are you making?'"
+   },
+   {
+    "term": "Strategic follow-up question",
+    "definition": "A follow-up that drives insight and impact, such as 'What are some unconventional possibilities we haven't discussed yet?'"
+   },
+   {
+    "term": "AI-native communication",
+    "definition": "An iterative, two-way dialogue with AI to co-create, rather than issuing a single command."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the four modes and the human role in each (Operator, Delegator, Partner, Visionary).",
+   "I can state how AI helps in each mode: augments productivity, accelerates workflows, structures problem solving and refines analysis, sparks breakthroughs.",
+   "I can pick a mode for a given task using the assess-first questions.",
+   "I can explain Isabelle's four uses of AI at NTO and match each to a mode.",
+   "I can turn a basic prompt into an improved one with task, context, format and constraints.",
+   "I can give fundamental and strategic follow-up questions.",
+   "I know that outputs are drafts and collaboration is an iterative loop.",
+   "I know the next unit covers evaluating results with critical human judgment."
+  ],
+  "quiz": [
+   {
+    "question": "When Isabelle uses AI to synthesize market data and surface “non-obvious” trends for her strategy, which mode is she using?",
+    "options": [
+     "AI as a Tool (Operator)",
+     "AI as an Assistant (Delegator)",
+     "AI as a Contributor (Partner)",
+     "AI as a Catalyst (Visionary)"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Synthesizing market data to uncover insights she might not see alone and to shape future strategy is exploring new possibilities, which is AI as a Catalyst (Visionary). A Tool handles a single task, an Assistant handles a delegated multi-step process, and a Contributor is a dialogue to solve a specific problem."
+   },
+   {
+    "question": "Isabelle has a hypothesis about why customer engagement numbers are shifting, but she wants to pressure-test her theories before finalizing her strategy. According to the Human-AI Collaboration Model, which mode should she select?",
+    "options": [
+     "AI as a Tool (Operator)",
+     "AI as an Assistant (Delegator)",
+     "AI as a Contributor (Partner)",
+     "AI as a Catalyst (Visionary)"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Pressure-testing theories through iterative dialogue to find root causes is AI as a Contributor (Partner). It structures problem solving and refines analysis. It isn't a single command (Tool), a delegated process (Assistant), or open-ended exploration of breakthroughs (Catalyst)."
+   },
+   {
+    "question": "Which mode fits a request to summarize a meeting transcript into a follow-up email?",
+    "options": [
+     "AI as a Tool (Operator)",
+     "AI as an Assistant (Delegator)",
+     "AI as a Contributor (Partner)",
+     "AI as a Catalyst (Visionary)"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "This is a single, simple task, so it is AI as a Tool, where you are the Operator and the goal is personal productivity."
+   },
+   {
+    "question": "In which mode do you delegate a multi-step process and provide oversight and approval?",
+    "options": [
+     "AI as a Tool",
+     "AI as an Assistant",
+     "AI as a Contributor",
+     "AI as a Catalyst"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "AI as an Assistant makes you the Delegator. The AI carries out a multi-step workflow, such as proposing a prioritized to-do list, and you review and approve the result."
+   },
+   {
+    "question": "Before engaging AI, which questions help you pick the right collaboration mode? (Select all that apply.)",
+    "options": [
+     "Is this task a simple summary or a strategic exploration?",
+     "How much personal context, business strategy and oversight will this require?",
+     "Which mode did I use last time?",
+     "Which AI model has the most parameters?"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit says to assess task complexity and how much context, strategy and oversight is needed. It warns against defaulting to the same mode every time, and model size is not part of the framework."
+   },
+   {
+    "question": "Which prompt elements does the unit say improve the quality and relevance of AI outputs? (Select all that apply.)",
+    "options": [
+     "Task",
+     "Context",
+     "Format",
+     "Constraints"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit says to provide specific direction covering the task, context, format and constraints."
+   },
+   {
+    "question": "How should you treat the first output an AI gives you?",
+    "options": [
+     "As the final version if it reads well",
+     "As a draft that needs your expert direction and follow-up",
+     "As something to discard and never revisit",
+     "As proof the prompt cannot be improved"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The first prompt and the first output are starting points. Collaboration is a continuous loop of refinement through follow-up questions."
+   },
+   {
+    "question": "Which of these is a fundamental follow-up question, aimed at accuracy and clarity?",
+    "options": [
+     "What assumptions are you making?",
+     "What are some unconventional possibilities we haven't discussed yet?",
+     "What do you need from me to provide a more high-impact solution?",
+     "Predict our competitors' next moves."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Asking about assumptions improves accuracy and clarity, so it is a fundamental question. The unconventional-possibilities and high-impact-solution questions are strategic, aimed at insight and impact. The last option is a new request, not a follow-up question."
+   },
+   {
+    "question": "Which improved prompt best matches the AI as a Contributor mode?",
+    "options": [
+     "Write a first draft of a Slack note explaining the deadline moved, in an encouraging tone.",
+     "Create an initial project plan with key phases, tasks and a one-month timeline.",
+     "Analyze my proposed strategy and provide three to five alternative perspectives or counter-arguments.",
+     "Make a project plan."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Asking for counter-arguments to force a deeper quality of solution is a partnership dialogue. The Slack note is Tool, the project plan is Assistant, and 'Make a project plan' is a basic, underspecified prompt."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

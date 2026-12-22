@@ -1,0 +1,218 @@
+{
+ "guide": {
+  "overview": "This unit introduces Setup with Agentforce, an AI agent experience inside Salesforce Setup. Admins chat with the agent in natural language to complete tasks, get information and troubleshoot issues, which reduces clicks and repetitive work. The unit covers how to turn the feature on, how to use it from Setup Home or the Ask Setup Agent button, which tasks it can help with, and the controls that keep the admin in charge: confirmation before action, permission-based help, and tracking in the Setup Audit Trail.",
+  "key_learnings": [
+   {
+    "heading": "What Setup with Agentforce is",
+    "points": [
+     "Setup with Agentforce lets Salesforce admins collaborate with an AI agent to complete tasks, get information, and troubleshoot issues directly in Setup.",
+     "Its main benefit is higher admin productivity: it simplifies tasks and reduces repetitive work, so you can complete key Setup tasks and follow Salesforce best practices just by having a conversation.",
+     "It addresses the problem that changes often take multiple clicks across many pages."
+    ]
+   },
+   {
+    "heading": "Turning it on",
+    "points": [
+     "Complete the Data 360 setup steps (see Salesforce Help).",
+     "Enable generative AI in your org if you haven't already.",
+     "In Setup, search for and select Setup with Agentforce, click Get Started, then turn on Setup with Agentforce.",
+     "Assign yourself and every admin who will use it the required permissions."
+    ]
+   },
+   {
+    "heading": "Using the agent",
+    "points": [
+     "Chat with the agent in natural language. Start on Setup Home or click the Ask Setup Agent button on any Setup page.",
+     "You can type a question or task, pick a conversation recommendation, or browse the Prompt Library.",
+     "Responses can include list views (for example a user's object permissions), records, documentation and other components that you can expand. Changes you create or edit can be visualized in the flow of work.",
+     "The agent can recommend next steps or take you to relevant Setup pages.",
+     "To start a new conversation, use Setup Home or the Ask Setup Agent button. The new conversation opens in a new tab.",
+     "AI-generated responses are unique, so results can vary."
+    ]
+   },
+   {
+    "heading": "Tasks the agent can help with",
+    "points": [
+     "Manage users: clone a user with assignments, list active users, freeze an account, reset a password.",
+     "Troubleshoot user access to objects, fields and records, for example why a user can't see a contact record.",
+     "Create and manage permission sets and permission set groups, or find a permission set that allows an action such as converting leads.",
+     "Create a custom object or field, for example a Project object with Start Date, End Date and Description fields.",
+     "Create and manage flows, such as a record-triggered flow on account update.",
+     "Fix or explain formulas, including validation rule formulas.",
+     "Get information about org usage and licenses, such as storage or user license limits.",
+     "Create a custom report type, for example on Accounts, Contacts and Opportunities.",
+     "Get information about a Salesforce feature or task, such as user access policies."
+    ]
+   },
+   {
+    "heading": "Staying in control",
+    "points": [
+     "You always retain control over modifications to your org.",
+     "The agent asks for confirmation before taking action. You can approve changes or pause to modify them.",
+     "The agent only helps with tasks for which you have the correct permissions.",
+     "All changes made by the agent can be tracked in the Setup Audit Trail."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Setup with Agentforce",
+    "definition": "An AI agent experience in Setup that lets admins complete tasks, get information and troubleshoot issues through conversation."
+   },
+   {
+    "term": "Ask Setup Agent button",
+    "definition": "A button available on any Setup page that opens a conversation with the agent."
+   },
+   {
+    "term": "Prompt Library",
+    "definition": "A collection of prompts you can browse to start a conversation with the agent."
+   },
+   {
+    "term": "Conversation recommendations",
+    "definition": "Suggested starting prompts offered by the agent."
+   },
+   {
+    "term": "Setup Audit Trail",
+    "definition": "The log where you can keep track of changes the agent makes in your org."
+   },
+   {
+    "term": "Data 360",
+    "definition": "A prerequisite area whose setup steps must be completed before enabling Setup with Agentforce."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe how Setup with Agentforce boosts admin productivity.",
+   "I can list the steps to turn on Setup with Agentforce.",
+   "I know how to start a conversation and what the Prompt Library is.",
+   "I can name several tasks the agent helps with.",
+   "I can explain the controls: confirmation, permissions and Setup Audit Trail."
+  ],
+  "quiz": [
+   {
+    "question": "What is the primary benefit of using Setup with Agentforce for an admin?",
+    "options": [
+     "It handles strategy and decision-making tasks.",
+     "It provides advanced data visualization tools.",
+     "It automates user license management.",
+     "It increases productivity by simplifying tasks and reducing repetitive work."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The unit says the agent-driven experience increases admin productivity by simplifying tasks and reducing repetitive work. It doesn't replace strategy or decision-making, isn't a data visualization tool, and isn't specifically about automating license management."
+   },
+   {
+    "question": "Which of these Setup tasks could Agentforce help you perform?",
+    "options": [
+     "Troubleshooting why a user can’t access a record.",
+     "Managing your social media accounts.",
+     "Sending emails on your behalf.",
+     "Planning the company's annual budget."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Troubleshooting user access to objects, fields and records is a listed use case. The other options are unrelated to Setup tasks."
+   },
+   {
+    "question": "Which are prerequisites for turning on Setup with Agentforce?",
+    "options": [
+     "Complete Data 360 setup steps",
+     "Enable generative AI in your org",
+     "Install a managed package from AppExchange",
+     "Assign required permissions to admins who will use it"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The unit lists completing Data 360 setup, enabling generative AI, and assigning permissions. Installing an AppExchange package isn't mentioned."
+   },
+   {
+    "question": "Where can you start a conversation with the Setup agent?",
+    "options": [
+     "Only from Setup Home",
+     "On Setup Home or with the Ask Setup Agent button on any Setup page",
+     "Only from the Setup Audit Trail",
+     "Only from the Prompt Library"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You can start on Setup Home or by clicking Ask Setup Agent on any Setup page. The Prompt Library is a place to browse prompts, not the only entry point."
+   },
+   {
+    "question": "What happens when you start a new conversation with the agent?",
+    "options": [
+     "It replaces the current conversation",
+     "It opens in a new tab",
+     "It deletes the Setup Audit Trail",
+     "It logs you out of Setup"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A new conversation opens in a new tab to keep chats organized."
+   },
+   {
+    "question": "Which statements describe how the agent keeps admins in control?",
+    "options": [
+     "It seeks confirmation before taking action",
+     "It only helps with tasks you have the correct permissions for",
+     "It changes the org without any approval",
+     "Its changes can be tracked in the Setup Audit Trail"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The agent asks for confirmation, respects your permissions, and its changes can be tracked in the Setup Audit Trail. It doesn't act without approval."
+   },
+   {
+    "question": "Which request is an example of troubleshooting user access?",
+    "options": [
+     "“Clone user Peter Raj with assignments.”",
+     "“Why can’t Candance Evans see the contact record for Jane Doe at TechGlobal Corp?”",
+     "“Is our org running out of storage?”",
+     "“Fix this formula.”"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Asking why a user can't see a record is access troubleshooting. The others are user management, org usage information and formula help."
+   },
+   {
+    "question": "Which of these can the agent help with regarding formulas?",
+    "options": [
+     "Fixing issues in formulas",
+     "Explaining what a formula field or validation rule formula does",
+     "Neither fixing nor explaining formulas",
+     "Only creating Apex triggers"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit lists both fixing formula issues and explaining formulas, including validation rule formulas."
+   },
+   {
+    "question": "Why might two users get different responses to the same prompt?",
+    "options": [
+     "AI-generated responses are unique, so results can vary",
+     "The Prompt Library is randomized",
+     "Setup Audit Trail changes the answer",
+     "Only one user has Data 360"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit notes AI-generated responses are unique, so your results can vary."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

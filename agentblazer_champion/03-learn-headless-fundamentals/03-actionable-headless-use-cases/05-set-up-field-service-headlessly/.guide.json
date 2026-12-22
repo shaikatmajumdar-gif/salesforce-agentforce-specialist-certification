@@ -1,0 +1,237 @@
+{
+ "guide": {
+  "overview": "This unit explains how headless Agentforce Field Service and Operations setup lets you go from a conversation with an AI assistant to a configured org without using setup menus. You learn the three tiers of headless skills (Orchestration, Configuration and Feature), how the design conversation starts from your company website URL and ends in an implementation plan, how Slack renders that plan as live list views, and what the approved plan builds on desktop and mobile. The same skills also work in tools such as Gemini, Claude and Slackbot.",
+  "key_learnings": [
+   {
+    "heading": "Why Field Service setup is hard",
+    "points": [
+     "Configuring Agentforce Field Service and Operations from scratch takes real effort: you map service territories, define work types, build scheduling policies and configure the skills technicians need to be dispatched to the right job.",
+     "Adding a new service line means revisiting every dependency, so more configuration decisions mean more time in setup menus and a longer wait before a technician opens the mobile app.",
+     "The gap is between information you already have (such as your company website describing what you do, who you serve and how you operate) and a configured Field Service org."
+    ]
+   },
+   {
+    "heading": "What headless Field Service setup is",
+    "points": [
+     "Headless setup takes you from a conversation to a configured org without using a single setup menu.",
+     "It is powered by a suite of headless skills: purpose-built capabilities that guide you through configuring a Field Service org by chatting with an AI assistant.",
+     "You describe your business, the AI asks follow-up questions, builds an understanding of your operations and produces a structured implementation plan. You review, refine and approve it, and the app is configured on desktop and mobile.",
+     "The same skills work in tools such as Gemini, Claude and Slackbot. You need a supported AI assistant and access to the skills, not one specific tool."
+    ]
+   },
+   {
+    "heading": "The tiered skills architecture",
+    "points": [
+     "Orchestration Skills: where the process begins. They gather initial grounding data from your company site and formulate recommendations for your setup.",
+     "Configuration Skills: once the plan is approved, they handle the core infrastructure.",
+     "Feature Skills: the granular build layer, which executes the specific setup in two areas.",
+     "Foundational Setup (Feature Skills) creates service territories, operating hours, work types, skill requirements and scheduling policies.",
+     "Mobile App Configuration (Feature Skills) sets up the technician's mobile experience, including custom branding, pre-work briefs and data capture flows such as voice-to-form.",
+     "Together the skill layers give you a customized Field Service org in one conversation."
+    ]
+   },
+   {
+    "heading": "The design conversation and implementation plan",
+    "points": [
+     "The setup starts with a single input: your company's website URL.",
+     "The Orchestration Skills read your site and identify context such as what you do, what kinds of service you provide and how operations are structured, then use it to start a discovery conversation.",
+     "The assistant asks focused follow-up questions to fill gaps, such as territory structure, technician skill requirements and scheduling priorities.",
+     "The resulting implementation plan covers work types matched to your service lines, proposed service territories and operating hours, scheduling policies tailored to your business rules, and the technician skills and service resources your org needs.",
+     "Nothing in the plan is final until you say so: you review each section, push back and ask the assistant to refine."
+    ]
+   },
+   {
+    "heading": "Rendering in Slack",
+    "points": [
+     "In Slack, dynamic UI components render directly in the conversation: proposed territories, work types and scheduling policies appear as live list views alongside the assistant's response.",
+     "You can scan, compare and act on structured data without leaving the conversation.",
+     "The headless skills drive the logic and Slack handles the rendering, so the experience feels like a product rather than a chatbot exchange.",
+     "Because the same skills run in Gemini and Claude, the team is not locked into one tool and can use the AI assistant they already work in."
+    ]
+   },
+   {
+    "heading": "Going live on desktop and mobile",
+    "points": [
+     "Once you approve the plan, the skills configure your org. You skip manual follow-up steps and do not switch between setup menus; the configuration you approved is the one that is built.",
+     "The result is a field service environment ready from day one on desktop and mobile.",
+     "On mobile, technicians find custom branding already applied and sample service appointments pre-loaded.",
+     "A pre-work brief surfaces job context before arriving on site, work plans guide multi-step jobs, and data capture forms let technicians log notes, readings or photos in the field.",
+     "The unit frames this as turning a weeks-long configuration process into a single guided conversation, with a working, branded, populated experience the same day you start."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Headless skills",
+    "definition": "Purpose-built capabilities that guide you through configuring a Field Service org by conversing with an AI assistant instead of using setup menus."
+   },
+   {
+    "term": "Orchestration Skills",
+    "definition": "The first skill tier; gathers grounding data from your company site and formulates setup recommendations."
+   },
+   {
+    "term": "Configuration Skills",
+    "definition": "The skill tier that handles core infrastructure once the plan is approved."
+   },
+   {
+    "term": "Feature Skills",
+    "definition": "The granular build layer that executes Foundational Setup and Mobile App Configuration."
+   },
+   {
+    "term": "Foundational Setup",
+    "definition": "Feature Skills area that creates service territories, operating hours, work types, skill requirements and scheduling policies."
+   },
+   {
+    "term": "Mobile App Configuration",
+    "definition": "Feature Skills area that sets up custom branding, pre-work briefs and data capture flows such as voice-to-form for technicians."
+   },
+   {
+    "term": "Implementation plan",
+    "definition": "Structured output of the design conversation covering work types, territories, operating hours, scheduling policies, technician skills and service resources; not final until you approve it."
+   },
+   {
+    "term": "Pre-work brief",
+    "definition": "Mobile feature that surfaces job context to a technician before they arrive on site."
+   },
+   {
+    "term": "Dynamic UI components in Slack",
+    "definition": "Live list views of proposed territories, work types and scheduling policies rendered in the Slack conversation."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain how headless skills turn a conversation into a configured Field Service org.",
+   "Name the three skill tiers (Orchestration, Configuration, Feature) and what each does.",
+   "List what Foundational Setup and Mobile App Configuration build.",
+   "Recall that the design conversation starts with the company website URL.",
+   "List what the implementation plan includes and that nothing is final until you approve it.",
+   "Describe how Slack renders the plan as live list views and that the skills also work in Gemini and Claude.",
+   "Describe what technicians see on mobile after go-live."
+  ],
+  "quiz": [
+   {
+    "question": "A project manager needs to configure a new Field Service org but has limited experience with setup menus. How does using headless skills simplify the implementation process?",
+    "options": [
+     "By generating a manual for them to follow on paper",
+     "By converting a natural language conversation about their business into a configured org",
+     "By using a command line interface for every step",
+     "By automatically installing all packages from the AgentExchange Knowledge base via browser"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Headless skills let you describe your business to an AI assistant, which produces a plan that, once approved, configures the org. It is not a paper manual, a command line process or a package installation."
+   },
+   {
+    "question": "A Field Service implementation team wants to configure a new org. Before asking any follow-up questions, the AI assistant visits the company website, reads the service descriptions, and uses that context to make initial setup recommendations. Which category of skills is doing this work?",
+    "options": [
+     "Orchestration Skills",
+     "Configuration Skills",
+     "Feature Skills",
+     "Deployment Skills"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Orchestration Skills gather the initial grounding data from the company site and formulate recommendations. Configuration Skills act after approval, Feature Skills do the granular build, and Deployment Skills is not a tier in this unit."
+   },
+   {
+    "question": "What single input starts the headless setup design conversation?",
+    "options": [
+     "A CSV of work types",
+     "The company's website URL",
+     "A list of technicians",
+     "An existing scheduling policy"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The setup starts with your company's website URL, which the Orchestration Skills read for context."
+   },
+   {
+    "question": "Which items does the Foundational Setup in the Feature Skills layer create? Select all that apply.",
+    "options": [
+     "Service territories",
+     "Operating hours",
+     "Custom branding for the mobile app",
+     "Scheduling policies"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Foundational Setup creates service territories, operating hours, work types, skill requirements and scheduling policies. Custom branding belongs to Mobile App Configuration."
+   },
+   {
+    "question": "Which skill layer handles the core infrastructure once the plan is approved?",
+    "options": [
+     "Orchestration Skills",
+     "Configuration Skills",
+     "Slack skills",
+     "Discovery Skills"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Configuration Skills handle the core infrastructure after approval. Orchestration comes first, and the other names are not tiers in the unit."
+   },
+   {
+    "question": "How does Slack enhance the design conversation?",
+    "options": [
+     "It replaces the headless skills with its own logic",
+     "It renders proposed territories, work types and scheduling policies as live list views in the conversation",
+     "It only sends email summaries of the plan",
+     "It is required, since the skills don't work elsewhere"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The headless skills drive the logic and Slack renders dynamic UI components as live list views. The same skills also work in Gemini and Claude, so Slack isn't required."
+   },
+   {
+    "question": "When is the implementation plan considered final?",
+    "options": [
+     "As soon as the assistant generates it",
+     "After the assistant reads the website",
+     "Only when you review, refine if needed, and approve it",
+     "After technicians test the mobile app"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Nothing in the plan is final until you say so; you review each section, push back and refine before approving."
+   },
+   {
+    "question": "Which are things technicians find on the mobile app after the plan is approved and the org is configured? Select all that apply.",
+    "options": [
+     "Custom branding already applied",
+     "Sample service appointments pre-loaded",
+     "Pre-work briefs with job context",
+     "A requirement to finish setup in manual menus first"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The mobile app arrives branded, with sample appointments, pre-work briefs, work plans and data capture forms. No manual follow-up setup steps are needed."
+   },
+   {
+    "question": "Which statement about tool support is correct?",
+    "options": [
+     "The skills work only in Slack",
+     "The skills work in tools such as Gemini, Claude and Slackbot, given a supported AI assistant and access to the skills",
+     "The skills require a specific proprietary desktop client",
+     "The skills only work through the Setup menu"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The experience is not tied to one tool; you need a supported AI assistant and access to the skills."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

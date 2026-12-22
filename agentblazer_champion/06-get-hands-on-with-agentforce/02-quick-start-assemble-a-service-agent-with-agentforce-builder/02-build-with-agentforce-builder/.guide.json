@@ -1,0 +1,183 @@
+{
+ "guide": {
+  "overview": "Build with Agentforce Builder (module) has 1 unit(s): Build with Agentforce Builder. Agentforce Service Agent: CC Service Agent",
+  "key_learnings": [
+   {
+    "heading": "Build with Agentforce Builder",
+    "points": [
+     "The first step in creating a new service agent for Coral Cloud Resorts that can book activities for clients, is supplying some basic information—like what you want the agent to do, agent name, and what kind of access should this agent have.",
+     "Enter CC Service Agent as the agent’s Name.",
+     "For example: “Update the name of this agent to Coral Cloud Service Agent” or “Create a new subagent named Case Management.” The AI assistant might ask clarifying questions to ensure accuracy.",
+     "Note: If you accidentally clicked Create, rather than Create and Open, expand the Experience Management subagent and click the Get Experience Details action to open this action in the editor view.",
+     "Agentforce Service Agent: CC Service Agent"
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Settings",
+    "definition": "Includes Agent Details such as the name, role, description, language, and other configuration settings."
+   },
+   {
+    "term": "Subagents",
+    "definition": "Contains the Agent Router (a core component that determines which subagent an agent should use based on user input and conversation history) and the list of associated subagents."
+   },
+   {
+    "term": "Variables",
+    "definition": "Houses a list of values that can help you control how your agent performs."
+   },
+   {
+    "term": "Connections",
+    "definition": "Contains information on agent connections and channels."
+   },
+   {
+    "term": "Data",
+    "definition": "Includes a list of sources that this agent can use for knowledge retrieval."
+   },
+   {
+    "term": "Get Sessions",
+    "definition": "Allows the agent to get individual sessions for each experience."
+   },
+   {
+    "term": "Add an additional instruction",
+    "definition": "4.If asked to book, use the appropriate action."
+   },
+   {
+    "term": "Reminder",
+    "definition": "sofiarodriguez@example.com and my membership number is 10008155."
+   },
+   {
+    "term": "Trailhead",
+    "definition": "New Agentforce Builder: Quick Look"
+   },
+   {
+    "term": "Salesforce Help",
+    "definition": "Create Agents in Record Time with Agentforce Implementation Guide"
+   },
+   {
+    "term": "Website",
+    "definition": "Salesforce AI Use Case Library"
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Build with Agentforce Builder - example 1",
+    "language": "",
+    "code": "1.If a customer would like more information on Activities or Experiences, you should run the “appropriate action” and then summarize the results with improved readability. Always ensure you know the customer before running this action.\n2.If the customer is not known, you must always ask for their email address and their membership number to get their Contact record by running {!@actions.Get_Customer_Details} before running any other actions.\n3.If asked to get sessions for the experience use {!@actions.Get_Sessions}. Ask for the Date of the sessions if not provided. Use the Id of the Experience__c from {!@actions.Get_Experience_Details}. Do not use the experience name, this must be an ID."
+   }
+  ],
+  "revision_checklist": [
+   "I can explain the key ideas of Build with Agentforce Builder."
+  ],
+  "quiz": [
+   {
+    "question": "Fill in the blank: Did this _____ help you with this unit?",
+    "options": [
+     "panel",
+     "create",
+     "audio",
+     "instruction"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The badge text states: “Did this audio help you with this unit?”"
+   },
+   {
+    "question": "Fill in the blank: Create and Customize a _____",
+    "options": [
+     "publish",
+     "experience",
+     "subagent",
+     "panel"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The badge text states: “Create and Customize a Subagent”"
+   },
+   {
+    "question": "Fill in the blank: Add Actions to the _____",
+    "options": [
+     "create",
+     "agentforce",
+     "subagent",
+     "customer"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The badge text states: “Add Actions to the Subagent”"
+   },
+   {
+    "question": "Fill in the blank: Add Reasoning Instructions to the _____",
+    "options": [
+     "assistant",
+     "subagent",
+     "subagents",
+     "cookies"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The badge text states: “Add Reasoning Instructions to the Subagent”"
+   },
+   {
+    "question": "Fill in the blank: Update the _____ Reasoning Instructions",
+    "options": [
+     "agentforce",
+     "builder",
+     "cloud",
+     "subagent"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The badge text states: “Update the Subagent Reasoning Instructions”"
+   },
+   {
+    "question": "Fill in the blank: Add the _____force Agent to the Coral Cloud Site",
+    "options": [
+     "input",
+     "create",
+     "agent",
+     "instructions"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The badge text states: “Add the Agentforce Agent to the Coral Cloud Site”"
+   },
+   {
+    "question": "Fill in the blank: You have limited time to complete this badge and any other badge requiring a _____ Builder Playground.",
+    "options": [
+     "agentforce",
+     "instruction",
+     "cloud",
+     "publish"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The badge text states: “You have limited time to complete this badge and any other badge requiring a Agentforce Builder Playground.”"
+   },
+   {
+    "question": "Fill in the blank: If you don't _____ all units before your org expires, you lose access to your work and must start over.",
+    "options": [
+     "search",
+     "service",
+     "cloud",
+     "complete"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The badge text states: “If you don't complete all units before your org expires, you lose access to your work and must start over.”"
+   }
+  ]
+ },
+ "generator": "Offline extractive summariser",
+ "notes": [
+  "Quiz answers were chosen offline by comparing each option with the badge text (Trailhead does not publish them); verify against the module or re-run with a Claude backend for authoritative explanations."
+ ]
+}

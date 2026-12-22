@@ -1,0 +1,214 @@
+{
+ "guide": {
+  "overview": "This unit explains why generative AI has captured so much attention and what it can do. You compare generative AI with other AI models, learn key vocabulary (GPT, neural network, NLP, LLM), and review language-model capabilities: summarization, translation, error correction, question answering, guided image generation and text-to-speech. The unit ends with a key reminder: generative AI output is a prediction, not evidence of thinking, opinions or desires.",
+  "key_learnings": [
+   {
+    "heading": "Why AI is in the spotlight",
+    "points": [
+     "AI is not new; many businesses and institutions have used it for years. The sudden surge in attention was arguably caused by ChatGPT, the first widely publicized AI-powered chatbot that could hold human-like conversations.",
+     "GPT stands for Generative Pre-trained Transformer. GPTs are a type of AI model called a neural network that can respond to plain-language questions or requests with responses that seem human-written."
+    ]
+   },
+   {
+    "heading": "Generative AI compared with other AI models",
+    "points": [
+     "Many AI models are trained for a specific task and produce a narrow output. For example, a model that uses market data to predict the optimal selling price of a three-bedroom home produces 'just' a number.",
+     "Generative AI models produce a wide variety of new text, images and sounds that have not been read, seen or heard before."
+    ]
+   },
+   {
+    "heading": "Key vocabulary: NLP and LLMs",
+    "points": [
+     "Natural language processing (NLP) is a broad category of AI tasks that involve interpreting or processing language, such as categorizing product reviews as positive, negative or neutral.",
+     "Large language models (LLMs) are AI models trained on huge amounts of text written by real people, such as billions of web pages. They capture in great detail the language rules humans take years to learn.",
+     "Generative AI research has a long history. In 2018 Nvidia unveiled a model that could produce random photorealistic images of human faces."
+    ]
+   },
+   {
+    "heading": "Capabilities of language models",
+    "points": [
+     "Summarization: models learn syntactic patterns from training data and can remix text, condensing a paragraph into a sentence or two. Examples include meeting notes from an hour-long recording and abstracts of scientific papers.",
+     "Translation: models learn the rules of more than one language (for example, adjective placement differs in English and French) and re-express an idea using a second set of rules. Programming languages are languages too, so AI can translate loose instructions into code.",
+     "Error correction: AI can detect and sometimes auto-correct grammar and spelling mistakes. It can also use context to fill gaps in speech, which makes speech-to-text tasks like closed captioning more accurate.",
+     "Question answering: the task that launched generative AI into the limelight. GPTs interpret the intention of a question or request, generate a large amount of text, and can continue the conversation to give just-in-time information.",
+     "Guided image generation: LLMs work with image generation models so you can describe an image and the AI attempts to make it. Some models can also add new content to existing images, such as extending the borders of a picture.",
+     "Text-to-speech: models convert text to audio. Some analyze audio samples of a person speaking, learn that person's speech patterns, and reproduce them in new audio."
+    ]
+   },
+   {
+    "heading": "Generative output is prediction",
+    "points": [
+     "Generated text is a form of prediction. Instead of predicting a home's value, the model predicts a sequence of words likely to be meaningful and relevant to the reader.",
+     "This is not a sign the computer is thinking. It has no opinions, intentions or desires. If it seems to state a preference, it is predicting the response you expect.",
+     "Example: asked 'Do you prefer coffee or tea?', a model can predict an expected answer even though a computer doesn't want a drink."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Generative AI",
+    "definition": "AI that produces new content, such as text, images and sounds, instead of only a number or label."
+   },
+   {
+    "term": "GPT",
+    "definition": "Generative Pre-trained Transformer. A type of neural network that responds to plain-language questions or requests with human-like responses."
+   },
+   {
+    "term": "Neural network",
+    "definition": "A type of AI model. GPTs are neural networks."
+   },
+   {
+    "term": "Natural language processing (NLP)",
+    "definition": "A broad category of AI that interprets or processes human language, for example classifying reviews as positive, negative or neutral."
+   },
+   {
+    "term": "Large language model (LLM)",
+    "definition": "An AI model trained on massive amounts of human-written text, which captures the rules of how language is used."
+   },
+   {
+    "term": "Summarization",
+    "definition": "Condensing text, such as a paragraph or recording, into a shorter version that keeps the main idea."
+   },
+   {
+    "term": "Guided image generation",
+    "definition": "Describing an image in words so that an AI model attempts to create it."
+   },
+   {
+    "term": "Text-to-speech",
+    "definition": "Converting text into spoken audio, sometimes imitating a specific person's speech patterns."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain how generative AI differs from AI that outputs just a number or label.",
+   "I can expand GPT and say what a neural network is in this context.",
+   "I can define NLP and LLM.",
+   "I can list and describe the six language-model capabilities: summarization, translation, error correction, question answering, guided image generation and text-to-speech.",
+   "I can explain why generative AI output is a prediction and not evidence of thinking or opinions."
+  ],
+  "quiz": [
+   {
+    "question": "What is it called when AI interprets everyday language?",
+    "options": [
+     "Slang translation",
+     "Text-to-task",
+     "Intention prediction",
+     "Natural language processing"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Natural language processing (NLP) is the broad category of AI that interprets and processes human language. The other terms are not the vocabulary used in this unit."
+   },
+   {
+    "question": "If you ask a generative AI what its favorite color is, and it responds “blue,” this is an example of what?",
+    "options": [
+     "Sentience",
+     "Opinion",
+     "Prediction",
+     "Randomness"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Generative AI predicts the response you would expect. It has no opinions, intentions or desires, so the answer is not sentience or a real opinion. It is also not random, because it is the model's best prediction."
+   },
+   {
+    "question": "What does GPT stand for?",
+    "options": [
+     "General Purpose Translator",
+     "Generative Pre-trained Transformer",
+     "Guided Prediction Tool",
+     "Graphical Processing Template"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "GPT stands for Generative Pre-trained Transformer, a type of neural network."
+   },
+   {
+    "question": "How does a generative AI model differ from a model that predicts the optimal selling price of a home?",
+    "options": [
+     "The generative model produces new text, images or sounds, while the pricing model produces just a number",
+     "The generative model cannot make predictions",
+     "The pricing model is a large language model",
+     "There is no difference"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The pricing model outputs a number. Generative AI creates varied new content. Both rely on prediction."
+   },
+   {
+    "question": "Why are large language models called 'large'?",
+    "options": [
+     "They can only be used by large companies",
+     "They are trained on massive amounts of text written by real people",
+     "They produce very long answers only",
+     "They run on large screens"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "LLMs are trained on huge amounts of human-written text, such as billions of web pages."
+   },
+   {
+    "question": "Which are language-related tasks that LLMs can perform? Select all that apply.",
+    "options": [
+     "Summarization",
+     "Translation, including translating instructions into code",
+     "Error correction",
+     "Question answering"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit describes all four, along with guided image generation and text-to-speech."
+   },
+   {
+    "question": "Which capability is described as the task that launched generative AI into the limelight?",
+    "options": [
+     "Error correction",
+     "Text-to-speech",
+     "Question answering",
+     "Summarization"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "GPTs interpret the intention of a question and generate text in response. This made generative AI widely noticed."
+   },
+   {
+    "question": "Which statement about generated text is correct?",
+    "options": [
+     "It shows the computer is thinking and has opinions",
+     "It is a prediction of a sequence of words likely to be meaningful and relevant to the reader",
+     "It is always copied word for word from a web page",
+     "It reflects the AI's own desires"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Generated text is a form of prediction. It does not show thinking, opinions or desires."
+   },
+   {
+    "question": "A model analyzes audio of a person speaking and reproduces their speech patterns when given new text. Which capability is this?",
+    "options": [
+     "Text-to-speech",
+     "Guided image generation",
+     "Summarization",
+     "Sentiment classification"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Text-to-speech models convert text to audio. Some learn an individual's unique speech patterns."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

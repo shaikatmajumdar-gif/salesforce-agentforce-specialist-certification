@@ -1,0 +1,289 @@
+{
+ "guide": {
+  "overview": "This unit introduces the vocabulary of Salesforce headless. Headless means the Salesforce backend (data, logic, APIs) is decoupled from any fixed UI, so it can be used from custom apps, chat tools, IDEs or AI agents. The unit defines HXL, APIs, MCP, the Metadata Catalog, platform-hosted MCP servers, the Salesforce CLI, IDEs, ADLC Skills, deterministic vs probabilistic logic, agent skills, A2A and orchestration. It ends with the four Salesforce layers: Data 360, Customer 360, Agentforce and Slack. It takes about 10 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Headless and the Headless Experience Layer",
+    "points": [
+     "Headless means decoupling the Salesforce backend intelligence (data, logic and APIs) from any fixed UI or screen. Salesforce is no longer tied to a single front door such as Lightning Experience.",
+     "The backend can be used from a custom app, a chat tool, a developer IDE or an AI agent, without the standard Salesforce interface.",
+     "The Headless Experience Layer (HXL) separates business logic from the screen it appears on. You define your intent once in Salesforce and HXL renders it natively on surfaces such as Slack, WhatsApp or a custom portal. The slogan is: one definition, any surface."
+    ]
+   },
+   {
+    "heading": "APIs, MCP and platform-hosted MCP servers",
+    "points": [
+     "APIs are the connectors that let external apps, agents and tools request data, trigger workflows or take action without opening the Salesforce UI. The key shift is that any app or agent can call Salesforce directly, not just Salesforce-native tools.",
+     "MCP (Model Context Protocol) is the open standard that lets any AI agent call Salesforce tools. It works like a universal plug, so agents do not need custom one-off integrations.",
+     "Platform-hosted MCP servers are Salesforce-managed servers that expose your Salesforce APIs, data and logic as tools for AI agents. You write no integration code and stand up no servers. All Salesforce trust controls are enforced automatically on every call.",
+     "Because Salesforce runs the infrastructure, setup takes days rather than the months of a custom integration project."
+    ]
+   },
+   {
+    "heading": "Salesforce Metadata Catalog",
+    "points": [
+     "The Metadata Catalog is a structured index of everything in your org: objects, fields, relationships, workflows and permissions. It is expressed in a form AI agents can read.",
+     "Agents consult it to learn what exists, what they may touch and what the rules are before acting. This grounds agents instead of letting them guess at the data model.",
+     "It is the org's table of contents for AI."
+    ]
+   },
+   {
+    "heading": "Developer tooling: CLI, IDEs and ADLC Skills",
+    "points": [
+     "The Salesforce CLI lets you create, deploy and manage Salesforce components from a terminal without a browser. Its capabilities are expanding to support agentic development workflows.",
+     "An IDE is where developers write, test and deploy code. Examples are Agentforce Vibes IDE, VS Code, Cursor and Windsurf. Developers can stay in their preferred IDE and connect to Salesforce through MCP servers and ADLC Skills.",
+     "ADLC (Agent Development Lifecycle) Skills are open-source skills that let coding agents such as Claude Code or Cursor build, test and observe Agentforce agents from any IDE.",
+     "The three core ADLC skills are Develop (build Agentforce agents from any IDE), Test (validate agent behavior without leaving your tools) and Observe (monitor and optimize agent performance).",
+     "No Salesforce login is required. Developers get enterprise safety and Salesforce frameworks built in without specialized platform expertise."
+    ]
+   },
+   {
+    "heading": "Agent concepts: deterministic vs probabilistic, skills, A2A, orchestration",
+    "points": [
+     "Deterministic logic follows a defined, predictable path, and the same input always gives the same output. The analogy is a calculator: 2+2 always equals 4.",
+     "Probabilistic logic uses AI reasoning, handles ambiguity and variation, and can give different outputs depending on context. The analogy is a weather report, such as a 95% chance of rain.",
+     "Headless supports both. ADLC Skills help developers build agents that combine deterministic reliability with probabilistic flexibility.",
+     "Agent skills are the specific tasks an agent is trained to perform, such as looking up orders, processing refunds, sending emails or pulling reports. The analogy is a multi-tool pocket knife, where the agent picks the right tool for the job. Do not confuse these with ADLC Skills, which are the developer tooling.",
+     "A2A (agent to agent) means one agent hands work directly to another automatically, with no human intermediary, creating one seamless workflow.",
+     "Orchestration coordinates multiple agents and systems to complete a complex task, like a conductor leading an orchestra. Salesforce provides built-in cross-product orchestration across Agentforce Service, Agentforce Sales, Data 360 and external systems, without custom glue code."
+    ]
+   },
+   {
+    "heading": "The Salesforce layers",
+    "points": [
+     "Developers build on infrastructure already running in the enterprise, with data, workflows, permissions and the engagement layer in place.",
+     "System of context is Data 360. It holds all trusted business data, unified, real-time and ready for agents to act on.",
+     "System of work is Customer 360. It holds decades of business logic and workflows across sales, service and other functions, now orchestrated by agents.",
+     "System of agency is Agentforce. You use it to build, deploy and manage agents at scale across every channel.",
+     "System of engagement is Slack. It is where humans and agents come together to get work done."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Headless",
+    "definition": "Decoupling Salesforce backend intelligence (data, logic, APIs) from any fixed UI or screen so it is accessible from anywhere."
+   },
+   {
+    "term": "HXL (Headless Experience Layer)",
+    "definition": "Layer that separates business logic from the screen. You define intent once and it renders natively on surfaces like Slack, WhatsApp or a custom portal."
+   },
+   {
+    "term": "API",
+    "definition": "Connector that lets external apps, agents and tools request data, trigger workflows or take action in Salesforce without its UI."
+   },
+   {
+    "term": "MCP (Model Context Protocol)",
+    "definition": "Open standard that lets any AI agent connect to Salesforce, call tools, query data and take action. It works like a universal plug."
+   },
+   {
+    "term": "Salesforce Metadata Catalog",
+    "definition": "Structured, agent-readable index of an org's objects, fields, relationships, workflows and permissions. It grounds AI agents."
+   },
+   {
+    "term": "Platform-hosted MCP server",
+    "definition": "Salesforce-managed server that exposes Salesforce APIs, data and logic as tools for agents, with no integration code or servers to build and with trust controls enforced automatically."
+   },
+   {
+    "term": "Salesforce CLI",
+    "definition": "Command-line tool for creating, deploying and managing Salesforce components from a terminal."
+   },
+   {
+    "term": "IDE",
+    "definition": "Integrated development environment, such as Agentforce Vibes IDE, VS Code, Cursor or Windsurf, where developers write, test and deploy code."
+   },
+   {
+    "term": "ADLC Skills",
+    "definition": "Open-source skills (Develop, Test, Observe) that let coding agents build, test and observe Agentforce agents from any IDE, with no Salesforce login required."
+   },
+   {
+    "term": "Deterministic",
+    "definition": "Predictable logic where the same input always produces the same output."
+   },
+   {
+    "term": "Probabilistic",
+    "definition": "AI-reasoning-based logic that handles ambiguity, so outputs can vary with context."
+   },
+   {
+    "term": "Skills (agent)",
+    "definition": "Specific tasks an agent is trained to perform, such as looking up orders or processing refunds."
+   },
+   {
+    "term": "A2A (agent to agent)",
+    "definition": "One agent handing off work directly to another without a human intermediary."
+   },
+   {
+    "term": "Orchestration",
+    "definition": "Coordinating multiple agents and systems, in the right order and at the right time, to complete a complex task."
+   },
+   {
+    "term": "System of context",
+    "definition": "Data 360: unified, real-time trusted business data."
+   },
+   {
+    "term": "System of work",
+    "definition": "Customer 360: business logic and workflows orchestrated by agents."
+   },
+   {
+    "term": "System of agency",
+    "definition": "Agentforce: build, deploy and manage agents at scale."
+   },
+   {
+    "term": "System of engagement",
+    "definition": "Slack: where humans and agents work together."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define headless in one sentence.",
+   "I can explain what HXL does (one definition, any surface).",
+   "I can describe MCP as the open standard or universal plug for agents.",
+   "I can explain why platform-hosted MCP servers need no integration code and how they enforce trust.",
+   "I can state the Metadata Catalog's role in grounding AI agents.",
+   "I can name the three ADLC Skills (Develop, Test, Observe) and say that no Salesforce login is needed.",
+   "I can tell deterministic from probabilistic logic and give the analogy for each.",
+   "I can tell agent skills from ADLC Skills.",
+   "I can define A2A and orchestration.",
+   "I can name the four layers and their products: Data 360 (context), Customer 360 (work), Agentforce (agency), Slack (engagement)."
+  ],
+  "quiz": [
+   {
+    "question": "What does headless mean in the context of Salesforce?",
+    "options": [
+     "Building integrations without using APIs",
+     "Running an AI model that does not require customer data",
+     "Replacing the Salesforce Platform with third-party tools",
+     "Decoupling backend intelligence from any fixed UI or screen"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Headless means the Salesforce backend (data, logic, APIs) is decoupled from any fixed UI, so it can be used from anywhere. APIs are still central to it. It does not mean avoiding customer data or replacing the platform."
+   },
+   {
+    "question": "What do ADLC (Agent Development Lifecycle) Skills enable developers to do?",
+    "options": [
+     "Allow business users to design custom mobile apps.",
+     "Require developers to log in to Salesforce to write code.",
+     "Enable coding agents to build and test agents directly from an IDE.",
+     "Replace the need for the Salesforce Trust Layer."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "ADLC Skills let coding agents such as Claude Code or Cursor build, test and observe Agentforce agents from any IDE. They need no Salesforce login, they are not aimed at business users, and they do not replace trust controls."
+   },
+   {
+    "question": "What is the role of the Salesforce Metadata Catalog?",
+    "options": [
+     "It hosts MCP servers for Salesforce",
+     "It is a structured, agent-readable index of org objects, fields, relationships, workflows and permissions that grounds AI agents",
+     "It renders UI on Slack and WhatsApp",
+     "It stores unified customer data in real time"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The catalog is the org's table of contents for AI. Agents use it to know what exists and what they may touch. Hosting MCP servers, rendering UI (HXL) and unifying data (Data 360) are different things."
+   },
+   {
+    "question": "Which are the three core ADLC Skills?",
+    "options": [
+     "Develop",
+     "Test",
+     "Observe",
+     "Orchestrate"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "ADLC has Develop, Test and Observe. Orchestration is a separate concept: coordinating multiple agents and systems."
+   },
+   {
+    "question": "Which statement about platform-hosted MCP servers is true?",
+    "options": [
+     "You must write integration code and run your own servers",
+     "Salesforce manages the infrastructure and enforces trust controls on every call",
+     "They only work for Salesforce-native tools",
+     "They take months to set up"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "They are Salesforce-managed, need no integration code or servers, and enforce trust controls automatically. This is what turns a months-long project into days."
+   },
+   {
+    "question": "An agent always returns the same output for the same input, like a calculator. What type of logic is this?",
+    "options": [
+     "Probabilistic",
+     "Deterministic",
+     "Orchestrated",
+     "A2A"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Deterministic logic follows a defined, predictable path. Probabilistic logic uses AI reasoning, and its outputs can vary with context."
+   },
+   {
+    "question": "What does A2A describe?",
+    "options": [
+     "An agent handing work directly to another agent without a human intermediary",
+     "A developer approving an agent's output",
+     "An API connecting Slack to Data 360",
+     "A way to test agents in an IDE"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A2A means agent to agent: automatic handoff between agents, creating one seamless workflow."
+   },
+   {
+    "question": "Match the layer to its product: which product is the system of context?",
+    "options": [
+     "Slack",
+     "Agentforce",
+     "Data 360",
+     "Customer 360"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Data 360 is the system of context (unified, trusted, real-time data). Customer 360 is the system of work, Agentforce is the system of agency and Slack is the system of engagement."
+   },
+   {
+    "question": "What does the Headless Experience Layer (HXL) do?",
+    "options": [
+     "Lets you define intent once and render it natively across surfaces such as Slack, WhatsApp or a custom portal",
+     "Lets agents call Salesforce through a universal plug",
+     "Indexes org metadata for agents",
+     "Deploys components from a terminal"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "HXL separates business logic from the screen: one definition, any surface. The universal plug is MCP, the index is the Metadata Catalog and terminal deployment is the CLI."
+   },
+   {
+    "question": "Which tools are named as IDEs developers can use to connect to Salesforce through MCP servers and ADLC Skills?",
+    "options": [
+     "Agentforce Vibes IDE",
+     "VS Code",
+     "Cursor",
+     "Windsurf"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit lists all four as examples of IDEs. Developers can stay in their preferred tool."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

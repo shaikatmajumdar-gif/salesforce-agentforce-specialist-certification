@@ -1,0 +1,274 @@
+{
+ "guide": {
+  "overview": "This unit introduces the main AI technologies (machine learning, deep learning, natural language processing, large language models, computer vision and robotics) and the three types of machine learning. It explains how machine learning differs from traditional programming, why data quality matters, and the limits of ML (overfitting, underfitting, bias). It compares predictive AI with generative AI, including the limits of ChatGPT. It ends with the stages of the data lifecycle for AI. The main message is that AI is only as good as the data behind it.",
+  "key_learnings": [
+   {
+    "heading": "Artificial Intelligence Technologies",
+    "points": [
+     "Artificial intelligence (AI) is the broad field of making machines learn and think like humans. Many technologies fall under it.",
+     "Machine learning uses mathematical algorithms to get insights from data and make predictions.",
+     "Deep learning uses neural networks to find associations between inputs and outputs. It becomes more effective and efficient as the amount of data grows.",
+     "Natural language processing (NLP) lets machines take human language as input and act on it.",
+     "Large language models (LLMs) are advanced computer models designed to understand and generate humanlike text.",
+     "Computer vision lets machines interpret visual information.",
+     "Robotics lets machines perform physical tasks."
+    ]
+   },
+   {
+    "heading": "Types of Machine Learning",
+    "points": [
+     "Supervised learning: the model learns from labeled data and finds patterns. It then predicts or classifies new, unseen data.",
+     "Unsupervised learning: the model learns from unlabeled data. It finds similarities, groups similar data points and uncovers hidden patterns without predefined outputs.",
+     "Reinforcement learning: an agent learns by trial and error. It takes actions to maximize rewards from an environment. It is often used in robotics, game playing and autonomous systems.",
+     "AutoML and no-code AI tools automate building an entire ML pipeline with minimal human intervention. The unit names OneNine AI and Salesforce AI as examples."
+    ]
+   },
+   {
+    "heading": "The Role of Machine Learning",
+    "points": [
+     "Machine learning is a subset of AI. It uses statistical algorithms so computers can learn from data without being explicitly programmed.",
+     "In traditional programming, the programmer must understand the problem and the solution and write the rules. In machine learning, the algorithm learns from the data and generates its own rules or model.",
+     "Data is the fuel of ML. The quality and quantity of training data strongly affect accuracy. Data should be relevant, accurate, complete and unbiased.",
+     "To ensure data quality, clean and preprocess the data. Remove noise (unwanted or meaningless information), missing values and outliers."
+    ]
+   },
+   {
+    "heading": "Limitations of Machine Learning",
+    "points": [
+     "Overfitting: the model is too complex and fits the training data too closely, so it generalizes poorly.",
+     "Underfitting: the model is too simple and misses the underlying patterns in the data.",
+     "Bias: the model is trained on data that is not representative of the real-world population.",
+     "Other limits: data quality and quantity, lack of transparency in complex models, difficulty generalizing to new situations, challenges with missing data, and potentially biased predictions."
+    ]
+   },
+   {
+    "heading": "Predictive vs Generative AI",
+    "points": [
+     "Predictive AI uses ML algorithms to make predictions or decisions from data inputs. Examples are fraud detection, medical diagnosis and customer churn prediction.",
+     "Generative AI creates new content, such as images, video, text, art, music or creative writing, based on a given input.",
+     "The two are not mutually exclusive. For example, a chatbot can use predictive AI to understand the user's input and generative AI to produce a humanlike response.",
+     "Predictive AI limits: depends on the quality and quantity of labeled data, may struggle outside the data it was trained on, and may need significant compute.",
+     "Generative AI limits: can produce biased or inappropriate content, may struggle with context or coherence, and may not suit applications needing accuracy and precision."
+    ]
+   },
+   {
+    "heading": "Limitations of ChatGPT",
+    "points": [
+     "ChatGPT is a generative AI tool that uses large language models to generate humanlike responses to text. It trains on large amounts of text and learns to predict the next word from the previous words.",
+     "It may generate biased or inappropriate responses that reflect its training data. For example, offensive training data can lead to offensive output.",
+     "It may struggle to understand the context of user input or to produce coherent responses.",
+     "It is only as good as its training data. Incomplete, biased or flawed data leads to inaccurate or unhelpful output."
+    ]
+   },
+   {
+    "heading": "Data Lifecycle for AI",
+    "points": [
+     "The data lifecycle covers the stages data goes through from collection to deletion. For AI it includes data collection, preprocessing, training, evaluation and deployment.",
+     "It is iterative and ongoing. Models must be continuously updated and refined with new data and feedback.",
+     "Stages listed in the unit: data collection (sensors, surveys, online sources), storage (securely), processing (extract insights and patterns), use (decisions, policy), sharing (with other organizations or individuals), retention (how long data is kept), and disposal (securely delete digital data or destroy physical media).",
+     "The lifecycle helps make sure data is collected, stored and used responsibly and ethically."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Artificial intelligence",
+    "definition": "The broad field of making machines learn and think like humans."
+   },
+   {
+    "term": "Machine learning",
+    "definition": "A subset of AI that uses statistical algorithms to learn from data without being explicitly programmed."
+   },
+   {
+    "term": "Deep learning",
+    "definition": "ML that uses neural networks to find associations between inputs and outputs. It improves as data grows."
+   },
+   {
+    "term": "Natural language processing",
+    "definition": "Technology that lets machines take human language as input and act on it."
+   },
+   {
+    "term": "Large language model",
+    "definition": "An advanced computer model designed to understand and generate humanlike text."
+   },
+   {
+    "term": "Computer vision",
+    "definition": "Technology that lets machines interpret visual information."
+   },
+   {
+    "term": "Supervised learning",
+    "definition": "Learning from labeled data to predict or classify new data."
+   },
+   {
+    "term": "Unsupervised learning",
+    "definition": "Learning from unlabeled data to find patterns, groups and hidden structure."
+   },
+   {
+    "term": "Reinforcement learning",
+    "definition": "An agent learns by trial and error to maximize rewards from an environment."
+   },
+   {
+    "term": "Overfitting",
+    "definition": "A model that is too complex and fits training data too closely, so it generalizes poorly."
+   },
+   {
+    "term": "Underfitting",
+    "definition": "A model that is too simple and misses the underlying patterns in the data."
+   },
+   {
+    "term": "Bias",
+    "definition": "A result of training on data that doesn't represent the real-world population."
+   },
+   {
+    "term": "Predictive AI",
+    "definition": "AI that uses ML to make predictions or decisions from data."
+   },
+   {
+    "term": "Generative AI",
+    "definition": "AI that creates new content, such as text, images or video, from a given input."
+   },
+   {
+    "term": "Data lifecycle",
+    "definition": "The stages data goes through from collection to disposal."
+   },
+   {
+    "term": "Noise",
+    "definition": "Unwanted or meaningless information in data."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "List the AI technologies: ML, deep learning, NLP, LLMs, computer vision and robotics.",
+   "Distinguish supervised, unsupervised and reinforcement learning.",
+   "Explain how ML differs from traditional programming.",
+   "Define overfitting, underfitting and bias.",
+   "Compare predictive and generative AI, with examples of each.",
+   "State the limitations of ChatGPT.",
+   "Recall the seven data lifecycle stages in order.",
+   "Explain why data quality (relevant, accurate, complete, unbiased) matters."
+  ],
+  "quiz": [
+   {
+    "question": "What’s the main difference between machine learning and traditional programming?",
+    "options": [
+     "Machine learning uses algorithms to learn from data and make predictions, while traditional programming follows a predefined set of rules.",
+     "Machine learning requires less computational power compared to traditional programming.",
+     "Machine learning and traditional programming are essentially the same, just different terminologies used in the field.",
+     "Machine learning does not require any data, while traditional programming relies heavily on data."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In ML the algorithm learns from data and generates its own rules or model. In traditional programming the programmer writes the rules. The other options are wrong: ML does not need less compute, the two are not the same, and ML depends heavily on data."
+   },
+   {
+    "question": "True or false: ChatGPT is a generative AI tool capable of producing text that closely resembles human language.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "ChatGPT uses large language models to generate humanlike responses to text inputs, so it is a generative AI tool."
+   },
+   {
+    "question": "Which type of machine learning learns from labeled data?",
+    "options": [
+     "Supervised learning",
+     "Unsupervised learning",
+     "Reinforcement learning",
+     "Data disposal"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Supervised learning uses labeled data. Unsupervised learning uses unlabeled data, and reinforcement learning uses rewards. Data disposal is a data lifecycle stage, not a learning type."
+   },
+   {
+    "question": "A model fits its training data too closely and performs poorly on new data. What is this called?",
+    "options": [
+     "Underfitting",
+     "Overfitting",
+     "Reinforcement",
+     "Noise removal"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Overfitting happens when a model is too complex and fits the training data too closely, which hurts generalization. Underfitting is the opposite: the model is too simple."
+   },
+   {
+    "question": "Which are examples of predictive AI use cases?",
+    "options": [
+     "Fraud detection",
+     "Medical diagnosis",
+     "Customer churn prediction",
+     "Generating new music"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Fraud detection, medical diagnosis and customer churn prediction are predictive use cases. Creating new music is a generative AI use case."
+   },
+   {
+    "question": "Which are known limitations of ChatGPT?",
+    "options": [
+     "It may generate biased or inappropriate responses",
+     "It may struggle with context or coherence",
+     "It is only as good as its training data",
+     "It never depends on training data"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "ChatGPT reflects biases and flaws in its training data and can struggle with context. It always depends on its training data, so the last option is false."
+   },
+   {
+    "question": "Which choice lists the data lifecycle stages from the unit?",
+    "options": [
+     "Collection, storage, processing, use, sharing, retention, disposal",
+     "Collection, deletion, storage, hiding, use",
+     "Training, testing, rewards, disposal",
+     "Sharing, collection, programming, encryption"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit lists seven stages: data collection, storage, processing, use, sharing, retention and disposal."
+   },
+   {
+    "question": "A chatbot uses AI to understand a user's input and then writes a humanlike reply. Which approach does this describe?",
+    "options": [
+     "Predictive AI only",
+     "Generative AI only",
+     "Both predictive and generative AI",
+     "Neither"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Predictive and generative AI are not mutually exclusive. Predictive AI can interpret the input, and generative AI can create the response."
+   },
+   {
+    "question": "Bias in a machine learning model occurs when:",
+    "options": [
+     "The model is too simple",
+     "The model is trained on data not representative of the real-world population",
+     "The model has too much data",
+     "The model uses reinforcement learning"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Bias comes from training data that isn't representative of the real-world population. Being too simple describes underfitting."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

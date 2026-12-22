@@ -1,0 +1,215 @@
+{
+ "guide": {
+  "overview": "This unit introduces the Atlas Reasoning Engine, the \"brain\" behind Agentforce (the agentic layer of the Salesforce Platform). Atlas is built on a proprietary system that simulates how humans think and plan. It uses several techniques, including advanced retrieval augmented generation (RAG), to analyze information and pick the best actions for simple or complex tasks. The unit covers four key concepts Atlas uses (the reason-act-observe loop, subagent classification, richer conversations, visible reasoning) and three capabilities that set it apart (proactive actions, dynamic information retrieval, seamless human handoff). The unit takes about 5 minutes. Its learning objectives are to list 4 key concepts and describe 3 key capabilities of Atlas.",
+  "key_learnings": [
+   {
+    "heading": "Meet Atlas",
+    "points": [
+     "The Atlas Reasoning Engine is the brain behind Agentforce, the agentic layer of the Salesforce Platform.",
+     "It is built on a proprietary system designed to simulate how humans think and plan.",
+     "It uses multiple techniques, including advanced retrieval augmented generation (RAG), to analyze information and decide the best actions for simple or complex tasks.",
+     "Agents do more than follow instructions. They think proactively about how to turn instructions into achievable goals.",
+     "Atlas moves AI from reactive to reasoning. It is goal-oriented, so it drives toward successful outcomes even when the path isn't linear."
+    ]
+   },
+   {
+    "heading": "Four key concepts Atlas uses",
+    "points": [
+     "Reason-act-observe loop (ReAct): Atlas reasons through a step, takes an action, observes the outcome, and repeats until the user's goal is met. If needed, it asks for clarification mid-task, which keeps conversations natural and accurate.",
+     "Subagent classification: every request is mapped to a subagent, which acts as the AI's job description for that moment. Subagents define which actions are valid and which policies apply, which helps Atlas scale safely across thousands of scenarios.",
+     "Richer conversations: unlike earlier bots, Agentforce can respond in natural language, handle follow-up questions, and use past conversational context for a smoother, more human-like interaction.",
+     "Visible reasoning: Atlas shares its 'thoughts', the reasoning behind why it acted a certain way. Admins can review decisions, prevent errors, and build trust. These insights are available in Agentforce Builder."
+    ]
+   },
+   {
+    "heading": "Three capabilities that set Atlas apart",
+    "points": [
+     "Proactive actions: agents don't wait to be asked. They can trigger actions when CRM data changes, an email arrives, or a meeting is upcoming.",
+     "Dynamic information retrieval: Atlas pulls in the most relevant structured and unstructured data from Salesforce Data 360, web searches, or internal docs. This gives more accurate responses and richer actions.",
+     "Seamless human handoff: if Atlas hits a tough question or a strict business rule, it hands the conversation to a real human so the customer experience doesn't drop."
+    ]
+   },
+   {
+    "heading": "Why it matters",
+    "points": [
+     "Atlas listens, thinks, decides, and acts with purpose. It retrieves smart data, adapts to changes, involves users when needed, and explains its choices.",
+     "It suits real-world scenarios where follow-ups, clarifications, or exceptions are the norm.",
+     "Humans partnered with AI agents can work faster and smarter at scale."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Atlas Reasoning Engine",
+    "definition": "The 'brain' behind Agentforce. It simulates how humans think and plan, and it decides the best actions to complete tasks."
+   },
+   {
+    "term": "Agentforce",
+    "definition": "The agentic layer of the Salesforce Platform, powered by Atlas."
+   },
+   {
+    "term": "ReAct (reason-act-observe loop)",
+    "definition": "A cycle in which Atlas reasons, acts, observes the outcome, and loops until the user's goal is completed."
+   },
+   {
+    "term": "Subagent",
+    "definition": "The AI's job description for a given request. It defines the valid actions and applicable policies."
+   },
+   {
+    "term": "Retrieval augmented generation (RAG)",
+    "definition": "A technique that retrieves relevant information to ground and improve AI responses. Atlas uses an advanced form of it."
+   },
+   {
+    "term": "Visible reasoning",
+    "definition": "Atlas sharing its 'thoughts', or why it acted a certain way, so admins can review decisions in Agentforce Builder."
+   },
+   {
+    "term": "Proactive actions",
+    "definition": "Actions agents trigger on their own, for example when CRM data changes, an email arrives, or a meeting is upcoming."
+   },
+   {
+    "term": "Human handoff",
+    "definition": "Atlas passing a conversation to a real person when it hits a tough question or strict business rule."
+   },
+   {
+    "term": "Salesforce Data 360",
+    "definition": "A source from which Atlas retrieves structured and unstructured data, alongside web searches and internal docs."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe Atlas as the brain behind Agentforce that simulates how humans think and plan.",
+   "I can list the 4 key concepts: ReAct, subagent classification, richer conversations, visible reasoning.",
+   "I can explain the reason-act-observe loop.",
+   "I can explain what a subagent is and what it defines.",
+   "I know admins can review Atlas's reasoning in Agentforce Builder.",
+   "I can describe the 3 capabilities: proactive actions, dynamic information retrieval, seamless human handoff.",
+   "I can name the data sources Atlas retrieves from: Data 360, web searches, internal docs."
+  ],
+  "quiz": [
+   {
+    "question": "How does Atlas make an AI’s output more transparent?",
+    "options": [
+     "By always alerting a human when a prompt is too complex.",
+     "Atlas reports errors identified in user testing immediately to all users.",
+     "Atlas cross-references logic with other integrated reasoning engines to compare results.",
+     "By sharing its “thoughts” and explaining why it came to the outputs shown."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Visible reasoning means Atlas shares its 'thoughts' and the reasoning behind its actions, so admins can review decisions. Human handoff happens for tough questions or strict rules, not for transparency. The source does not describe error broadcasting or cross-referencing other engines."
+   },
+   {
+    "question": "What does Atlas associate with each request to define the AI’s job and determine which actions make sense to meet the request?",
+    "options": [
+     "Prompts",
+     "Reasoning Steps",
+     "Subagents",
+     "User IDs"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Subagent classification maps every request to a subagent, which is the AI's job description. It defines valid actions and applicable policies."
+   },
+   {
+    "question": "Which of the following are the four key concepts Atlas employs? Select all that apply.",
+    "options": [
+     "Reason-act-observe loop (ReAct)",
+     "Subagent classification",
+     "Visible reasoning",
+     "Richer conversations",
+     "Manual data entry"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The four key concepts are ReAct, subagent classification, richer conversations, and visible reasoning. Manual data entry is not one of them."
+   },
+   {
+    "question": "What happens in the reason-act-observe loop?",
+    "options": [
+     "Atlas answers once and ends the conversation.",
+     "Atlas thinks through a step, takes an action, checks the outcome, and repeats until the goal is met.",
+     "Atlas only observes data and never acts.",
+     "A human performs every action while Atlas observes."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "ReAct is a cycle of reasoning, acting, and observing that repeats until the user's goal is completed. It can include asking for clarification mid-task."
+   },
+   {
+    "question": "Where can admins access Atlas's reasoning insights?",
+    "options": [
+     "Agentforce Builder",
+     "Email Studio",
+     "Data Loader",
+     "Salesforce Mobile Publisher"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit states that you can access those insights in Agentforce Builder."
+   },
+   {
+    "question": "Which capability describes agents triggering actions when CRM data changes, an email arrives, or a meeting is upcoming?",
+    "options": [
+     "Seamless human handoff",
+     "Dynamic information retrieval",
+     "Proactive actions",
+     "Subagent classification"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Proactive actions mean agents don't wait to be asked. Handoff passes to a human, and retrieval pulls in data."
+   },
+   {
+    "question": "From which sources can Atlas dynamically retrieve structured and unstructured data?",
+    "options": [
+     "Only Salesforce Data 360",
+     "Salesforce Data 360, web searches, or internal docs",
+     "Only the user's chat history",
+     "Only external email servers"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Dynamic information retrieval pulls relevant data from Salesforce Data 360, web searches, or internal docs."
+   },
+   {
+    "question": "When does Atlas smoothly hand a conversation to a human?",
+    "options": [
+     "Every time a user greets the agent",
+     "When it hits a tough question or a strict business rule",
+     "Only when the user logs out",
+     "Never. Atlas always handles everything itself."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Seamless human handoff happens on a tough question or strict business rule, so the customer experience doesn't drop."
+   },
+   {
+    "question": "What do subagents define?",
+    "options": [
+     "Which actions are valid and which policies apply",
+     "The color theme of the chat window",
+     "The user's license type",
+     "The data storage limits"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Subagents act as the AI's job description. They define valid actions and applicable policies, which helps Atlas scale safely."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

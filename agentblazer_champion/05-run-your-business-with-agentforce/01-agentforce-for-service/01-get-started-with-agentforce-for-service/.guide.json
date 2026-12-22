@@ -1,0 +1,222 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce for Service, a conversational AI agent that supports customer service teams. It uses generative AI to work 24/7 across self-service portals and messaging channels, handling tasks, making decisions and giving natural, on-brand responses. The unit covers its key benefits, how it differs from Einstein Bots, the types of Agentforce agents, and the starting point for setup. After this unit you can describe Agentforce for Service and explain how it differs from other bots.",
+  "key_learnings": [
+   {
+    "heading": "What Agentforce for Service is",
+    "points": [
+     "Agentforce for Service is a trusted conversational AI agent that supports customer service teams and automates customer service.",
+     "Unlike traditional chatbots that rely on rigid, declarative dialogs, these autonomous agents use generative AI to handle tasks, make decisions and give natural responses aligned with the brand.",
+     "It operates 24/7 across self-service portals and messaging channels.",
+     "It is grounded in trusted business data and the knowledge base, so it gives relevant, context-aware information that meets business or customer service goals.",
+     "It automates common tasks, which frees service teams to do more strategic, high-value work and build customer relationships."
+    ]
+   },
+   {
+    "heading": "Key benefits",
+    "points": [
+     "Responds 24/7: answers questions, deflects cases and meets service goals on channels at any time of day.",
+     "Replies naturally: generative AI crafts conversational responses that understand context and match a brand's voice.",
+     "Adds clarity: you instruct AI agents to ask business-specific questions to gather and share more accurate information.",
+     "Handoffs to humans: the AI can transfer or escalate conversations to live agents who solve more complex issues.",
+     "Deploys quickly: it uses service-specific templates and existing workflows. You don't write dialogs, define intents, maintain conversation trees or train LLMs.",
+     "Grounded in trusted data: it uses Knowledge articles, similar cases and CRM data. All LLM calls from Agentforce for Service go through the Einstein Trust Layer, which keeps customer data safe."
+    ]
+   },
+   {
+    "heading": "Agentforce for Service vs Einstein Bots",
+    "points": [
+     "Setup: Agentforce for Service sets up quickly with prebuilt subagents and actions, and is powered by generative AI and LLMs for flexible, human-like conversation. Einstein Bots require manually training natural language models (NLMs) to understand customer language and design dialogs.",
+     "Maintenance: with Agentforce you update a handful of out-of-the-box subagents, actions and instructions, or quickly create custom ones. You improve performance by adding and iterating on natural language instructions. Einstein Bots need high maintenance to keep dialogs and intents current and to train new ones as requests grow.",
+     "Context and exception handling: Agentforce understands human language, answers follow-up questions and unplanned exceptions, and has context of the entire conversation. Einstein Bots can't understand human language the same way, respond only to the most recent question and have no context of the whole conversation.",
+     "Einstein Bots may still be ideal in a regulated industry that needs explainable processes with extra governance, or when you need to maintain highly specific, deterministic conversation flows using dialogs and intents."
+    ]
+   },
+   {
+    "heading": "Types of Agentforce agents",
+    "points": [
+     "Agentforce agents work across sales, service, marketing and commerce.",
+     "Service Agent: customizable AI agent that resolves customer cases autonomously across channels 24/7 with natural, tailored responses.",
+     "Help Agent: 24/7 AI-powered support across help portals, web chat and voice channels, with rapid deployment and automatic setup. It is the fastest path to AI-powered customer service. It is built on the Agentforce Service agent template and can be deployed to multiple channels in minutes.",
+     "Service Planner: helps service reps resolve cases faster with concise case summaries and detailed, step-by-step resolution guidance.",
+     "SDR: helps sellers automate pipeline 24/7 by qualifying inbound leads and booking meetings.",
+     "Sales Coach: gives each seller a dedicated AI coach through on-demand, realistic role-plays and personalized feedback.",
+     "Employee Agent: customizable to the specific needs of your company and employees to make them more productive.",
+     "All Agentforce agents share the same building blocks on the Agentforce Platform, such as the Trust Layer and Prompt Builder."
+    ]
+   },
+   {
+    "heading": "Setup and resources",
+    "points": [
+     "To start setup, go to Setup, enter New Agent in the Quick Find box, select it, then choose the type of agent to create.",
+     "Related Trailhead resources: Agentforce: Quick Look, AI Solutions for Service: Quick Look, and Agentforce Help Agent."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce for Service",
+    "definition": "A conversational AI agent that uses generative AI to autonomously support customers 24/7 across self-service portals and messaging channels."
+   },
+   {
+    "term": "Einstein Bots",
+    "definition": "Traditional bots that rely on dialogs and intents and on manually trained natural language models. They respond only to the most recent question."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "The layer that all LLM calls from Agentforce for Service pass through to keep customer data safe."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A prebuilt, out-of-the-box capability (with actions and instructions) in Agentforce for Service that you can update or customize."
+   },
+   {
+    "term": "Help Agent",
+    "definition": "An agent built on the Agentforce Service agent template. It is the fastest path to AI-powered customer service and deploys to multiple channels in minutes."
+   },
+   {
+    "term": "Service Planner",
+    "definition": "An agent that helps service reps resolve cases faster with case summaries and step-by-step guidance."
+   },
+   {
+    "term": "Grounding",
+    "definition": "Basing AI responses on trusted sources such as Knowledge articles, similar cases and CRM data."
+   },
+   {
+    "term": "Declarative dialog",
+    "definition": "A rigid, predefined conversation flow used by traditional chatbots."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe Agentforce for Service as a generative-AI agent that works 24/7 across portals and messaging channels.",
+   "I can list the six key benefits.",
+   "I can contrast Agentforce for Service with Einstein Bots on setup, maintenance and context handling.",
+   "I know when Einstein Bots may still be the better choice.",
+   "I can name the agent types (Service Agent, Help Agent, Service Planner, SDR, Sales Coach, Employee Agent) and what each does.",
+   "I know the shared building blocks, the Trust Layer and Prompt Builder.",
+   "I know where setup starts: Setup, then New Agent in Quick Find."
+  ],
+  "quiz": [
+   {
+    "question": "True or false: Agentforce for Service relies solely on declarative dialogs to operate autonomously on customer channels.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "False. Agentforce for Service uses generative AI and LLMs, not rigid declarative dialogs, which are what traditional chatbots rely on."
+   },
+   {
+    "question": "Which of these best describes how autonomous agents differ from traditional bots?",
+    "options": [
+     "They use natural language models from trusted sources like cases.",
+     "They require dialog, intent, and language training.",
+     "They make decisions and use generative AI to create responses that understand context.",
+     "They only respond to the most recent customer question."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Autonomous agents make decisions and use generative AI to craft context-aware responses. Requiring dialog and intent training and answering only the latest question describe traditional bots such as Einstein Bots. The first option is a distractor, because the agents are grounded in trusted data but don't rely on manually trained NLMs."
+   },
+   {
+    "question": "Through which layer do all LLM calls from Agentforce for Service pass to keep customer data safe?",
+    "options": [
+     "Einstein Trust Layer",
+     "Prompt Builder",
+     "Dialog Designer",
+     "Knowledge Layer"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "All LLM calls go through the Einstein Trust Layer. Prompt Builder is a shared building block, not the data-protection layer."
+   },
+   {
+    "question": "Which are benefits of Agentforce for Service? (Select all that apply.)",
+    "options": [
+     "Responds 24/7",
+     "Handoffs to human agents",
+     "Requires writing conversation trees",
+     "Grounded in trusted data like Knowledge articles and CRM data"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Agentforce responds 24/7, hands off to live agents and is grounded in trusted data. It does not require conversation trees; that is a traditional bot trait."
+   },
+   {
+    "question": "When might Einstein Bots be preferable to Agentforce for Service?",
+    "options": [
+     "When you want no governance",
+     "In a regulated industry needing explainable processes with extra governance, or highly specific deterministic flows",
+     "When you need context of the entire conversation",
+     "When you want to avoid dialogs and intents"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Einstein Bots suit regulated industries and deterministic flows built with dialogs and intents. Whole-conversation context and avoiding dialogs are strengths of Agentforce."
+   },
+   {
+    "question": "Which agent type is the fastest path to AI-powered customer service and is built on the Agentforce Service agent template?",
+    "options": [
+     "SDR",
+     "Sales Coach",
+     "Help Agent",
+     "Service Planner"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Help Agent is built on the Service agent template and can be deployed to multiple channels in minutes. SDR and Sales Coach are sales agents, and Service Planner helps reps resolve cases."
+   },
+   {
+    "question": "Which agent qualifies inbound leads and books meetings for sellers?",
+    "options": [
+     "SDR",
+     "Employee Agent",
+     "Help Agent",
+     "Service Planner"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The SDR agent helps sellers automate pipeline 24/7 by qualifying inbound leads and booking meetings."
+   },
+   {
+    "question": "How do you begin creating an Agentforce for Service agent?",
+    "options": [
+     "From Setup, search for New Agent in Quick Find, then choose the agent type",
+     "Train a natural language model with intents",
+     "Build a conversation tree in Dialog Designer",
+     "Install a managed package and write Apex"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Go to Setup, search for and select New Agent in Quick Find, then choose the type of agent. Training NLMs and building conversation trees are Einstein Bots tasks."
+   },
+   {
+    "question": "Which statement about maintenance is correct?",
+    "options": [
+     "Agentforce needs high maintenance of dialogs and intents",
+     "Einstein Bots are improved by adding and iterating on natural language instructions",
+     "Agentforce is improved by updating subagents, actions and natural language instructions",
+     "Both need identical maintenance"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "With Agentforce you update out-of-the-box subagents, actions and instructions. High dialog and intent maintenance is a trait of Einstein Bots."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

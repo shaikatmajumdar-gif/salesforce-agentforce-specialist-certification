@@ -1,0 +1,280 @@
+{
+ "guide": {
+  "overview": "This unit teaches you how to test and improve prompts in Salesforce Prompt Builder. You rarely get a prompt right on the first try, so you follow a repeatable seven-step iteration cycle: write, test, evaluate, identify issues, refine, re-test and deploy. The unit walks through an email example that improves over three versions. It covers Salesforce field-size limits that affect prompt design. It explains how to monitor prompts after go-live, how to fix five common prompt problems, and what to check before deploying to production. Deployment is the starting line for continuous improvement, not the finish line.",
+  "key_learnings": [
+   {
+    "heading": "The Seven-Step Iteration Cycle",
+    "points": [
+     "Prompt iteration is like refining a recipe. You rarely nail it on the first attempt, and that is expected.",
+     "Step 1, Write: create your initial prompt using the six components.",
+     "Step 2, Test: run it with sample data and real scenarios.",
+     "Step 3, Evaluate: measure the results against your success criteria.",
+     "Step 4, Identify Issues: identify what worked and what didn't.",
+     "Step 5, Refine: adjust your prompt based on what you learned.",
+     "Step 6, Re-test: run the refined prompt with the same sample data, so you can compare like with like.",
+     "Step 7, Deploy: once it works well, put it in production.",
+     "Work through the steps in order, but loop back when needed. Iteration is not a sign that something went wrong."
+    ]
+   },
+   {
+    "heading": "Email Generation Example: From Initial to Final",
+    "points": [
+     "Version 1 gave only the customer name, issue and status (`Write a follow-up email to a customer`). The result was generic and impersonal.",
+     "Version 2 named Sarah, listed items to include (apology, explanation, fix) and set the tone as professional and empathetic. The result was better but still missing details about the actual resolution.",
+     "Version 3 used the full structure: Role (customer service manager), Context (2-year customer, $150 overcharge from a system error, full refund and $50 loyalty credit), Task, delimited data, Instructions, Tone, Format (email with subject line) and Constraints (body under 200 words).",
+     "Final result: the email felt personal and specific, and showed genuine effort to repair the relationship.",
+     "Lesson: each round of testing showed what was missing, and adding specific context and instructions fixed it."
+    ]
+   },
+   {
+    "heading": "Salesforce Platform Constraints",
+    "points": [
+     "The target field type affects how you design your prompt. A 500-word summary won't fit in a standard text field.",
+     "Text Field: 255 characters. Use it for short responses, summaries and single-line outputs. It can't hold long-form content.",
+     "Long Text Area: 131,072 characters (about 20,000 words). Use it for full emails, detailed descriptions and multi-paragraph content.",
+     "Rich Text Area: 131,072 characters. It supports bold, italics, bullet points and numbered lists. Use it for formatted emails, guides and structured content.",
+     "Deployment tip: design the prompt with the target field in mind. For a Text Field, your constraint should keep output under 255 characters."
+    ]
+   },
+   {
+    "heading": "Monitoring and Continuous Improvement",
+    "points": [
+     "Deployment is the starting line, not the finish line.",
+     "Prompt Builder has built-in tools to preview prompts with real data inputs, track token usage, monitor response time, and compare results across different models or versions.",
+     "Check early and often, like tasting a dish while you cook.",
+     "Signals that a prompt needs attention: inconsistent outputs across similar inputs, generic responses that miss the point, truncated outputs, noticeably slow response times, and user feedback that the output isn't useful.",
+     "If you notice issues, return to refine the prompt and repeat the cycle."
+    ]
+   },
+   {
+    "heading": "Common Prompt Problems and How to Fix Them",
+    "points": [
+     "Too vague (generic, unhelpful output): add more specifics to your Task and Instructions.",
+     "Too long (slow or truncated responses): break it into smaller, focused prompts.",
+     "Conflicting instructions (inconsistent outputs): review for contradictions and simplify.",
+     "Wrong field type (output gets cut off): match your prompt output to your target field size.",
+     "Repeating data (unexpected or inconsistent results): apply the reference-once principle."
+    ]
+   },
+   {
+    "heading": "Deployment Checklist",
+    "points": [
+     "Tested with at least 20 representative examples.",
+     "Success criteria clearly defined and met.",
+     "Model selected and tested, not assumed.",
+     "Prompt follows the six-component structure.",
+     "Field size constraints verified.",
+     "Edge cases identified and handled.",
+     "Documentation written for the prompt.",
+     "Success metrics defined for monitoring.",
+     "Plan in place for collecting user feedback.",
+     "Monitoring and refinement schedule set.",
+     "After deployment, make continuous improvement a regular part of your process. The best prompts evolve with real-world usage."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Iteration cycle",
+    "definition": "The repeatable seven-step process (write, test, evaluate, identify issues, refine, re-test, deploy) for improving a prompt."
+   },
+   {
+    "term": "Success criteria",
+    "definition": "The standard you measure prompt results against during evaluation and before deployment."
+   },
+   {
+    "term": "Text Field",
+    "definition": "A Salesforce field with a 255-character limit, suited to short outputs."
+   },
+   {
+    "term": "Long Text Area",
+    "definition": "A Salesforce field holding up to 131,072 characters (about 20,000 words), suited to full emails and multi-paragraph content."
+   },
+   {
+    "term": "Rich Text Area",
+    "definition": "A field with a 131,072-character limit that supports formatting such as bold, italics, bullets and numbered lists."
+   },
+   {
+    "term": "Reference-once principle",
+    "definition": "The fix for repeating data in a prompt: refer to each piece of data only once."
+   },
+   {
+    "term": "Edge cases",
+    "definition": "Unusual inputs that must be identified and handled before deployment."
+   },
+   {
+    "term": "Prompt Builder monitoring tools",
+    "definition": "Built-in tools to preview prompts with real data, track token usage, monitor response time, and compare models or versions."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Final email prompt (Version 3)",
+    "language": "",
+    "code": "Role: You are a customer service manager\nContext: Sarah is a 2-year customer who experienced a billing error. We discovered we overcharged her $150 due to a system error on her third billing cycle. We've issued a full refund and applied a $50 loyalty credit.\nTask: Write a follow-up email thanking her for her patience and restoring confidence\n\"\"\"\nCustomer: Sarah\nIssue: Billing error ($150 overcharge)\nOur action: Full refund issued, $50 loyalty credit applied\nCustomer's response so far: Frustrated but cooperative\n\"\"\"\nInstructions:\n- Start with a sincere apology\n- Explain the root cause (system error on our part, not her mistake)\n- Confirm the refund and loyalty credit\n- Thank her for giving us a chance to fix it\n- Mention one way we're improving our billing system\n- Include a discount code for her next purchase (15% off)\nTone: Warm, professional, genuinely apologetic\nFormat: Email with subject line\nConstraints: Keep body under 200 words"
+   }
+  ],
+  "revision_checklist": [
+   "I can list the seven steps of the iteration cycle in order.",
+   "I know that re-testing uses the same sample data.",
+   "I can describe how the email prompt improved from Version 1 to Version 3.",
+   "I know the limits: Text Field 255 characters; Long Text Area and Rich Text Area 131,072 characters.",
+   "I know Rich Text Area supports formatting.",
+   "I can name the monitoring tools in Prompt Builder.",
+   "I can list the signals that a prompt needs attention.",
+   "I can match each common problem (too vague, too long, conflicting instructions, wrong field type, repeating data) to its fix.",
+   "I can recall the deployment checklist, including at least 20 test examples.",
+   "I understand that deployment is the start of continuous improvement."
+  ],
+  "quiz": [
+   {
+    "question": "What is the recommended fix when your prompt produces generic, unhelpful output?",
+    "options": [
+     "Switch to a newer AI model.",
+     "Increase the character limit.",
+     "Remove all constraints from the prompt.",
+     "Add more specifics to your task and instructions."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "A vague prompt gives generic output, so you add specifics to the Task and Instructions. Switching models, raising limits or removing constraints doesn't give the model the detail it lacks."
+   },
+   {
+    "question": "In the seven-step iteration cycle, what should you do immediately after testing your prompt?",
+    "options": [
+     "Evaluate the results against your success criteria.",
+     "Deploy it to production.",
+     "Write a new prompt from scratch.",
+     "Share it with stakeholders for approval."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The order is Write, Test, Evaluate, Identify Issues, Refine, Re-test, Deploy. Evaluation against success criteria comes right after testing. Deployment comes last."
+   },
+   {
+    "question": "Which step comes directly after Refine in the seven-step cycle?",
+    "options": [
+     "Evaluate",
+     "Re-test",
+     "Deploy",
+     "Write"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "After refining you re-test the refined prompt with the same sample data. You deploy only once it is working well."
+   },
+   {
+    "question": "What is the character limit of a standard Text Field, and what does that imply for prompt design?",
+    "options": [
+     "255 characters, so keep output short, under 255 characters",
+     "131,072 characters, so any output fits",
+     "255 words, so keep output to a paragraph",
+     "50 characters, so use one-word outputs"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A Text Field holds 255 characters. If you deploy there, your prompt's constraint should keep output under 255 characters."
+   },
+   {
+    "question": "Which field types allow up to 131,072 characters?",
+    "options": [
+     "Text Field",
+     "Long Text Area",
+     "Rich Text Area",
+     "None of them"
+    ],
+    "correct": [
+     1,
+     2
+    ],
+    "explanation": "Long Text Area and Rich Text Area both allow 131,072 characters (about 20,000 words). Text Field allows only 255."
+   },
+   {
+    "question": "You want to deploy a prompt that generates a formatted email with bullet points and bold text. Which target field is the best fit?",
+    "options": [
+     "Text Field",
+     "Rich Text Area",
+     "A field with a 255-character limit",
+     "None, because formatting isn't supported"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Rich Text Area supports bold, italics, bullet points and numbered lists, and it has plenty of space. Text Field is too small."
+   },
+   {
+    "question": "A prompt's output keeps getting cut off in the target field. Which is the likely problem and fix?",
+    "options": [
+     "Wrong field type; match prompt output to the target field size",
+     "Conflicting instructions; add more instructions",
+     "Too vague; add a longer role",
+     "Repeating data; add the data again"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Cut-off output is the symptom of a wrong field type. The fix is to match the prompt output to the target field size. Truncation can also come from a prompt that is too long, which you fix by splitting it into smaller, focused prompts."
+   },
+   {
+    "question": "Which are signals that a deployed prompt needs attention?",
+    "options": [
+     "Outputs that are inconsistent across similar inputs",
+     "Noticeably slow response times",
+     "User feedback that the output isn't useful",
+     "Outputs that match your success criteria every time"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Inconsistency, slow responses, truncation, generic output and negative user feedback all signal a problem. Consistently meeting success criteria is the goal, not a problem."
+   },
+   {
+    "question": "A prompt gives inconsistent outputs because it says both 'be very brief' and 'explain in full detail'. What is the fix?",
+    "options": [
+     "Break it into smaller prompts only",
+     "Review for contradictions and simplify",
+     "Switch to a Rich Text Area",
+     "Apply the reference-once principle"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Conflicting instructions cause inconsistent output. You review for contradictions and simplify. Reference-once applies to repeating data."
+   },
+   {
+    "question": "According to the deployment checklist, how many representative examples should a prompt be tested with before deployment?",
+    "options": [
+     "At least 5",
+     "At least 10",
+     "At least 20",
+     "At least 100"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The checklist says to test with at least 20 representative examples."
+   },
+   {
+    "question": "In the email example, what did Version 3 add that moved it beyond Version 2's result of 'better, but still missing details about the actual resolution'?",
+    "options": [
+     "A shorter prompt with fewer details",
+     "Full role, context with the specific resolution details, delimited data, instructions, format and constraints",
+     "Only a different tone",
+     "A switch to another model"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Version 3 used the full structure and gave specifics about the $150 overcharge, the refund and the $50 credit. It also set format and word limit, which made the email personal and specific."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

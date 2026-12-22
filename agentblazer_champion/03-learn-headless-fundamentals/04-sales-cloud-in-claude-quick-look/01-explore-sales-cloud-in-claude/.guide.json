@@ -1,0 +1,253 @@
+{
+ "guide": {
+  "overview": "This unit introduces Sales Cloud in Claude, the Salesforce sales experience built on Claude Cowork, an agentic workspace in the Claude desktop app. It explains how the Headless 360 for Sales plugin and the Headless 360 Model Context Protocol (MCP) server connect Claude to live Salesforce CRM data and to Gmail, Google Calendar, Google Drive and Slack, all under your existing user permissions. It covers the four stable MCP tools (Discover, Describe, Dispatch, Dispatch Read Only) and the five prebuilt seller skills (account-tiering, pipeline-review, call-prep, call-follow-up, account-plan). It also covers the human-in-the-loop pattern, where Claude drafts work and you review and confirm it before it syncs to Salesforce. The unit takes about 10 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Claude Cowork and where Sales Cloud in Claude fits",
+    "points": [
+     "Claude Cowork is an agentic workspace in the Claude desktop app. It can take on an entire job instead of answering one prompt at a time: it gathers information from connected tools, reasons across sources, creates a plan and completes a series of actions.",
+     "You set the goal and stay in control while Claude handles the steps in between.",
+     "Sales Cloud in Claude connects Claude Cowork with trusted Salesforce context. Reps can use it to research an account, review an opportunity, assess account context or build a close plan, which saves the time spent piecing together information across records and tools.",
+     "Claude is a conversational teammate in a simple chat interface for answering questions and developing ideas.",
+     "Claude Cowork is an agentic workspace for everyday business work. It completes multistep tasks, such as searching email, drafting reports and pulling data from files, and returns finished work.",
+     "Claude Code is a developer-focused agent for building, debugging and maintaining software.",
+     "Sales Cloud in Claude is the Salesforce sales experience built on these agentic capabilities, grounded in CRM context and seller workflows."
+    ]
+   },
+   {
+    "heading": "How it works: Headless 360 plugin and MCP server",
+    "points": [
+     "Sales Cloud in Claude uses the Headless 360 for Sales plugin, powered by the Headless 360 Model Context Protocol (MCP) server. The server gives you and your AI agents secure, real-time access to the Salesforce data ecosystem.",
+     "Once configured, the plugin bridges Claude Cowork with Salesforce CRM, Gmail, Google Calendar, Google Drive and Slack.",
+     "You authorize each workspace first to activate the integration. Prebuilt skills are packaged prompts that automatically know what data to pull and what actions to take. They call on Gmail, Google Calendar or Google Drive.",
+     "Opening Claude Cowork automatically loads the plugin. You don't need to open Salesforce in a separate tab, because the MCP server brings Salesforce to where your work is happening.",
+     "Data flows through your existing user permissions, so Claude reasons over live CRM context without extra logins.",
+     "The MCP server connects probabilistic AI with deterministic truth. It grounds the model's reasoning in live customer data, metadata, workflows, business logic and permissions.",
+     "To stay fast, the server presents four stable tools instead of exposing thousands of individual CRM features."
+    ]
+   },
+   {
+    "heading": "The four MCP tools",
+    "points": [
+     "Discover: runs a semantic search across a vector index of skills to find the correct candidate action.",
+     "Describe: inspects the technical contract, parameters and ordered steps of a skill.",
+     "Dispatch: invokes the skill, routes to the endpoint and enforces user access guards.",
+     "Dispatch Read Only: processes read-only actions safely."
+    ]
+   },
+   {
+    "heading": "Five prebuilt seller skills",
+    "points": [
+     "account-tiering: reviews accounts, opportunities, synced call transcripts and emails to tier your book automatically. It replaces manually cross-referencing records against your ideal customer profile (ICP) and gives an instant snapshot of high-value opportunities.",
+     "pipeline-review: gives a clean, stage-by-stage visual of coverage, aging and at-risk deals in one workspace. It surfaces hidden gaps and replaces moving between individual records and pipeline views.",
+     "call-prep: gives you an automated brief before each meeting. It rolls up attendee roles, stakeholder sentiment, account history and suggested discovery questions.",
+     "call-follow-up: turns call transcripts into polished, ready-to-send follow-up emails. It also drafts a structured summary for your internal Slack channels.",
+     "account-plan: builds a complete, formal close plan grounded in live CRM records and web research. It presents a drafted artifact for you to review and confirm before it syncs to Salesforce. This is the approval-gated, human-in-the-loop control."
+    ]
+   },
+   {
+    "heading": "Value and ROI",
+    "points": [
+     "Sales Cloud in Claude combines Anthropic's frontier reasoning with 27 years of deterministic Salesforce logic.",
+     "It shifts sales execution from manual tab-switching and spreadsheet searching to desktop automation. You call skills in natural language, and sellers get back selling time.",
+     "The skills cover the revenue cycle from first prospect to closed deal, recommend data-backed next steps and execute multistep workflows in Claude Cowork."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Claude Cowork",
+    "definition": "An agentic workspace in the Claude desktop app that completes multistep jobs: it gathers information from connected tools, plans and acts, while you stay in control."
+   },
+   {
+    "term": "Sales Cloud in Claude",
+    "definition": "The Salesforce sales experience built on Claude's agentic capabilities, grounded in CRM context and seller workflows."
+   },
+   {
+    "term": "Claude Code",
+    "definition": "A developer-focused agent for building, debugging and maintaining software."
+   },
+   {
+    "term": "Headless 360 for Sales plugin",
+    "definition": "The plugin, powered by the Headless 360 MCP server, that bridges Claude Cowork with Salesforce CRM, Gmail, Google Calendar, Google Drive and Slack."
+   },
+   {
+    "term": "Headless 360 MCP server",
+    "definition": "A Model Context Protocol server that gives users and AI agents secure, real-time access to Salesforce data under existing user permissions. It grounds AI reasoning in deterministic business context."
+   },
+   {
+    "term": "Skill",
+    "definition": "A packaged prompt that automatically knows what data to pull and what actions to take."
+   },
+   {
+    "term": "Discover",
+    "definition": "MCP tool that runs a semantic search across a vector index of skills to find the right candidate action."
+   },
+   {
+    "term": "Describe",
+    "definition": "MCP tool that inspects a skill's technical contract, parameters and ordered steps."
+   },
+   {
+    "term": "Dispatch",
+    "definition": "MCP tool that invokes the skill, routes to the endpoint and enforces user access guards."
+   },
+   {
+    "term": "Dispatch Read Only",
+    "definition": "MCP tool that safely processes read-only actions."
+   },
+   {
+    "term": "Human-in-the-loop",
+    "definition": "A control pattern where Claude drafts an artifact (such as a close plan) and the user reviews and confirms it before it syncs to Salesforce."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what Claude Cowork is and how it differs from Claude and Claude Code.",
+   "I can describe how Sales Cloud in Claude uses the Headless 360 for Sales plugin and MCP server.",
+   "I can list the connected surfaces: Salesforce CRM, Gmail, Google Calendar, Google Drive and Slack.",
+   "I can name the four MCP tools and what each does.",
+   "I can match each of the five skills to its purpose.",
+   "I can explain how deterministic CRM context grounds AI reasoning.",
+   "I can explain why no extra logins are needed (existing user permissions).",
+   "I can describe the approval-gated, human-in-the-loop step in the account-plan skill."
+  ],
+  "quiz": [
+   {
+    "question": "A sales manager finds that weekly pipeline reviews are slowed down because reps must jump between individual opportunity records and pipeline views to check deal age, track close dates, and flag stalled deals. What solution does Sales Cloud in Claude provide for this issue?",
+    "options": [
+     "It generates an Excel spreadsheet attachment to email out to the team every Friday.",
+     "It sends an automated SMS alert to the prospect every time a close date changes.",
+     "It automatically closes out any opportunity that has been open for more than 30 days.",
+     "It presents a clean, stage-by-stage visual of coverage, deal aging, and at-risk opportunities directly within one workspace."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The pipeline-review skill gives a stage-by-stage visual of coverage, aging and at-risk deals in one workspace. The other options describe actions the unit never mentions, and auto-closing deals would remove human control."
+   },
+   {
+    "question": "You’re prepping for a customer briefing and want to ask Claude about an account’s recent activity without switching to Salesforce. What lets this happen without extra logins?",
+    "options": [
+     "A separate Salesforce browser tab",
+     "The Headless 360 MCP server, using your existing user permissions",
+     "A manual data export",
+     "A new Salesforce login just for Claude"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Headless 360 MCP server brings Salesforce into Claude Cowork, and data flows through your existing user permissions, so no extra logins are needed. A separate tab, a manual export and a new login are all the manual or extra-step approaches the integration avoids."
+   },
+   {
+    "question": "Which MCP tool runs a semantic search across a vector index of skills to find the correct candidate action?",
+    "options": [
+     "Discover",
+     "Describe",
+     "Dispatch",
+     "Dispatch Read Only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Discover performs the semantic search over the skills vector index. Describe inspects a skill's contract, and the Dispatch tools invoke skills."
+   },
+   {
+    "question": "Which tool invokes a skill, routes to the endpoint, and enforces user access guards?",
+    "options": [
+     "Discover",
+     "Describe",
+     "Dispatch",
+     "Dispatch Read Only"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Dispatch invokes the skill and enforces user access guards. Dispatch Read Only only handles read-only actions safely."
+   },
+   {
+    "question": "Which skill produces a formal close plan grounded in live CRM records and web research, then asks you to review and confirm before it syncs to Salesforce?",
+    "options": [
+     "account-tiering",
+     "call-prep",
+     "call-follow-up",
+     "account-plan"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "account-plan drafts the artifact for review and confirmation before syncing. This is the approval-gated, human-in-the-loop control."
+   },
+   {
+    "question": "Which statements correctly describe the Headless 360 MCP server? Select all that apply.",
+    "options": [
+     "It connects probabilistic AI with deterministic truth.",
+     "It exposes thousands of individual CRM features directly to the workspace.",
+     "It presents four stable tools to the workspace.",
+     "It grounds reasoning in live customer data, metadata, workflows, business logic and permissions."
+    ],
+    "correct": [
+     0,
+     2,
+     3
+    ],
+    "explanation": "The server presents four stable tools instead of exposing thousands of CRM features, so the second option is wrong. The other three are stated in the unit."
+   },
+   {
+    "question": "Which Anthropic experience is described as an agentic workspace that completes multistep business tasks, such as searching email and drafting reports, from a goal you give it?",
+    "options": [
+     "Claude",
+     "Claude Cowork",
+     "Claude Code",
+     "Salesforce CRM"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Claude Cowork is the agentic workspace. Claude is a chat teammate, and Claude Code is a developer agent."
+   },
+   {
+    "question": "Before a customer meeting, you want a brief with attendee roles, stakeholder sentiment, account history and suggested discovery questions. Which skill do you use?",
+    "options": [
+     "pipeline-review",
+     "call-prep",
+     "account-plan",
+     "call-follow-up"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "call-prep rolls up that context into an automated brief. call-follow-up works after the call."
+   },
+   {
+    "question": "After a call, which skill turns the transcript into a ready-to-send follow-up email and drafts a structured summary for internal Slack channels?",
+    "options": [
+     "call-follow-up",
+     "account-tiering",
+     "call-prep",
+     "pipeline-review"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "call-follow-up handles post-call emails and Slack summaries. account-tiering tiers accounts against your ICP."
+   },
+   {
+    "question": "Which surfaces does the Headless 360 for Sales plugin bridge with Claude Cowork? Select all that apply.",
+    "options": [
+     "Salesforce CRM",
+     "Slack",
+     "Google Drive",
+     "Microsoft Excel desktop"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists Salesforce CRM, Gmail, Google Calendar, Google Drive and Slack. Microsoft Excel is not listed."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

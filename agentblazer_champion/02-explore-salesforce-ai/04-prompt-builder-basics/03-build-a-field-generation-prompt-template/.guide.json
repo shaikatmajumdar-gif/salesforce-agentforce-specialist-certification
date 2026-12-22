@@ -1,0 +1,267 @@
+{
+ "guide": {
+  "overview": "This unit shows how to use Prompt Builder to create a field generation prompt template, which returns an LLM-generated response to a specific field on a record. You follow Linda, an admin at Cloud Kicks. She builds a `Case Comments Summary` template and connects it to a Case AI Summary field in Lightning App Builder (LAB), so an Einstein button generates a case summary. She then adds a Template-Triggered Prompt Flow to feed real-time case comment data into the prompt. Finally, she builds a Flex prompt template for cases that Field Generation can't handle, because Flex lets you define your own inputs, up to five.",
+  "key_learnings": [
+   {
+    "heading": "What a field generation prompt template is",
+    "points": [
+     "A field generation prompt template is a type of prompt template that returns a generated LLM response to a specific field on a record.",
+     "These templates have a direct relationship to record fields. An Einstein button on the field, set up in Lightning App Builder (LAB), triggers the assigned template and returns the response to that field.",
+     "Two things are needed: a field generation prompt template built in Prompt Builder, and a field added to a component and configured in LAB.",
+     "In the example, a support agent clicks the Einstein button on a case summary field to get a summary of the related case comment history."
+    ]
+   },
+   {
+    "heading": "Creating the field generation prompt template",
+    "points": [
+     "In Prompt Builder, create a new prompt template and choose the Prompt Template Type `Field Generation`.",
+     "The setup in the example: Prompt Template Name `Case Comments Summary`, API Name `Case_Comments_Summary`, Template Description `Summary of case details.`, Object `Case`, Object Field `Case_AI_Summary__c`.",
+     "Required inputs for a field generation template include the template name and the object. The object field links the template to the field. A recipient object belongs to Sales Email templates, not field generation.",
+     "Next you write the prompt in the Template Workspace. The example starts with: You are a support representative who is tasked with creating a short summary of a case that happened between a customer and a company support rep.",
+     "Click Save and Activate so the template is available in LAB."
+    ]
+   },
+   {
+    "heading": "Configuring the field in Lightning App Builder",
+    "points": [
+     "Start from an existing Lightning Record page or create a new one.",
+     "Drag a Record Detail component or a Field Section component onto the page.",
+     "With a Field Section component, drag a form field onto it.",
+     "With a Record Detail component, you must first migrate to Dynamic Forms. Select Upgrade in the right-hand panel and follow the upgrade wizard. This lets you configure fields as individual components.",
+     "Supported field types are writable text, text area, text area (long) and text area (rich). Read-only fields are not compatible with field generation prompts.",
+     "In the Einstein Generative AI section of the Field Properties panel, select the Field Generation prompt template to assign to the form field.",
+     "Save and activate the record page."
+    ]
+   },
+   {
+    "heading": "Adding a flow to a prompt template",
+    "points": [
+     "Flow Builder lets admins add complex logic to prompt templates without code, using a Template-Triggered Prompt Flow. This flow type runs only from a prompt template.",
+     "To create one, search `template` in the Search Automations box and select Template-triggered Prompt Flow.",
+     "Start panel settings in the example: Select Input Type `Automatic Inputs`, Prompt Template Type `Field Generation Template Capability` (this matches the template's type), Object `Case`.",
+     "Get Records element, labeled `Get Case Comments`: Object Case Comment, Field `ParentId`, Operator Equals, Value from Prompt Template Input > Case > Case ID, and store All records in a collection.",
+     "Decision element, labeled `Comments Found?`: the `Yes` outcome checks that the Case Comments collection Is Empty = False. The default outcome is labeled `No`. This splits the flow into a comments-found path and a no-comments path.",
+     "The Add Prompt Instructions element can't take the whole collection. It needs only the comment text and must receive data one record at a time, so a Loop element is added on the Yes path.",
+     "Loop element, labeled `Loop Comments`: collection variable is Case Comments from Get Case Comments, and Direction is First item to last item.",
+     "Add Prompt Instructions element on the Yes path, labeled `Send Comments to Prompt`: the instructions text is `Summarize the case's comments using` followed by the resource Current Item from Loop Loop_Comments > `CommentBody`. This element works like a direct channel from the flow to the prompt, and its instructions are merged into the prompt that ran the flow.",
+     "On the No path, a second Add Prompt Instructions element, labeled `No Comments for Prompt`, says: The case has no comments to summarize.",
+     "After the flow is saved and activated, it's immediately available in Prompt Builder for any Field Generation template whose object is Case.",
+     "In the Template Workspace, Flows appears as a Resources category. Selecting the flow `Get Case Summary` inserts the merge field `{!$Flow:Get_Case_Summary.Prompt}` into the template."
+    ]
+   },
+   {
+    "heading": "Building a Flex prompt template",
+    "points": [
+     "Use a Flex template when the use case doesn't fit templates such as Sales Email or Field Generation.",
+     "Flex template inputs aren't predefined. You choose them while creating the template, and you can add up to five inputs.",
+     "Defined inputs appear in the resource picker, and the prompt references them with merge fields.",
+     "Example: a template named `Product Details` (API Name `Product_Details`, Prompt Template Type Flex) with three inputs: `Account_Info` (Account), `Asset_Info` (Asset) and `Contact_Info` (Contact).",
+     "Field Generation didn't fit because it couldn't offer the needed number (three) and types (account, asset, contact) of inputs."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Field generation prompt template",
+    "definition": "A prompt template type that returns an LLM-generated response to a specific field on a record."
+   },
+   {
+    "term": "Prompt Builder",
+    "definition": "The Salesforce tool used to create, edit and activate prompt templates."
+   },
+   {
+    "term": "Lightning App Builder (LAB)",
+    "definition": "The tool used to configure Lightning record pages, including assigning a prompt template to a field so an Einstein button appears."
+   },
+   {
+    "term": "Einstein button",
+    "definition": "The button on a configured field that triggers the assigned prompt template and returns the response to that field."
+   },
+   {
+    "term": "Dynamic Forms",
+    "definition": "A feature that lets you configure record fields as individual components. A Record Detail component must be upgraded to it before you can assign a field generation template."
+   },
+   {
+    "term": "Template-Triggered Prompt Flow",
+    "definition": "A Flow Builder flow type that runs only from a prompt template and adds complex logic without code."
+   },
+   {
+    "term": "Add Prompt Instructions element",
+    "definition": "A flow element that merges its prompt instructions directly into the prompt that ran the flow."
+   },
+   {
+    "term": "Loop element",
+    "definition": "A flow element that processes each record in a collection one at a time until all are done."
+   },
+   {
+    "term": "Flex prompt template",
+    "definition": "A prompt template type whose inputs you define yourself (up to five) when creating it."
+   },
+   {
+    "term": "Merge field",
+    "definition": "A placeholder such as `{!$Input:Account_Info.Name}` or `{!$Flow:Get_Case_Summary.Prompt}` that inserts data into a prompt template."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Field generation prompt text with flow merge field",
+    "language": "",
+    "code": "You are a support representative who is tasked with creating a short summary of a case that happened between a customer and a company support rep.\n\n\"\"\"\nCase Data: {!$Flow:Get_Case_Summary.Prompt}\n\"\"\""
+   },
+   {
+    "title": "Flex prompt template using input merge fields",
+    "language": "",
+    "code": "Write a detailed product description using this information:\n\nThe Account Name is {!$Input:Account_Info.Name}\n\nThe Product Info is {!$Input:Asset_Info.Description}\n\nThe Contact Info is {!$Input:Contact_Info.Name}"
+   }
+  ],
+  "revision_checklist": [
+   "I can define a field generation prompt template and say what triggers it (the Einstein button set up in LAB).",
+   "I can list the setup values for a field generation template: type, name, API name, description, object and object field.",
+   "I know that I must Save and Activate the template before it appears in LAB.",
+   "I know the supported field types and that read-only fields aren't compatible.",
+   "I know a Record Detail component must be upgraded to Dynamic Forms, while a Field Section component takes a form field directly.",
+   "I can find the Einstein Generative AI section in the Field Properties panel and assign the template there.",
+   "I can describe the flow: Get Records, Decision, Loop, Add Prompt Instructions on both paths.",
+   "I know the flow type is Template-Triggered Prompt Flow and that it runs only from a prompt template.",
+   "I know the flow appears under Flows in the Resources list and inserts `{!$Flow:Get_Case_Summary.Prompt}`.",
+   "I can explain when to use a Flex template and that it allows up to five inputs."
+  ],
+  "quiz": [
+   {
+    "question": "What is required to create a field generation prompt template using Prompt Builder?",
+    "options": [
+     "Template Name",
+     "Recipient Object",
+     "Object",
+     "A and B",
+     "A and C"
+    ],
+    "correct": [
+     4
+    ],
+    "explanation": "A field generation template needs a Template Name and an Object (for example Case), plus an object field to link it to. Recipient Object is used by Sales Email templates, so any answer including B is wrong."
+   },
+   {
+    "question": "What type of flow do you use with a field generation prompt template?",
+    "options": [
+     "Generated Field Flow",
+     "Template-Triggered Prompt Flow",
+     "Field Prompt Template Flow",
+     "Flow Prompt Template Capability"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Template-Triggered Prompt Flow is the flow type that runs only from a prompt template. The other names aren't flow types. 'Field Generation Template Capability' is the Prompt Template Type setting in the Start panel, not the flow type."
+   },
+   {
+    "question": "Which field types can be assigned a field generation prompt template in LAB?",
+    "options": [
+     "Read-only formula fields",
+     "Writable text, text area, text area (long) and text area (rich) fields",
+     "Only read-only text fields",
+     "Only lookup fields"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Field generation supports writable text, text area, long text area and rich text area fields. Read-only fields aren't compatible, because the generated response has to be written into the field."
+   },
+   {
+    "question": "Linda's record page uses a Record Detail component. What must she do before she can configure individual fields with a field generation template?",
+    "options": [
+     "Delete the component and use a Flow component",
+     "Upgrade the component to Dynamic Forms using the upgrade wizard",
+     "Convert the page to an app page",
+     "Nothing, because Record Detail supports Einstein buttons directly"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A Record Detail component must be migrated to Dynamic Forms with Upgrade in the right-hand panel. Then fields can be configured as individual components with the Einstein Generative AI property."
+   },
+   {
+    "question": "Why does the flow use a Loop element before the Add Prompt Instructions element?",
+    "options": [
+     "Add Prompt Instructions must receive data one record at a time, and only the comment text is needed from each record",
+     "Loops make the flow run faster than a Get Records element",
+     "Decision elements can't be used without a loop",
+     "Loops convert the flow into a Flex template"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Get Records collection holds full Case Comment records. The Loop processes one record at a time so `CommentBody` can be passed into Add Prompt Instructions."
+   },
+   {
+    "question": "What does the `Comments Found?` Decision element do in Linda's flow?",
+    "options": [
+     "It deletes empty comments",
+     "It splits the flow into a path for when comments exist and a path for when none are found",
+     "It activates the prompt template",
+     "It selects the Case object for the prompt"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Yes outcome checks that the collection is not empty, and the default No outcome handles cases with no comments. The No path tells the prompt there are no comments to summarize."
+   },
+   {
+    "question": "After activating the flow, how does Linda add it to her prompt template?",
+    "options": [
+     "She types the flow's API name into the Object field",
+     "She selects Flows in the Resources list and picks the flow, which inserts a merge field like `{!$Flow:Get_Case_Summary.Prompt}`",
+     "She assigns it in the Einstein Generative AI section of LAB",
+     "She creates an Apex class instead"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Active flows appear as a Flows resource category in the Template Workspace. Selecting one inserts its merge field into the prompt."
+   },
+   {
+    "question": "Why does Linda choose a Flex prompt template for the product description?",
+    "options": [
+     "Flex templates can't use merge fields",
+     "She needs three inputs of specific types (account, asset, contact) that Field Generation doesn't offer",
+     "Flex templates are the only type that can be activated",
+     "Flex templates always include a recipient object"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Flex template inputs are chosen at creation, up to five, so she can define Account, Asset and Contact inputs. Field Generation inputs are predefined by its object."
+   },
+   {
+    "question": "What is the maximum number of inputs you can add to a Flex prompt template?",
+    "options": [
+     "Three",
+     "Five",
+     "Ten",
+     "Unlimited"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Prompt Builder allows up to five inputs on a Flex template, and each is referenced in the prompt with a merge field."
+   },
+   {
+    "question": "Which statements about the flow's Start panel for the Case Comments Summary example are correct?",
+    "options": [
+     "Select Input Type is Automatic Inputs",
+     "Prompt Template Type is Field Generation Template Capability, matching the template",
+     "Object is Case",
+     "Object is Account"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The flow is set to Automatic Inputs, a Field Generation Template Capability that matches the template type, and the Case object. Account is used only in the Flex example."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,223 @@
+{
+ "guide": {
+  "overview": "This unit explains how headless capabilities let Agentforce Health act as a unified, governed back-end intelligence layer for care coordination. Instead of care teams, home health aides and patients toggling between disconnected tablets, EHR portals and scheduling tools (the \"toggle tax\"), any authorized app or AI agent can reach the same patient data, care plans, coverage and provider information through standard APIs and Salesforce-Hosted MCP Servers. You learn the roles of Data 360 and Agentforce Health, the purpose-built Agentforce Health MCP tools, and how the Headless Experience Layer (HXL) lets you define a UI widget once and render it on many surfaces. The unit takes about 10 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Break the toggle tax",
+    "points": [
+     "The toggle tax is the operational friction of switching between disconnected interfaces such as clinical tablets, EHR portals and scheduling tools. Care teams lose context, focus and time.",
+     "It creates a context gap across the care continuum. Admins spend weeks on complex, manual Agentforce Health setup. Home health aides lack real-time context because custom mobile apps are not securely connected to the clinical source of truth. Patients struggle with provider search and scheduling across disconnected systems.",
+     "IT teams keep rebuilding brittle point-to-point integrations because the data is scattered across surfaces that do not talk to each other.",
+     "Headless functionality brings these surfaces together into one smooth experience."
+    ]
+   },
+   {
+    "heading": "Unify the back-end system",
+    "points": [
+     "Salesforce becomes the unified intelligence layer underneath, whatever surface clinicians or patients use.",
+     "Data 360 acts as the System of Context. It unifies external EHR data with CRM data without moving or duplicating the data.",
+     "Agentforce Health acts as the System of Record. Patient data, care plan assignments, member coverage details and provider information live in the unified profile.",
+     "Surfaces connect through standard APIs and Salesforce-Hosted MCP Servers.",
+     "Connections through Salesforce-Hosted MCP Servers inherit role-based permissions, sharing rules and audit trails at the protocol level. This supports your regulatory compliance posture.",
+     "Every read or write by a third-party app or AI agent operates within the same governance framework as other Salesforce surfaces."
+    ]
+   },
+   {
+    "heading": "Agentforce Health MCP tools",
+    "points": [
+     "Agentforce Health provides purpose-built MCP tools. They expose clinical and administrative capabilities as API endpoints that any authorized AI agent or custom surface can call.",
+     "Agentforce Health Setup: developers and admins use coding agents to automate org configuration and set up clinical data models without manual UI clicks.",
+     "Integrated Care Management: pulls a full clinical snapshot (care plan status, recent visits, open tasks) into a care coordinator's custom tablet app in real time.",
+     "Home Health: field aides log visit notes, review unified profiles and update statuses from custom mobile apps, writing data securely back to Salesforce.",
+     "Provider Search: returns in-network specialists to patient-facing portals without brittle integrations.",
+     "Intelligent Appointment Management: AI agents verify coverage and schedule single-resource, multi-resource and recurring appointments in custom portals or authorized messaging surfaces.",
+     "Each call is secure, governed and logged. Calls run through Salesforce-Hosted MCP Servers and the Einstein Trust Layer, so the same business logic and HIPAA-aligned compliance rules apply on every surface."
+    ]
+   },
+   {
+    "heading": "Deliver care anywhere with HXL",
+    "points": [
+     "The Headless Experience Layer (HXL) lets organizations define an interactive widget once, such as an appointment booking flow or a patient summary card.",
+     "The widget can be rendered in a custom patient mobile app, a clinician's tablet or a care team's web portal.",
+     "This separates business logic and data from the screen. The experience stays consistent everywhere, and developers do not rewrite code for each device."
+    ]
+   },
+   {
+    "heading": "Maximize clinical intelligence across every surface",
+    "points": [
+     "When Agentforce Health moves to the background it becomes more accessible. The clinical data model, care plan templates and production-tested workflows remain, but are no longer locked behind one interface.",
+     "Every authorized surface inherits the Agentforce Health HIPAA-ready compliance engine, native governance and clinical intelligence. Examples are a third-party patient portal, a home health aide's mobile app and a care coordinator's custom tablet. None of them needs to open Salesforce.",
+     "The less visible Salesforce is, the more places its intelligence can go."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Toggle tax",
+    "definition": "The inefficiency and lost context caused by switching between disconnected systems such as tablets, EHR portals and scheduling tools."
+   },
+   {
+    "term": "Headless",
+    "definition": "A setup where Salesforce capabilities and data are exposed through APIs and MCP servers, so any surface can use them without the Salesforce UI."
+   },
+   {
+    "term": "System of Context",
+    "definition": "The role of Data 360. It unifies external EHR data with CRM data without moving or duplicating it."
+   },
+   {
+    "term": "System of Record",
+    "definition": "The role of Agentforce Health. It holds patient data, care plan assignments, member coverage and provider information in a unified profile."
+   },
+   {
+    "term": "Salesforce-Hosted MCP Server",
+    "definition": "A Salesforce-hosted server through which apps and AI agents call tools. It carries role-based permissions, sharing rules and audit trails."
+   },
+   {
+    "term": "Agentforce Health MCP tools",
+    "definition": "Purpose-built tools that expose clinical and administrative capabilities as API endpoints for authorized agents or custom surfaces."
+   },
+   {
+    "term": "Headless Experience Layer (HXL)",
+    "definition": "A layer for defining an interactive widget once and rendering it across mobile apps, tablets and web portals."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "Together with Salesforce-Hosted MCP Servers, it applies the same business logic and HIPAA-aligned compliance rules to headless calls."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe the toggle tax and its effect on admins, aides and patients.",
+   "I can explain that Data 360 is the System of Context and Agentforce Health is the System of Record.",
+   "I can explain how Salesforce-Hosted MCP Servers provide permissions, sharing rules and audit trails.",
+   "I can list the five Agentforce Health MCP tool use cases and what each does.",
+   "I can explain what HXL does and why it avoids rewriting UI for each device.",
+   "I can explain why a less visible Salesforce lets its intelligence reach more places."
+  ],
+  "quiz": [
+   {
+    "question": "A health system adds a new mobile app for home health aides. The app needs to retrieve patient summaries and log visit notes in real time. The vendor who built it has no Salesforce expertise. How can the app connect to Agentforce Health data without rebuilding the integration from scratch?",
+    "options": [
+     "The vendor must rebuild the app using Salesforce Lightning components.",
+     "The app connects to Agentforce Health through APIs and MCP tools, reading and updating records securely.",
+     "The vendor must obtain a Salesforce certification before accessing Agentforce Health data.",
+     "Patient data must be exported weekly and loaded into the mobile app separately."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Headless Agentforce Health exposes capabilities through standard APIs and MCP tools, so any authorized custom app can read and write securely. Lightning components, certification and weekly exports are not required, and an export would not give real-time access."
+   },
+   {
+    "question": "A care coordinator uses a clinical tablet app to check patient visit notes and update care plan status. They never open Salesforce—but all updates flow into Agentforce Health in real time. What role does Salesforce Agentforce Health play in this setup?",
+    "options": [
+     "It serves as the front-end interface the care coordinator interacts with on their tablet.",
+     "It is replaced by the clinical tablet app entirely.",
+     "It acts as the back-end system of record, receiving and storing care data through APIs without appearing in the UI.",
+     "It monitors the tablet for HIPAA compliance only."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "In a headless setup Agentforce Health is the System of Record in the background. The tablet app is the front end, and Agentforce Health is not replaced. It does more than monitor compliance."
+   },
+   {
+    "question": "In a headless care setup, which role does Data 360 play?",
+    "options": [
+     "System of Record",
+     "System of Context",
+     "Front-end rendering layer",
+     "Appointment scheduler"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 is the System of Context. It unifies external EHR data with CRM data without moving or duplicating it. Agentforce Health is the System of Record."
+   },
+   {
+    "question": "Which governance features do connections through Salesforce-Hosted MCP Servers inherit at the protocol level? Select all that apply.",
+    "options": [
+     "Role-based permissions",
+     "Sharing rules",
+     "Audit trails",
+     "Automatic removal of all access controls for third-party apps"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Salesforce-Hosted MCP Servers carry role-based permissions, sharing rules and audit trails. Third-party apps and agents operate within the same governance framework, so access controls are not removed."
+   },
+   {
+    "question": "Which Agentforce Health MCP tool use case returns in-network specialists to patient-facing portals?",
+    "options": [
+     "Home Health",
+     "Provider Search",
+     "Integrated Care Management",
+     "Agentforce Health Setup"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Provider Search returns in-network specialists for patient portals without brittle integrations. Home Health is for field aides, and Integrated Care Management is for the clinical snapshot."
+   },
+   {
+    "question": "What does the Headless Experience Layer (HXL) let organizations do?",
+    "options": [
+     "Define a widget once and render it across mobile apps, tablets and web portals",
+     "Migrate EHR data into Salesforce permanently",
+     "Replace the Einstein Trust Layer",
+     "Rebuild the UI separately for every device"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "HXL separates business logic and data from the screen. You define an interactive widget once and render it on many surfaces, without rewriting code per device."
+   },
+   {
+    "question": "Which tasks do Intelligent Appointment Management tools support? Select all that apply.",
+    "options": [
+     "Verifying coverage",
+     "Scheduling single-resource appointments",
+     "Scheduling multi-resource and recurring appointments",
+     "Configuring the org's clinical data models"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Intelligent Appointment Management lets AI agents verify coverage and schedule single-resource, multi-resource and recurring appointments. Configuring clinical data models belongs to Agentforce Health Setup."
+   },
+   {
+    "question": "What does 'toggle tax' describe in this unit?",
+    "options": [
+     "A licensing fee for each Salesforce surface",
+     "The lost time and context from switching between disconnected care systems",
+     "A feature that toggles HIPAA compliance on and off",
+     "The cost of storing duplicated EHR data"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The toggle tax is the friction of moving between disconnected tablets, EHR portals and scheduling tools, which costs care teams context, focus and time."
+   },
+   {
+    "question": "A care coordinator's custom tablet app needs a snapshot of care plan status, recent visits and open tasks in real time. Which use case provides this?",
+    "options": [
+     "Integrated Care Management",
+     "Provider Search",
+     "Agentforce Health Setup",
+     "Home Health"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Integrated Care Management pulls the full clinical snapshot into a care coordinator's custom tablet app. Home Health is for field aides logging visit notes."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

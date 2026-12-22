@@ -1,0 +1,218 @@
+{
+ "guide": {
+  "overview": "This unit introduces the Einstein Trust Layer (referred to in the unit title as the Agentforce Trust Layer). It explains why Trust, Salesforce's #1 value, matters for generative AI. It covers the concerns people have about data security, privacy and accuracy. It then describes the Trust Layer as a set of gateways and retrieval mechanisms that sit between large language models (LLMs) and your employees and customers, so you can use generative AI without compromising data security and privacy. The next units go deeper into the prompt and response journeys.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and prerequisites",
+    "points": [
+     "After this unit you can discuss Trust as the #1 Salesforce value, describe trust concerns related to generative AI, and explain why Salesforce created the Einstein Trust Layer.",
+     "Recommended background badges: Generative AI Basics, Natural Language Processing Basics, Large Language Models, and Prompt Fundamentals.",
+     "The Agentforce (Einstein Generative AI) Glossary of Terms covers terms such as LLMs, prompts, grounding, hallucinations and toxic language.",
+     "The module includes some beta features of the Einstein Trust Layer. Customers should base purchase decisions on generally available features only."
+    ]
+   },
+   {
+    "heading": "Generative AI, Salesforce, and Trust",
+    "points": [
+     "Companies are excited about generative AI for productivity gains. Salesforce research says employees estimate it will save them an average of 5 hours per week, which is about a month per year for full-time employees.",
+     "Common concerns: keeping your data and your customers' data safe, knowing what data AI providers collect and how it is used, avoiding accidentally handing over personal or company data to train AI models, and verifying that responses are accurate, unbiased and trustworthy.",
+     "Salesforce launched the Einstein platform in 2016 with predictive AI. In 2018 it started investing in large language models.",
+     "Because Trust is the #1 value, Salesforce believes it must be responsible, accountable, transparent, empowering and inclusive, not just technologically capable. The Trust Layer carries that value into its generative AI tools."
+    ]
+   },
+   {
+    "heading": "What the Einstein Trust Layer is",
+    "points": [
+     "It elevates the security of generative AI through data and privacy controls that are seamlessly integrated into the end-user experience.",
+     "It lets Einstein deliver AI that is securely grounded in your customer and company data without introducing potential security risks.",
+     "In its simplest form, it is a sequence of gateways and retrieval mechanisms that together enable trusted and open generative AI.",
+     "Its toolbox includes secure data retrieval, dynamic grounding, data masking and zero data retention, so you don't have to worry about where your data might end up.",
+     "Toxic language detection scans prompts and responses for accuracy and to make sure they are appropriate.",
+     "An audit trail tracks a prompt through each step of its journey, for additional accountability.",
+     "It sits between an LLM and your employees and customers. This supports an open model ecosystem with secure access to many LLMs, inside and outside Salesforce.",
+     "It is meant to cover all business use cases, including sales emails, work summaries and service replies in a contact center."
+    ]
+   },
+   {
+    "heading": "Data masking availability",
+    "points": [
+     "Data masking for LLMs is currently disabled for agents.",
+     "For embedded generative AI features, such as Einstein Service Replies and Einstein Work Summaries, data masking is available. You configure it in Einstein Trust Layer setup."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "A sequence of gateways and retrieval mechanisms with data and privacy controls that lets customers use generative AI securely, between the LLM and users."
+   },
+   {
+    "term": "Trust",
+    "definition": "Salesforce's #1 value, which it carries into its generative AI tools."
+   },
+   {
+    "term": "Large language model (LLM)",
+    "definition": "An AI model that understands and generates human-like language. The Trust Layer sits between LLMs and your users."
+   },
+   {
+    "term": "Grounding",
+    "definition": "Supplying a prompt with relevant customer and company data so responses are based on your context."
+   },
+   {
+    "term": "Data masking",
+    "definition": "A Trust Layer feature that protects sensitive data in prompts sent to an LLM. It is currently disabled for agents but available for embedded generative AI features."
+   },
+   {
+    "term": "Zero data retention",
+    "definition": "A Trust Layer feature so that data sent to external LLMs is not stored by the provider."
+   },
+   {
+    "term": "Toxic language detection",
+    "definition": "A feature that scans prompts and responses to make sure they are appropriate."
+   },
+   {
+    "term": "Audit trail",
+    "definition": "A record that tracks a prompt through each step of its journey, for accountability."
+   },
+   {
+    "term": "Hallucination",
+    "definition": "An AI-generated response that sounds plausible but is inaccurate or made up."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can state that Trust is Salesforce's #1 value.",
+   "I can list the main trust concerns about generative AI.",
+   "I can explain why the Trust Layer was created: data security and privacy controls.",
+   "I can name its features: secure data retrieval, dynamic grounding, data masking, zero data retention, toxic language detection and audit trail.",
+   "I know where it sits: between LLMs and employees and customers.",
+   "I know data masking is disabled for agents but available for embedded features.",
+   "I remember the 2016 Einstein launch and the 2018 LLM investment."
+  ],
+  "quiz": [
+   {
+    "question": "Why did Salesforce create the Einstein Trust Layer?",
+    "options": [
+     "To help your company make its own LLM",
+     "To provide data security and privacy controls",
+     "To help you build prompts",
+     "To help you access all data in your org"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Trust Layer provides data and privacy controls so customers can use generative AI without compromising data security. It is not for building LLMs or prompts, and it doesn't grant broader data access."
+   },
+   {
+    "question": "What is the #1 Salesforce value?",
+    "options": [
+     "CRM",
+     "Happiness",
+     "Trust",
+     "AI"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Trust is Salesforce's #1 value, and the Trust Layer carries it into generative AI."
+   },
+   {
+    "question": "Where does the Einstein Trust Layer sit?",
+    "options": [
+     "Between an LLM and your employees and customers",
+     "Only inside the LLM provider's systems",
+     "Between your org and the AppExchange",
+     "Inside the end user's browser"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "It sits between the LLM and the people using generative AI, to keep data safe."
+   },
+   {
+    "question": "Which are features in the Trust Layer toolbox? Select all that apply.",
+    "options": [
+     "Secure data retrieval",
+     "Dynamic grounding",
+     "Zero data retention",
+     "Automatic LLM training on your data"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Secure data retrieval, dynamic grounding, data masking and zero data retention are all part of the toolbox. Training models on your data is the kind of risk the Trust Layer aims to avoid."
+   },
+   {
+    "question": "Which feature tracks a prompt through each step of its journey for accountability?",
+    "options": [
+     "Audit trail",
+     "Toxic language detection",
+     "Data masking",
+     "Dynamic grounding"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The audit trail records the prompt's journey. Toxic language detection scans for appropriateness, and the others protect or supply data."
+   },
+   {
+    "question": "Which statement about data masking is accurate according to this unit?",
+    "options": [
+     "It is enabled for agents but not embedded features",
+     "It is currently disabled for agents but available for embedded features like Einstein Service Replies and Work Summaries",
+     "It is disabled for all features",
+     "It cannot be configured"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data masking for LLMs is disabled for agents, but available and configurable in Einstein Trust Layer setup for embedded generative AI features."
+   },
+   {
+    "question": "Which are trust concerns people have about generative AI? Select all that apply.",
+    "options": [
+     "Keeping their data and customers' data safe",
+     "Accidentally handing over data to train AI models",
+     "Verifying that responses are accurate and unbiased",
+     "Whether the AI is fun to use"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists data safety, data used for training, and accuracy and bias of responses as concerns. Enjoyment is not a trust concern."
+   },
+   {
+    "question": "In what year did Salesforce launch the Einstein platform with predictive AI?",
+    "options": [
+     "2012",
+     "2016",
+     "2018",
+     "2023"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Einstein launched in 2016. In 2018 Salesforce started investing in LLMs."
+   },
+   {
+    "question": "What does toxic language detection do?",
+    "options": [
+     "Scans prompts and responses to make sure they are appropriate",
+     "Deletes the LLM's stored data",
+     "Trains the LLM on company data",
+     "Translates prompts"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Toxic language detection scans both prompts and responses for appropriateness."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

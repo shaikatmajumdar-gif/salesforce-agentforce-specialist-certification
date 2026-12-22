@@ -1,0 +1,204 @@
+{
+ "guide": {
+  "overview": "This unit introduces the Coral Cloud Resorts scenario. You play the new daytime concierge at a Coral Cloud resort. The resort administrator has enabled employee agents, which are AI agents that help staff handle reservation issues and excursion bookings. They also create cases that are routed to teams such as maintenance, security, housekeeping and the kitchen. The hands-on part of this unit is to get your own Agentforce Playground org and turn on Agentforce in it. This takes about 5 minutes and earns 500 points when you pass the challenge.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Set up and view your Coral Cloud Resorts org.",
+     "Enable Agentforce so you can support guests during their stay."
+    ]
+   },
+   {
+    "heading": "Scenario and employee agents",
+    "points": [
+     "You are the new daytime concierge. Your job is to make sure every guest has an exquisite stay.",
+     "The Coral Cloud administrator has enabled employee agents in the Coral Cloud Salesforce org.",
+     "Employee agents are AI agents that help resort staff quickly handle reservation issues and excursion bookings.",
+     "The agents also create cases that are routed to the appropriate teams, such as maintenance, security, housekeeping and the kitchen."
+    ]
+   },
+   {
+    "heading": "Agentforce Playground requirement",
+    "points": [
+     "This badge requires a new custom Agentforce Playground, which you get by clicking the button at the top of the page.",
+     "The Playground has limited life. If it expires before you finish all units, you lose access to your work and must start over.",
+     "When you complete everything a Playground supports, the org is removed after a short grace period. Finish while the org is active."
+    ]
+   },
+   {
+    "heading": "Enable Agentforce (steps)",
+    "points": [
+     "The org should open to Setup. If it does not, click the Setup icon, then click Setup.",
+     "In Quick Find, search for and select Salesforce Go.",
+     "In the Search features box, search for and select Agentforce Studio.",
+     "Click Get Started, click Turn On, then click Confirm.",
+     "Refresh your browser.",
+     "Open App Launcher and select the Coral Cloud Resorts app to open the Coral Cloud Resorts Home tab.",
+     "If a later hands-on challenge in this badge gives an error, return to Setup and verify that Agentforce is toggled On."
+    ]
+   },
+   {
+    "heading": "Wrap up",
+    "points": [
+     "Click Check Challenge to earn 500 points.",
+     "The suggested resource is the Trailhead module Quick Start: Create Employee Agents in Agentforce."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Employee agent",
+    "definition": "An AI agent in Agentforce that helps internal staff, such as resort employees, with tasks like reservations, excursion bookings and creating cases."
+   },
+   {
+    "term": "Agentforce Playground",
+    "definition": "A temporary, custom Trailhead org used to complete Agentforce badges. It expires, and work is lost if you don't finish in time."
+   },
+   {
+    "term": "Salesforce Go",
+    "definition": "A Setup page, found through Quick Find, where you search for features such as Agentforce Studio and turn them on."
+   },
+   {
+    "term": "Agentforce Studio",
+    "definition": "The feature you search for in Salesforce Go and turn on (Get Started, Turn On, Confirm) to enable Agentforce."
+   },
+   {
+    "term": "Coral Cloud Resorts app",
+    "definition": "The app you open from App Launcher after enabling Agentforce. It opens the Coral Cloud Resorts Home tab."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what employee agents do for Coral Cloud staff.",
+   "I know this badge needs a new custom Agentforce Playground that expires.",
+   "I can enable Agentforce: Setup, Salesforce Go, Agentforce Studio, Get Started, Turn On, Confirm.",
+   "I know to refresh the browser and open the Coral Cloud Resorts app from App Launcher.",
+   "I know to check that Agentforce is On if later challenges error.",
+   "I know the challenge is worth 500 points."
+  ],
+  "quiz": [
+   {
+    "question": "What is the main purpose of this unit's hands-on step?",
+    "options": [
+     "Build a custom Apex trigger",
+     "Enable Agentforce in your Coral Cloud Resorts org",
+     "Create a Flow for housekeeping",
+     "Import guest data"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit only asks you to turn on Agentforce so that later challenges with employee agents work. It has no Apex, Flow or data import."
+   },
+   {
+    "question": "Which Setup Quick Find search leads you to the Agentforce enablement?",
+    "options": [
+     "Salesforce Go",
+     "Object Manager",
+     "Flow Builder",
+     "Permission Sets"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You search for Salesforce Go in Quick Find, then search for Agentforce Studio within its feature search box."
+   },
+   {
+    "question": "Which sequence correctly turns on Agentforce?",
+    "options": [
+     "Get Started, Confirm, Turn On",
+     "Turn On, Get Started, Confirm",
+     "Get Started, Turn On, Confirm",
+     "Confirm, Turn On, Get Started"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit says to click Get Started, then Turn On, then Confirm."
+   },
+   {
+    "question": "What should you do right after confirming that Agentforce is on?",
+    "options": [
+     "Delete the org",
+     "Refresh your browser",
+     "Log out of Trailhead",
+     "Create a new Playground"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Refresh the browser so the change takes effect. Then open App Launcher and the Coral Cloud Resorts app."
+   },
+   {
+    "question": "Which app do you open from App Launcher after setup?",
+    "options": [
+     "Sales",
+     "Service Console",
+     "Coral Cloud Resorts",
+     "Agent Builder"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Coral Cloud Resorts app opens the Coral Cloud Resorts Home tab."
+   },
+   {
+    "question": "What kinds of work do the employee agents help with in the scenario? (Select all that apply.)",
+    "options": [
+     "Reservation issues",
+     "Excursion bookings",
+     "Creating cases routed to teams like maintenance or housekeeping",
+     "Payroll processing"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists reservation issues, excursion bookings and case creation routed to teams. Payroll is not mentioned."
+   },
+   {
+    "question": "You get an error in a later hands-on challenge in this badge. What should you check first?",
+    "options": [
+     "That Agentforce is toggled On in Setup",
+     "That you have a Developer Edition org",
+     "That the browser is in dark mode",
+     "That you've reset your password"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says to return to Setup and verify that Agentforce is toggled On."
+   },
+   {
+    "question": "What happens if your Agentforce Playground expires before you finish all units?",
+    "options": [
+     "You get a bonus extension",
+     "You lose access to your work and must start over",
+     "Nothing changes",
+     "Your points double"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Playground has limited time. If it expires, you lose your work and must start over."
+   },
+   {
+    "question": "How many points does the challenge in this unit award?",
+    "options": [
+     "100",
+     "250",
+     "500",
+     "1000"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit says clicking Check Challenge earns 500 points."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

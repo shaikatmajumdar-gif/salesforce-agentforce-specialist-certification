@@ -1,0 +1,216 @@
+{
+ "guide": {
+  "overview": "This unit introduces the new AgentExchange, a unified marketplace of agents, apps, integrations, and experts across Salesforce and Slack. It explains how the move from passive searching to a solution engine removes contextual blindness, how AgentExchange is embedded in Agentforce Builder so you can build agents faster, and how Private Offers speed up procurement and simplify licensing and billing. It takes about 5 minutes to read, and it ends with a short quiz.",
+  "key_learnings": [
+   {
+    "heading": "The problem: contextual blindness and buying friction",
+    "points": [
+     "Contextual blindness is the old problem of jumping between fragmented sites (AppExchange, AgentExchange, and Slack) to find the tools you need.",
+     "Friction continued after discovery. Buying meant weeks-long procurement, manual contracting, and separate vendor invoices.",
+     "The new AgentExchange answers this with a unified marketplace of agents, apps, integrations, and experts across Salesforce and Slack. Private Offers address the buying friction."
+    ]
+   },
+   {
+    "heading": "Your new command center: persistent navigation",
+    "points": [
+     "A persistent navigation bar works like mission control. It lets you toggle between Salesforce apps, agents, and Slack Marketplace integrations inside the AgentExchange umbrella, which ends 'tab fatigue'.",
+     "Context preservation: you stay in the same tab with the same identity, with no URL juggling. For example, if you're browsing Agentforce solutions and need a Slack app to trigger those agents, you click the Slack pill.",
+     "Active matchmaking: older directories were passive and waited for you to guess the right keyword. AgentExchange uses semantic and agentic search to understand the context of what you mean and actively match you with solutions.",
+     "You can discover and integrate personalized recommendations directly within Agentforce Builder.",
+     "The marketplace brings AgentExchange, AppExchange, and the Slack Marketplace into one destination, so you can stop searching and start solving."
+    ]
+   },
+   {
+    "heading": "A unified solution engine",
+    "points": [
+     "AgentExchange is evolving into an agentic storefront. It uses data to proactively surface tools tailored to your needs, instead of showing a static product list. It makes it easy to find, try, buy, and deploy proven solutions.",
+     "Find what you need, where you work: AgentExchange is embedded in Agentforce Builder and gives personalized recommendations for pre-built solutions based on the specific agent you're building. Semantic search understands your intent, not just your keywords.",
+     "Deploy with confidence: there are 12,000+ apps and integrations and 1,000+ agents and skills across Salesforce and Slack.",
+     "Every solution undergoes a rigorous security review, including deep-dive technical audits and vulnerability scans.",
+     "Unifying discovery bridges Slack, AppExchange, and AgentExchange, so separate islands become one cohesive ecosystem."
+    ]
+   },
+   {
+    "heading": "Frictionless procurement with Private Offers",
+    "points": [
+     "Buying is often a weeks-long manual process with approvals and negotiations. Private Offers are designed to minimize that delay.",
+     "Partners can send you private offers directly within Salesforce. This replaces back-and-forth email chains and new vendor onboarding packets.",
+     "Tailored pricing: you get customized pricing and terms that fit your business, delivered to your My Account page.",
+     "Unified billing and operations: buying several apps used to mean several invoices and payment cycles. Now you get a single interface to view all your offers and purchases, whether the purchase is an AI agent or a document generation tool.",
+     "Salesforce acts as the billing agent, so billing is consistent regardless of service or vendor.",
+     "Together, better discovery and streamlined commerce turn a manual, fragmented directory into a high-speed, personalized marketplace."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "AgentExchange",
+    "definition": "The unified Salesforce marketplace of agents, apps, integrations, and experts across Salesforce and Slack."
+   },
+   {
+    "term": "Contextual blindness",
+    "definition": "Losing context and wasting effort while moving between fragmented sites (AppExchange, AgentExchange, Slack) to find tools."
+   },
+   {
+    "term": "Persistent navigation bar",
+    "definition": "The always-available bar that lets you toggle between Salesforce apps, agents, and Slack Marketplace integrations in the same tab."
+   },
+   {
+    "term": "Slack pill",
+    "definition": "The navigation control you click to move to Slack apps and integrations without leaving AgentExchange."
+   },
+   {
+    "term": "Semantic and agentic search",
+    "definition": "Search that understands the intent and context behind your request, not just keywords, and actively matches you with solutions."
+   },
+   {
+    "term": "Agentforce Builder",
+    "definition": "The place where you build agents. AgentExchange is embedded in it so you can discover and integrate pre-built agents and skills."
+   },
+   {
+    "term": "Agentic storefront",
+    "definition": "A marketplace that uses data to proactively surface tailored tools instead of a static list of products."
+   },
+   {
+    "term": "Private Offers",
+    "definition": "Customized pricing and terms that partners send you directly within Salesforce. They appear on your My Account page and speed up procurement."
+   },
+   {
+    "term": "Unified billing",
+    "definition": "A single interface for all offers and purchases, with Salesforce acting as the billing agent."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain contextual blindness and how a unified marketplace removes it.",
+   "I can describe what the persistent navigation bar and the Slack pill do.",
+   "I can contrast passive keyword search with semantic and agentic search.",
+   "I can explain how AgentExchange in Agentforce Builder gives personalized recommendations for the agent I'm building.",
+   "I remember the scale (12,000+ apps and integrations, 1,000+ agents and skills) and that every solution gets a security review.",
+   "I can list the benefits of Private Offers: tailored pricing on My Account, faster procurement, and unified billing with Salesforce as billing agent."
+  ],
+  "quiz": [
+   {
+    "question": "Without opening a new browser tab or typing a new URL, how do you navigate to Slack apps to find a Slack tool that’s compatible with the agent you just found on AgentExchange?",
+    "options": [
+     "You click the Slack pill located in the navigation bar at the top of the screen.",
+     "You open the Partner Marketplace app and search the directory for the Slack integration you need.",
+     "You type your request into the semantic search bar, which automatically opens a new tab and redirects you to the external Slack App Directory.",
+     "You launch Agentforce Builder and manually code a custom Slack action from scratch."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The persistent navigation bar has a Slack pill that switches you to Slack Marketplace integrations in the same tab with the same identity. The other options need a new tab, a separate app, or custom code, which is the friction the new AgentExchange removes."
+   },
+   {
+    "question": "How can you find and integrate pre-built skills from AgentExchange for your custom agent without leaving Agentforce Builder?",
+    "options": [
+     "AgentExchange is embedded directly into Agentforce Builder, allowing you to easily discover and integrate pre-built agent skills right in your flow of work. The marketplace understands the context to proactively match you with the right solutions.",
+     "You must save your progress, open a new browser tab to navigate to the AgentExchange website, and search using the exact product name to find the right component.",
+     "You use the toggle at the top of your screen to switch over to the Slack Marketplace and request a custom-coded bot from a certified Salesforce partner.",
+     "Third-party apps can’t be integrated into Agentforce Builder, so you must manually build the invoice dispute skill from scratch using Apex code."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "AgentExchange is embedded in Agentforce Builder and gives personalized, context-aware recommendations. You don't need a new tab, exact product names, or custom code."
+   },
+   {
+    "question": "What does 'contextual blindness' describe in this unit?",
+    "options": [
+     "Being unable to see Slack messages in your org",
+     "Navigating fragmented sites such as AppExchange, AgentExchange, and Slack to find the tools you need",
+     "A security vulnerability found in apps during review",
+     "Not being able to see your My Account page"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Contextual blindness is the loss of context caused by jumping between separate marketplaces. The unified AgentExchange removes it."
+   },
+   {
+    "question": "Which benefits does the persistent navigation bar provide? Select all that apply.",
+    "options": [
+     "Toggling between Salesforce apps, agents, and Slack integrations in the same tab",
+     "Staying in the same identity while you browse",
+     "Automatically installing every recommended app",
+     "Reducing tab fatigue and URL juggling"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The bar preserves context (same tab, same identity) and cuts tab fatigue. It doesn't install apps automatically."
+   },
+   {
+    "question": "How does AgentExchange's search differ from old-school directories?",
+    "options": [
+     "It uses semantic and agentic search to understand the context of what you mean and actively match you with solutions",
+     "It requires the exact keyword to be typed",
+     "It only lists products alphabetically",
+     "It only searches Slack apps"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Old directories were passive and relied on guessing keywords. The new search understands intent and proactively matches solutions."
+   },
+   {
+    "question": "What does a Private Offer give you?",
+    "options": [
+     "A free trial of every app",
+     "Customized pricing and terms from a partner, delivered directly within Salesforce to your My Account page",
+     "A mandatory vendor onboarding packet",
+     "Direct access to partners' source code"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Private Offers deliver tailored pricing and terms inside Salesforce. This replaces email chains and new vendor onboarding packets."
+   },
+   {
+    "question": "What is the unified billing benefit of Private Offers?",
+    "options": [
+     "Each vendor still sends its own invoice, but on the same day",
+     "Salesforce acts as the billing agent, giving a single interface for all offers and purchases and consistent billing across vendors",
+     "Billing is handled only through Slack",
+     "Payments are removed entirely"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Unified billing replaces several invoices and payment cycles with one consistent experience, with Salesforce as the billing agent."
+   },
+   {
+    "question": "How does AgentExchange help you deploy with confidence?",
+    "options": [
+     "Every solution undergoes a rigorous security review, including technical audits and vulnerability scans",
+     "Solutions are not reviewed but are rated by users",
+     "Only Salesforce-built solutions are listed",
+     "Solutions are limited to fewer than 100 listings"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit states that all solutions go through a rigorous security review, and the ecosystem has 12,000+ apps and integrations and 1,000+ agents and skills."
+   },
+   {
+    "question": "What does it mean that AgentExchange is evolving into an 'agentic storefront'?",
+    "options": [
+     "It is a static list of products",
+     "It uses data to proactively surface tools tailored to your specific needs",
+     "It only sells agents, not apps",
+     "It replaces Agentforce Builder"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "An agentic storefront proactively recommends tailored solutions based on data, rather than being a static catalog."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

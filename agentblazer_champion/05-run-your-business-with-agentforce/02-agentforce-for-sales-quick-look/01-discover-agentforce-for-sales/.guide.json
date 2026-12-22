@@ -1,0 +1,225 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce for Sales, a set of Sales Agents that help sales reps work faster and scale their efforts across all their customers. It explains where Agentforce for Sales fits in the wider Agentforce framework. It then compares the two Sales Agents the unit covers: the Agentforce Sales Development Representative (SDR) agent, which nurtures leads at the top of the funnel, and Agentforce Sales Coach, which gives deal-specific coaching and role play. The unit takes about 5 minutes. Its learning objectives are to explain the basics of Agentforce for Sales and to differentiate between the SDR agent and Sales Coach.",
+  "key_learnings": [
+   {
+    "heading": "Agentforce for Sales basics",
+    "points": [
+     "Customers expect relevant, personalized interactions, but reps have limited hours. Agentforce for Sales helps reps do their jobs better.",
+     "Sales Agents maximize human potential and boost rep productivity by assisting throughout the sales cycle, helping reps sell faster and scale across all their customers.",
+     "Agentforce is a set of tools to create and customize agents, plus a suite of assistive and autonomous agents that extend teams to get work done faster.",
+     "Within the Agentforce framework there are autonomous and assistive types of agents. Agents can handle tasks in Salesforce orgs such as building pipeline, case deflection and coaching sales teams.",
+     "Agentforce for Sales provides pre-built actions (also described as pre-built skills) across the sales cycle: nurturing leads 24/7, coaching reps for better performance, and expediting quoting to close deals faster. The goal is higher productivity per rep and faster revenue growth."
+    ]
+   },
+   {
+    "heading": "Agentforce for Sales Development (SDR agent)",
+    "points": [
+     "It handles personalized outreach to leads, responds to questions and schedules introduction meetings for sales reps.",
+     "It is grounded in the company's sales, product and customer data, so it can nurture leads and move them through the funnel.",
+     "It focuses on the top of the sales funnel (the beginning of the sales cycle), and its main goal is nurturing leads.",
+     "It ensures every lead gets attention, automates sales development tasks so sellers can focus on customer relationships, interprets and processes information to answer questions and book meetings, and passes leads off to the sales rep.",
+     "Reps are freed to focus on high-quality, qualified leads that have a higher chance to convert. It also scales selling capacity to handle leads that would otherwise go untouched.",
+     "It is ideal for companies with high-volume lead generation and those that want to increase sales team productivity."
+    ]
+   },
+   {
+    "heading": "Agentforce for Sales Coaching (Sales Coach)",
+    "points": [
+     "It gives deal-specific, personalized feedback so reps are ready for great customer conversations, for example to perfect a pitch or to role play a negotiation.",
+     "It accesses CRM data and RAG (retrieval-augmented generation) to give feedback tailored to the deal and the stage the deal is in.",
+     "When generating feedback, it cross-references the rep's information with certain fields from the opportunity to make sure it is correct.",
+     "It can simulate a customer or buyer in facilitated role-play scenarios tailored to the rep's deal. It then gives feedback specific to that opportunity.",
+     "It scales coaching by giving every seller a dedicated coach. Sellers can practice pitching, handling objections or negotiating before meeting real customers, without using manager time.",
+     "Managers can focus on critical moments (the real game-time swings) rather than practice sessions (the batting cage).",
+     "It is ideal for a manager with a large sales team or very little time for coaching reps."
+    ]
+   },
+   {
+    "heading": "Choosing between the agents",
+    "points": [
+     "Choose SDR when the need is lead nurturing, outreach, answering lead questions and booking meetings, especially with high lead volume.",
+     "Choose Sales Coach when the need is on-demand, deal-specific coaching and role play, especially when managers have little coaching time.",
+     "Resources named in the unit: Salesforce Help articles 'AI Sales Agents' and 'Agentforce Engagement'."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce",
+    "definition": "A set of tools to create and customize agents, plus a suite of assistive and autonomous agents that extend teams to get work done faster."
+   },
+   {
+    "term": "Agentforce for Sales",
+    "definition": "Sales Agents with pre-built actions that assist reps across the sales cycle, such as nurturing leads, coaching and quoting."
+   },
+   {
+    "term": "Agentforce SDR (Sales Development)",
+    "definition": "A Sales Agent that does personalized outreach to leads, answers questions, books intro meetings and hands leads to reps. It is grounded in sales, product and customer data."
+   },
+   {
+    "term": "Agentforce Sales Coach",
+    "definition": "A Sales Agent that gives deal-specific, personalized feedback and runs role plays tailored to a rep's deal."
+   },
+   {
+    "term": "RAG",
+    "definition": "Retrieval-augmented generation. The Sales Coach uses it, along with CRM data, to tailor feedback to the deal and its stage."
+   },
+   {
+    "term": "Top of the funnel",
+    "definition": "The beginning of the sales cycle, where leads are nurtured. This is the SDR agent's focus."
+   },
+   {
+    "term": "Autonomous and assistive agents",
+    "definition": "The two types of agents within the Agentforce framework."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what Agentforce and Agentforce for Sales are.",
+   "I know Agentforce has autonomous and assistive agent types.",
+   "I can describe what the SDR agent does and what it is grounded in (sales, product and customer data).",
+   "I can describe what Sales Coach does: deal-specific feedback, role play, CRM data and RAG.",
+   "I know the SDR agent targets the top of the funnel and Sales Coach targets rep preparation and coaching.",
+   "I can match each agent to a scenario: high lead volume suits SDR, and a manager short on coaching time suits Sales Coach."
+  ],
+  "quiz": [
+   {
+    "question": "Agentforce SDR Agent is grounded in what three components?",
+    "options": [
+     "A company’s sales data, sales reps comments, and Leads",
+     "A company’s sales reps feedback, Leads, and Opportunity records",
+     "A company’s product, Sales, and Lead records",
+     "A company’s sales, product, and customer data"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The unit says the SDR agent is grounded in your company's sales, product and customer data. The other options name rep comments, feedback, or specific records, none of which the unit lists."
+   },
+   {
+    "question": "Agentforce Sales Coach provides which of these to a sales team?",
+    "options": [
+     "Generalized feedback to the entire sales team",
+     "Deal-specific, personalized feedback to sales reps",
+     "Generalized feedback to each sales rep",
+     "Deal-specific role play scenarios for each sales team"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sales Coach gives deal-specific, personalized feedback to individual reps. The feedback is not generalized. Role plays are tailored to a rep's deal, not to a whole team."
+   },
+   {
+    "question": "Which part of the sales cycle is the Agentforce SDR agent focused on?",
+    "options": [
+     "Top of the funnel, nurturing leads",
+     "Closing and renewals",
+     "Post-sale case deflection",
+     "Manager forecasting"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The SDR agent focuses on the top of the funnel or beginning of the sales cycle, with the main goal of nurturing leads."
+   },
+   {
+    "question": "Which tasks can the Agentforce SDR agent perform?",
+    "options": [
+     "Personalized outreach to leads",
+     "Answering lead questions",
+     "Scheduling introduction meetings",
+     "Facilitating negotiation role plays with a simulated buyer"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The SDR agent does outreach, answers questions and books intro meetings. Simulated buyer role play is a Sales Coach capability."
+   },
+   {
+    "question": "What does Sales Coach use to tailor feedback to the deal and its stage?",
+    "options": [
+     "Only a rep's free-text notes",
+     "CRM data and RAG",
+     "Only email templates",
+     "Generic best-practice scripts"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says the sales coach accesses CRM data and RAG to give feedback tailored to the deal and its stage."
+   },
+   {
+    "question": "A manager has a large sales team and almost no time for coaching. Which agent best fits?",
+    "options": [
+     "Agentforce Sales Coach",
+     "Agentforce SDR",
+     "Neither; agents cannot help with coaching",
+     "Only assistive agents for case deflection"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Sales Coach is described as ideal for a manager with a large team or very little coaching time. It gives every seller a dedicated coach and frees managers for critical moments."
+   },
+   {
+    "question": "A company generates a very high volume of leads, and many go untouched. Which agent best fits?",
+    "options": [
+     "Agentforce Sales Coach",
+     "Agentforce SDR",
+     "Neither",
+     "Both are identical in purpose"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The SDR agent is ideal for high-volume lead generation. It ensures every lead gets attention and scales selling capacity."
+   },
+   {
+    "question": "How does Sales Coach check that its feedback is correct?",
+    "options": [
+     "It cross-references the rep's information with certain fields from the opportunity",
+     "It asks the manager to approve each response",
+     "It ignores CRM data",
+     "It compares the rep with other reps' scores"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "When feedback is generated, the agent cross-references the rep's information with certain opportunity fields to ensure it is correct."
+   },
+   {
+    "question": "What happens when the SDR agent has nurtured a lead?",
+    "options": [
+     "It deletes the lead",
+     "It passes off the lead to the sales rep",
+     "It closes the deal itself",
+     "It sends the lead to Sales Coach"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "One of the SDR agent's listed functions is passing off leads to the sales rep, who can then focus on qualified leads."
+   },
+   {
+    "question": "Which capabilities does the unit say Agentforce for Sales spans?",
+    "options": [
+     "Nurturing leads 24/7",
+     "Coaching reps for better performance",
+     "Expediting quoting to close deals faster",
+     "Replacing all human sales reps"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists lead nurturing, coaching and quoting. It describes agents as maximizing human potential, not replacing reps."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}
