@@ -1,0 +1,246 @@
+{
+ "guide": {
+  "overview": "This unit explains how Enhanced Client Detail Pages in Agentic Advisor for Agentforce Financial Services give advisors a single, unified view of an individual client or a household. Pages combine data from Salesforce and Data 360, support both person accounts and household accounts, and are built from components such as Household Snapshot, Client Pulse, Insights and Actions, Financial Portfolio, and Relationships. The running example is advisor Ryan, who sees a Retain alert in Run My Day and uses the client detail page to understand why the client is at risk before scheduling a meeting (the next unit covers Meeting Concierge).",
+  "key_learnings": [
+   {
+    "heading": "Why unified client details matter",
+    "points": [
+     "Before Enhanced Client Detail Pages, advisors like Ryan switched between the account record, separate financial systems, meeting notes, and email history. This cost time and client context and led to missed opportunities.",
+     "Now all of a client's details appear in one view, so the advisor can understand the client's situation in seconds and walk into interactions prepared.",
+     "This unit follows on from Run My Day: Ryan sees a Retain alert for an at-risk client and opens the client page before acting."
+    ]
+   },
+   {
+    "heading": "What Enhanced Client Detail Pages are",
+    "points": [
+     "They are unified profile pages for individual clients and for households.",
+     "Each page shows financial health, relationship history, meeting activity, recommended actions, and more.",
+     "They support the Person Account object for individual clients and the Account object for households.",
+     "Individual and household contexts have different pages because they need different information. An individual page centers on one person's accounts and goals. A household page brings together the wider financial picture of everyone in the household."
+    ]
+   },
+   {
+    "heading": "Household pages and household management",
+    "points": [
+     "Household detail pages use the householding data model to include the correct accounts, members, and financial relationships.",
+     "You can quickly create households from the Account object list view with an included flow.",
+     "You can view or update households from detail pages with other included flows.",
+     "Because the flows come with the product, admins can set up household management without building it from scratch."
+    ]
+   },
+   {
+    "heading": "Data sources",
+    "points": [
+     "Salesforce supplies accounts, cases, tasks, meeting history, and relationship data from Financial Services Cloud.",
+     "Data 360 supplies financial account data, portfolio performance, and calculated insights from other systems.",
+     "Components assemble both sources into one view, so advisors no longer switch between systems."
+    ]
+   },
+   {
+    "heading": "Client detail components",
+    "points": [
+     "Most components work on both individual and household pages.",
+     "Household Snapshot shows the household's primary member with their roles and contact info. It works only on household account pages.",
+     "Client Pulse uses the AI Summary page component and a provided prompt template to generate a snapshot of client sentiment and engagement. It surfaces signals hidden in structured data. For a household, it includes details of all household members.",
+     "Insights and Actions suggests next best actions based on client data and goals.",
+     "Financial Portfolio includes real-time financial data from external sources through Data 360. The unit also describes financial performance as reflecting live external data, so the numbers match what the client sees in their own accounts.",
+     "Relationships shows household members and related contacts with an Actionable Relationship Center relationship graph.",
+     "Each component pulls from the unified dataset, so the page tells a comprehensive story rather than a group of disconnected facts."
+    ]
+   },
+   {
+    "heading": "Ryan's scenario and what's next",
+    "points": [
+     "Ryan opens the account page for the at-risk client and uses the components to see why the client may leave the firm and move their investments.",
+     "Insights and Actions guide where to start, and his experience tells him a client meeting is needed.",
+     "He turns to the Meeting Concierge features in Agentic Advisor to schedule the meeting, covered in the next unit."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Enhanced Client Detail Pages",
+    "definition": "Unified profile pages for individual clients and households that show financial health, relationship history, meeting activity, and recommended actions in one view."
+   },
+   {
+    "term": "Person Account",
+    "definition": "The object that Enhanced Client Detail Pages use to support individual clients."
+   },
+   {
+    "term": "Household account",
+    "definition": "An Account object record that represents a household; household detail pages use it to show the wider financial picture of all members."
+   },
+   {
+    "term": "Householding data model",
+    "definition": "The data model household pages use to include the correct accounts, members, and financial relationships."
+   },
+   {
+    "term": "Data 360",
+    "definition": "Source of financial account data, portfolio performance, and calculated insights from other systems."
+   },
+   {
+    "term": "Household Snapshot",
+    "definition": "Component showing the household's primary member with roles and contact info; household pages only."
+   },
+   {
+    "term": "Client Pulse",
+    "definition": "Component using the AI Summary page component and a provided prompt template to generate a snapshot of client sentiment and engagement."
+   },
+   {
+    "term": "Insights and Actions",
+    "definition": "Component that suggests next best actions based on client data and goals."
+   },
+   {
+    "term": "Financial Portfolio",
+    "definition": "Component with real-time financial data from external sources via Data 360."
+   },
+   {
+    "term": "Relationships",
+    "definition": "Component showing household members and related contacts using an Actionable Relationship Center relationship graph."
+   },
+   {
+    "term": "Run My Day",
+    "definition": "Agentic Advisor feature, covered in the previous unit, that prioritizes client interactions for advisors, for example with a Retain alert."
+   },
+   {
+    "term": "Meeting Concierge",
+    "definition": "Agentic Advisor features for meetings, covered in the next unit."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Describe how Enhanced Client Detail Pages combine Salesforce and Data 360 data.",
+   "List what Salesforce supplies versus what Data 360 supplies.",
+   "Explain that individual pages use Person Account and household pages use the Account object.",
+   "Explain the difference in focus between an individual page and a household page.",
+   "Recall that included flows create households from the Account list view and view or update them from detail pages.",
+   "Name the five components and what each does.",
+   "Remember that Household Snapshot works only on household pages.",
+   "Recall that Client Pulse uses the AI Summary component and a provided prompt template.",
+   "Explain how Ryan uses the page and what he does next."
+  ],
+  "quiz": [
+   {
+    "question": "What sources does an Enhanced Client Detail Page draw from to create a complete client view?",
+    "options": [
+     "The advisor’s personal notes, a compliance database, and a third-party analytics tool",
+     "Only Salesforce data, including accounts, cases, and tasks",
+     "Salesforce data such as accounts and meeting history, and Data 360 data, such as financial accounts and portfolio performance",
+     "A data warehouse managed by the advisory firm’s IT team"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Pages combine Salesforce data (accounts, cases, tasks, meeting history, relationships) with Data 360 data (financial accounts, portfolio performance, calculated insights). Salesforce alone would miss external financial data. The other options name sources the unit doesn't mention."
+   },
+   {
+    "question": "Which Enhanced Client Detail Pages component provides an AI-generated snapshot of client sentiment and engagement?",
+    "options": [
+     "Financial Performance",
+     "Household Snapshot",
+     "Insights and Actions",
+     "Client Pulse"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Client Pulse uses the AI Summary page component and a provided prompt template to summarize sentiment and engagement. Household Snapshot shows the primary member and contact info. Insights and Actions suggests next best actions. Financial Performance shows live financial data."
+   },
+   {
+    "question": "Which objects do Enhanced Client Detail Pages support for individual clients and for households?",
+    "options": [
+     "Lead for individuals, Opportunity for households",
+     "Person Account for individuals, Account for households",
+     "Contact for individuals, Case for households",
+     "Person Account for both"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Individual pages support the Person Account object, and household pages support the Account object."
+   },
+   {
+    "question": "Which component works only on household account pages?",
+    "options": [
+     "Client Pulse",
+     "Relationships",
+     "Household Snapshot",
+     "Insights and Actions"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Household Snapshot shows the household's primary member with roles and contact info, so it applies only to household pages. Most other components work on both page types."
+   },
+   {
+    "question": "Which component suggests next best actions based on client data and goals?",
+    "options": [
+     "Insights and Actions",
+     "Relationships",
+     "Financial Portfolio",
+     "Household Snapshot"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Insights and Actions gives next-best-action guidance. Relationships shows a relationship graph, and Financial Portfolio shows external financial data."
+   },
+   {
+    "question": "Which statements about household management are true? Select all that apply.",
+    "options": [
+     "Households can be created from the Account object list view with an included flow",
+     "Household detail pages use the householding data model",
+     "Admins must build household management flows from scratch",
+     "Households can be viewed or updated from detail pages with included flows"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Included flows create households from the Account list view and view or update them from detail pages, and household pages use the householding data model. Admins do not need to build these from scratch because the flows come with the product."
+   },
+   {
+    "question": "What does the Relationships component use to show household members and related contacts?",
+    "options": [
+     "A Data 360 calculated insight",
+     "An Actionable Relationship Center relationship graph",
+     "An AI Summary prompt template",
+     "A Run My Day alert list"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Relationships component uses an Actionable Relationship Center relationship graph. The AI Summary prompt template is used by Client Pulse."
+   },
+   {
+    "question": "Why do the financial figures on the page match what the client sees in their own accounts?",
+    "options": [
+     "Advisors enter figures manually after each call",
+     "Data 360 makes live data from external systems available to the page",
+     "The figures are copied from meeting notes",
+     "Cases in Salesforce store the balances"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 makes live external system data available, so the financial components reflect real-time figures."
+   },
+   {
+    "question": "After reviewing the client's page, what does Ryan do next, and which feature set does he turn to?",
+    "options": [
+     "Closes the Retain alert, using Run My Day",
+     "Schedules a client meeting, using Meeting Concierge",
+     "Creates a new household, using a list view flow",
+     "Edits the prompt template, using Client Pulse"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Ryan decides a client meeting is needed to build the relationship, and he uses the Meeting Concierge features in Agentic Advisor to schedule it."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

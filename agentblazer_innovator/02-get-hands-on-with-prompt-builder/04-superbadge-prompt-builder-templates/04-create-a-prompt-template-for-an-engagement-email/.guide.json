@@ -1,0 +1,224 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on superbadge challenge. Tranquil Trails wants wellness coaches to quickly create personalized engagement emails that encourage clients toward their wellness goals. You build a Flex-style prompt template in Prompt Builder named Program Recommendation Email that compares a client's fitness interests (Goals) with available programs, supplied by an existing Apex class. You then make sure wellness coach Victoria Bryant can use the Draft with AI feature in the native email activity, and you test it by drafting and sending an email to Robinette Bullman. The challenge is not step-by-step, so you need to apply what you already know about Prompt Builder, resources, merge fields and Apex invocable actions. The unit takes about 25 minutes and is worth 500 points.",
+  "key_learnings": [
+   {
+    "heading": "Business scenario and goal",
+    "points": [
+     "Tranquil Trails wants wellness coaches to easily create engaging, personalized emails that keep clients working toward wellness goals.",
+     "The system compares client information (interests) with available programs to suggest activities and offerings aligned with client interests.",
+     "This saves coaches from manually sorting through interest and program records."
+    ]
+   },
+   {
+    "heading": "Template setup requirements",
+    "points": [
+     "Create a prompt template named Program Recommendation Email with API name `Program_Recommendation_Email`; the description can be any text reflecting the template's purpose.",
+     "The template is for personalized email drafts for common sales scenarios (a sales email template type).",
+     "Specify the Contact object for the Recipient.",
+     "Do not configure a Related Object.",
+     "The template references the client's interests and preferences (related Fitness records of the contact) to generate a personalized email."
+    ]
+   },
+   {
+    "heading": "Apex class resource",
+    "points": [
+     "An Apex class already exists in the org: Program_Recommendation, with API name `Prompt_Program_Recommendation_Invocable`.",
+     "It uses just a few lines of code to dynamically generate personalized program suggestions based on a client's fitness interests.",
+     "In the prompt, the Programs section inserts the output of this Apex class (an Apex resource), so the model receives the current active programs as a JSON object tagged :Programs."
+    ]
+   },
+   {
+    "heading": "Prompt instructions content",
+    "points": [
+     "The prompt opens by setting the persona: a wellness specialist from Tranquil Trails who is the sender, using the sender's full name, writing to an individual client using the recipient's full name. Insert these as merge fields for the sender (User) and recipient (Contact) names.",
+     "Instruction rules: do not add information not provided; avoid well-wish phrases like 'I hope this email finds you well'; use clear, concise, active voice without filler.",
+     "Email must include: a subject line designed to increase open rate related to the body; salutation with only the recipient's first name; singular voice ('I', not 'we'); a check-in follow-up that encourages progress; enthusiasm via intensifiers with limited exclamation points; casual tone with contractions and addressing the recipient directly, without discourse markers.",
+     "Two reference sets: :Goals (the recipient's interests, inserted as the related list of all Fitness records for the contact) and :Programs (the current active programs from the Apex class).",
+     "The email should identify a maximum of two programs of key interest, based on Goals and available Programs.",
+     "Use the provided instructions exactly in the Prompt Template Workspace, including the full names where specified."
+    ]
+   },
+   {
+    "heading": "Testing and enabling Draft with AI",
+    "points": [
+     "Preview the response in Prompt Builder to confirm the model runs as expected and the template is ready for use.",
+     "Make sure wellness coach Victoria Bryant can select the Draft with AI feature in the native email activity (for example, through the necessary permissions and email composer setup).",
+     "Test as a user would by sending an email to Robinette Bullman using the Program Recommendation Email template; you do not need to log in as Victoria.",
+     "The results can be shared with marketing and sales teams to show Prompt Builder's time savings."
+    ]
+   },
+   {
+    "heading": "Challenge logistics",
+    "points": [
+     "Superbadges are not step-by-step challenges; they require higher skill and more time.",
+     "You complete the challenge in your own hands-on org via Launch.",
+     "Challenge worth +500 points; resource: Salesforce Help, Prompt Builder Templates Superbadge: Trailhead Challenge Help.",
+     "Redesigned superbadges include a Get Ready for Superbadge unit; earlier progress is honored but the badge may look incomplete until it is done."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Prompt Builder",
+    "definition": "Salesforce tool for creating, testing and managing prompt templates that ground generative AI in CRM data."
+   },
+   {
+    "term": "Prompt template",
+    "definition": "A reusable set of instructions with merge fields and resources sent to a large language model to generate a response."
+   },
+   {
+    "term": "Sales email template",
+    "definition": "A prompt template type used to draft personalized emails to a recipient, available through Draft with AI in the email composer."
+   },
+   {
+    "term": "Recipient object",
+    "definition": "The object (here Contact) whose record supplies data for the template when drafting an email."
+   },
+   {
+    "term": "Related Object",
+    "definition": "An optional additional object for context; not configured in this challenge."
+   },
+   {
+    "term": "Apex resource (invocable)",
+    "definition": "An Apex class exposed as an invocable action that a prompt template calls to inject dynamic data, here `Prompt_Program_Recommendation_Invocable`."
+   },
+   {
+    "term": "Draft with AI",
+    "definition": "Feature in the native email activity composer that lets users generate an email draft from a prompt template."
+   },
+   {
+    "term": "Grounding",
+    "definition": "Supplying relevant CRM data (such as Fitness records and programs) in the prompt so output is accurate and specific."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Prompt template workspace text (structure)",
+    "language": "text",
+    "code": "You are a wellness specialist from a company called Tranquil Trails and the sender of this email, {!$User.FirstName} {!$User.LastName}. You are writing an email to an individual client, {!$Input:Recipient.Name}.\nInstructions: \"\"\"\nFollow these instructions precisely. Don't add any information not provided.\n...\n### Goals\n{!$Input:Recipient.Fitness__r}  (related list of Fitness records)\n### Programs\n{!$Apex:Program_Recommendation}\n\"\"\"\n\nNote: merge field syntax above is illustrative. Insert the resources using the Insert Resource picker so the exact API names are correct."
+   }
+  ],
+  "revision_checklist": [
+   "Template name Program Recommendation Email and API name `Program_Recommendation_Email`.",
+   "Recipient object is Contact; no Related Object.",
+   "Goals = related list of Fitness records for the contact.",
+   "Programs = output of Apex class `Prompt_Program_Recommendation_Invocable`.",
+   "Prompt text entered with full sender and recipient names as merge fields.",
+   "Maximum two programs recommended; singular voice; first-name salutation; no well-wishes.",
+   "Preview the response before relying on the template.",
+   "Victoria Bryant can use Draft with AI in the native email activity.",
+   "Test email sent to Robinette Bullman using the template."
+  ],
+  "quiz": [
+   {
+    "question": "What name and API name must the prompt template have?",
+    "options": [
+     "Program Recommendation Email / `Program_Recommendation_Email`",
+     "Program Recommendation / `Prompt_Program_Recommendation_Invocable`",
+     "Engagement Email / `Engagement_Email`",
+     "Program Recommendation Email / `Program_Recommendation`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The challenge specifies the name Program Recommendation Email with API name `Program_Recommendation_Email`. `Prompt_Program_Recommendation_Invocable` is the Apex class API name."
+   },
+   {
+    "question": "Which object should be set as the Recipient, and how should Related Object be handled?",
+    "options": [
+     "Contact as Recipient; no Related Object",
+     "Account as Recipient; Contact as Related Object",
+     "Lead as Recipient; no Related Object",
+     "Contact as Recipient; Fitness as Related Object"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Recipient is Contact and you must not configure a Related Object. Fitness records are brought in as a related list of the contact."
+   },
+   {
+    "question": "What does the Apex class Program_Recommendation provide to the prompt?",
+    "options": [
+     "The list of the recipient's Fitness records",
+     "The sender's full name",
+     "Current active programs as JSON, tagged :Programs",
+     "The email subject line"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Apex class dynamically generates program suggestions and supplies active programs as a JSON object used in the Programs section."
+   },
+   {
+    "question": "Which data populates the Goals section of the prompt?",
+    "options": [
+     "The Apex class output",
+     "The related list of all Fitness records for the contact",
+     "The sender's User record",
+     "The Account's Opportunities"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Goals section inserts the related list of all Fitness records for this contact, representing the client's interests."
+   },
+   {
+    "question": "Which of these are requirements in the email instructions? (Select all that apply.)",
+    "options": [
+     "Salutation contains only the recipient's first name",
+     "Refer to the sender as 'we'",
+     "Mention at most two programs",
+     "Avoid well-wish phrases like 'I hope this email finds you well'"
+    ],
+    "correct": [
+     0,
+     2,
+     3
+    ],
+    "explanation": "The instructions require first-name-only salutation, a maximum of two programs and no well-wishes. The sender must be referred to in the singular ('I'), not 'we'."
+   },
+   {
+    "question": "How should you test the template as a user would?",
+    "options": [
+     "Log in as Victoria and email any lead",
+     "Send an email to Robinette Bullman using the Program Recommendation Email template via Draft with AI",
+     "Run an Apex test only",
+     "Schedule a flow"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The challenge says to send an email to Robinette Bullman using the template; you do not need to log in as Victoria, but she must be able to select Draft with AI."
+   },
+   {
+    "question": "What tone does the prompt require?",
+    "options": [
+     "Formal with discourse markers",
+     "Casual with contractions, enthusiastic via intensifiers, limited exclamation points",
+     "Neutral with many exclamation points",
+     "Apologetic and lengthy"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The prompt asks for a casual tone using contractions, enthusiasm through intensifiers, limited exclamation points, and no discourse markers."
+   },
+   {
+    "question": "What is the business benefit of this template?",
+    "options": [
+     "It replaces the need for client records",
+     "It saves coaches time sorting interest and program records manually and drafting individual emails",
+     "It automatically deletes outdated programs",
+     "It translates client records into other languages"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The scenario states coaches save time by not manually sifting through interests and programs; translation was a prior template in the superbadge."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

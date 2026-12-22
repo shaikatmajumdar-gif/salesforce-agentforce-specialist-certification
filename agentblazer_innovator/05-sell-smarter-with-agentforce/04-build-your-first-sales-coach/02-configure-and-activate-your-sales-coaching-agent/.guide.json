@@ -1,0 +1,296 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in an Agentforce Playground. You create a sales coaching agent from the Agentforce Sales Coach template, personalize the Negotiation/Role-Play subagent, add a feedback action, edit and activate the prompt template behind that action, and commit and activate the agent. You then test it in the Sales app on the Edge Emergency Generator opportunity. You practice a pitch at the Qualification stage and role-play a negotiation at the Negotiation/Review stage. Only the configuration is checked for the badge. The practice steps are optional but recommended. The unit takes about 20 minutes and the challenge is worth 100 points. The Playground expires, so finish while the org is active.",
+  "key_learnings": [
+   {
+    "heading": "Create the agent",
+    "points": [
+     "Start on the Agentforce Sales Coach Setup page and expand Step 4, Configure and Activate Agentforce Sales Coach. Click Go to Agent Builder.",
+     "In Agentforce Builder, click Select on the Agentforce Sales Coach tile.",
+     "Set Name to `Sales Coach Agent` and Developer Name to `Sales_Coach_Agent`.",
+     "Under Assign a user record to your agent to manage its access, keep New User selected. Then click Let's Go."
+    ]
+   },
+   {
+    "heading": "Personalize the Negotiation/Role-Play subagent",
+    "points": [
+     "In the Explorer panel, click the Negotiation/Role-Play subagent and replace its existing content with the provided text.",
+     "The first paragraph under the title describes role-plays for deals in the negotiation stage. You play a prospective buyer whose team has just seen a demo. You talk with a Sales Executive about carbon footprint reduction, competitive offerings, pricing, and contract terms such as length, units and services.",
+     "The first paragraph under Reasoning Instructions says the agent's only job is to negotiate with the Sales Executive as a disgruntled, skeptical buyer. It questions product efficacy, negotiates terms, presents counteroffers, focuses on numbers and facts, and resists changes that cost more. It expresses disappointment if hard statistics, customer use cases and specific examples on carbon footprint reduction aren't brought up right away.",
+     "Find the instruction that starts with 'When asked to start the negotiation…' and replace it. The agent must open with the greeting 'Hi, I'm glad we were able to schedule this time today. Really hoping we can find some ways to strengthen the business case, clarify the ROI, and ultimately make this deal more attractive for us.' It must also acknowledge the earlier product demonstration. It must not repeat the greeting if it is already in the conversation history.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Add the feedback action to the subagent",
+    "points": [
+     "From the Subagents list, click the plus icon next to the Negotiation/Role-Play subagent and select Add from Asset Library.",
+     "In the Search actions box enter `negotiation`. Click Select under the action Agentforce Sales Coach: Give Feedback on Negotiation/Review Stage. Then click Add to Agent.",
+     "Click Save in the upper right, then click the back arrow to leave Agentforce Builder."
+    ]
+   },
+   {
+    "heading": "Adjust the prompt template",
+    "points": [
+     "Open Setup and use Quick Find to search for and select Agentforce Assets. Open the Actions subtab and select Agentforce Sales Coach: Give Feedback on Negotiation/Review Stage.",
+     "In the Reference Action section, click the open-in-new-tab icon. Click OK on the 'Can't edit prompt template' pop-up to see the associated prompt template.",
+     "Click the Preview Settings icon above Template Details. Paste the sample closing transcript into the Transcript field and select the first Edge Emergency Generator in the Object field. Click Preview and review the response.",
+     "Click the Save As dropdown and choose Save as a New Version. You can't edit the original version, so a new version is required.",
+     "In the Prompt Template Workspace, scroll to `<NEGOTIATION QUESTIONS>`. Do not delete it, because the prompt uses it as a reference point in multiple places. Paste two new questions under the existing ones. One asks whether you confirmed the customer understands how the products reduce their carbon footprint. The other asks whether you told customers about the upcoming product release that existing customers get at a significant discount.",
+     "Click Save & Preview and compare the response with the earlier one. Then click Activate to activate the updated action."
+    ]
+   },
+   {
+    "heading": "Commit and activate the agent",
+    "points": [
+     "Leave the prompt template with the back arrow. Open the App Launcher, search for Agentforce Studio, and click Sales Coach Agent.",
+     "Click Commit Version in the upper right and click Commit Version again to confirm.",
+     "Click Activate and confirm by clicking Activate again. The agent is now active.",
+     "Click the back arrow to leave Agentforce Builder."
+    ]
+   },
+   {
+    "heading": "Open the opportunity to test",
+    "points": [
+     "In the App Launcher, select Sales and open the Opportunities tab. Change the list view from Recently Viewed to All Opportunities.",
+     "Open Edge Emergency Generator. If more than one appears, choose the one at the Prospecting stage.",
+     "The Agentforce Sales Coach component is on the right, just above the Related lists. Click Start to launch it.",
+     "The badge can be earned without the practice steps, because they aren't checked. They are still recommended."
+    ]
+   },
+   {
+    "heading": "Practice your pitch",
+    "points": [
+     "Click Qualification and select Mark Stage as Current Stage to move the opportunity from Prospecting to Qualification.",
+     "In Agentforce Sales Coach, click Start, select Practice Your Pitch and click Next. Click Enable Microphone and Camera and choose your devices.",
+     "Click Start, then Start Recording, and recite the pitch. You have five minutes. Click End Practice when done.",
+     "If the pitch is too short or read too quickly, the coach may ask you to try again. Once you meet the minimum, you can play back the recording or click Start Over.",
+     "Click View Feedback to see strengths and areas for improvement. The feedback report isn't stored with the opportunity, so use Copy Feedback to keep it. Click Done, or Try Again to repeat.",
+     "The coach currently interprets and gives feedback only in English."
+    ]
+   },
+   {
+    "heading": "Practice negotiating by role play",
+    "points": [
+     "Mark Negotiation/Review as the current stage, moving the opportunity from Qualification to Negotiation/Review. The coach then suggests a role play.",
+     "Click Start, enable the microphone and camera if needed, review the talking points, and click Start again. The agent, as the buyer, always starts the conversation.",
+     "Click Speak to respond. It changes to Listening. Hover over it so it shows Done Speaking, then click Done Speaking. A transcript of what you said appears, followed by the agent's reply.",
+     "You have up to five minutes from clicking start. You need at least three back-and-forth exchanges to get feedback. English only.",
+     "Click End Role Play, then View Feedback. The coach uses the role-play transcript and the instructions in the feedback prompt for the Negotiation stage with an LLM to generate the feedback.",
+     "Feedback isn't stored with the opportunity, so use Copy Feedback to save it. You can use Try Again as often as you like.",
+     "The suggested talking points cover product benefits (lower heat output and cooling needs, power management, lower emissions), customer value (up to 10% carbon footprint reduction), a customer story (Grand Hotels Emergency Generators), and pricing. Pricing is $35,000 per store, $30,000 per store for all 5 locations, and a free training worth $2,000 per store."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Salesforce Help: Agentforce Sales Coach Overview.",
+     "Salesforce Help: Ethical Guidance for Agentforce Sales Coach.",
+     "Salesforce Help: Considerations for Using Agentforce Sales Coach."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Sales Coach",
+    "definition": "An Agentforce agent template that coaches sellers by letting them practice pitches and role-play negotiations, then giving feedback."
+   },
+   {
+    "term": "Agentforce Builder",
+    "definition": "The tool where you create and configure agents, including their subagents, instructions and actions."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A part of an agent with its own description, scope, instructions and actions. This unit edits the Negotiation/Role-Play subagent."
+   },
+   {
+    "term": "Asset Library",
+    "definition": "The source you use to add existing actions to a subagent, via Add from Asset Library."
+   },
+   {
+    "term": "Prompt template",
+    "definition": "The template behind the feedback action. It holds the instructions sent to the LLM, including `<NEGOTIATION QUESTIONS>`."
+   },
+   {
+    "term": "`<NEGOTIATION QUESTIONS>`",
+    "definition": "A reference point in the prompt template where the evaluation questions are listed. Don't delete it, because the prompt uses it in several places."
+   },
+   {
+    "term": "Commit Version",
+    "definition": "The step in Agentforce Studio that saves a version of the agent so it can be activated."
+   },
+   {
+    "term": "Agentforce Studio",
+    "definition": "The App Launcher app where you open Sales Coach Agent to commit and activate it."
+   },
+   {
+    "term": "Practice Your Pitch",
+    "definition": "A coaching option that records you delivering a pitch and then gives feedback on it."
+   },
+   {
+    "term": "Role play",
+    "definition": "A back-and-forth spoken conversation where the agent plays a skeptical buyer, followed by feedback."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can create the agent from the Agentforce Sales Coach tile with the right Name, Developer Name and New User.",
+   "I can replace the Negotiation/Role-Play subagent content and the 'When asked to start the negotiation…' instruction.",
+   "I can add the Give Feedback on Negotiation/Review Stage action from the Asset Library.",
+   "I can find the action in Agentforce Assets and open its prompt template.",
+   "I know to save a new version, keep `<NEGOTIATION QUESTIONS>`, add the questions and activate the template.",
+   "I can commit and activate the agent in Agentforce Studio.",
+   "I can mark stages on the Edge Emergency Generator opportunity and launch the coach.",
+   "I know the pitch and role-play limits: five minutes, three exchanges, English only, and feedback not stored."
+  ],
+  "quiz": [
+   {
+    "question": "When creating the agent from the Agentforce Sales Coach tile, which Developer Name do you enter?",
+    "options": [
+     "`Sales_Coach_Agent`",
+     "`Sales Coach Agent`",
+     "`Agentforce_Sales_Coach`",
+     "`SalesCoach`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit sets Name to 'Sales Coach Agent' and Developer Name to `Sales_Coach_Agent`. Developer names use underscores instead of spaces."
+   },
+   {
+    "question": "Which user option should be selected in the 'Assign a user record to your agent to manage its access' section?",
+    "options": [
+     "Existing User",
+     "New User",
+     "No User",
+     "Guest User"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says to make sure New User is selected before clicking Let's Go."
+   },
+   {
+    "question": "Which subagent do you personalize in Agentforce Builder?",
+    "options": [
+     "Pitch Practice",
+     "Negotiation/Role-Play",
+     "Opportunity Summary",
+     "Case Deflection"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You edit the Negotiation/Role-Play subagent so the agent acts as a skeptical prospective buyer."
+   },
+   {
+    "question": "What persona does the personalized Negotiation/Role-Play subagent take?",
+    "options": [
+     "A friendly Sales Executive closing a deal",
+     "A disgruntled, skeptical prospective buyer",
+     "A neutral sales manager",
+     "A customer support agent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The reasoning instructions make the agent a disgruntled, skeptical buyer. The user plays the Sales Executive. The agent pushes back on terms and asks for hard statistics."
+   },
+   {
+    "question": "Which action do you add to the Negotiation/Role-Play subagent from the Asset Library?",
+    "options": [
+     "Agentforce Sales Coach: Give Feedback on Negotiation/Review Stage",
+     "Agentforce Sales Coach: Practice Your Pitch",
+     "Create Opportunity",
+     "Summarize Record"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You search for `negotiation` and select Agentforce Sales Coach: Give Feedback on Negotiation/Review Stage, then click Add to Agent."
+   },
+   {
+    "question": "When editing the prompt template, what must you do with `<NEGOTIATION QUESTIONS>`?",
+    "options": [
+     "Delete it and write new questions",
+     "Keep it and add the new questions under the existing ones",
+     "Rename it",
+     "Move it to the top of the template"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The prompt uses `<NEGOTIATION QUESTIONS>` as a reference point in several places, so deleting it would break the prompt. You paste the new questions beneath the existing ones."
+   },
+   {
+    "question": "Why do you use Save As > Save as a New Version before editing the prompt template?",
+    "options": [
+     "The original version can't be edited",
+     "It makes the template run faster",
+     "It deletes the old version",
+     "It's required only for previews"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A pop-up warns that you can't edit the prompt template. Saving a new version gives you an editable copy, which you then activate."
+   },
+   {
+    "question": "Which steps are needed, in order, to make the agent active after the prompt template is activated?",
+    "options": [
+     "Open Agentforce Studio, then Sales Coach Agent, then Commit Version, then Activate",
+     "Activate, then Commit Version",
+     "Open the Sales app, then Activate",
+     "Save the subagent, then Preview"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In Agentforce Studio you open Sales Coach Agent, click Commit Version and confirm, then click Activate and confirm."
+   },
+   {
+    "question": "What are the requirements for the negotiation role play? (Select all that apply.)",
+    "options": [
+     "At least three back-and-forth exchanges to get feedback",
+     "Up to five minutes from clicking start",
+     "English only",
+     "The feedback is stored automatically on the opportunity"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "You need at least three exchanges, the time limit is five minutes, and it works only in English. Feedback is not stored with the opportunity, so you copy it with Copy Feedback."
+   },
+   {
+    "question": "At which stage should the Edge Emergency Generator opportunity be to start the role play, and which stage does it move to?",
+    "options": [
+     "Prospecting to Qualification",
+     "Qualification to Negotiation/Review",
+     "Negotiation/Review to Closed Won",
+     "Prospecting to Closed Won"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You practice the pitch after moving the opportunity from Prospecting to Qualification. Then you mark Negotiation/Review as the current stage, moving it from Qualification, so the coach suggests a role play."
+   },
+   {
+    "question": "You finish a pitch practice and want to keep the feedback. What should you do?",
+    "options": [
+     "Nothing, it's saved on the opportunity",
+     "Click Copy Feedback and paste it elsewhere",
+     "Reopen the opportunity record to find it",
+     "Click Try Again"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Review Your Feedback report isn't stored with the opportunity, so Copy Feedback is the way to keep it."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

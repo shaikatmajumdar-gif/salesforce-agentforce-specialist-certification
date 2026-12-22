@@ -1,0 +1,252 @@
+{
+ "guide": {
+  "overview": "This unit walks you through building an Agentforce Grid called Account Summary. You create a grid from scratch, pull in Salesforce Account data, run a Prompt Template on each row to generate an account summary, use AI to convert the HTML output to Markdown, and then use a Record Update column to write the result back to the Account Description field. By the end you can add data to a grid, apply Prompt Templates to transform and analyze it, and configure grid columns to perform bulk record updates. The hands-on challenge is worth 500 points and the unit takes about 25 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Creating the grid",
+    "points": [
+     "Open the App Launcher, search for and select Agentforce Grid, click Create Grid, and choose Create from Scratch.",
+     "In this unit the Grid Name is `Account Summary`. The description explains the goal: generate account summaries and populate the Account Description with the information.",
+     "The grid opens in a new tab with Worksheet1. It has ten rows ready for data and an empty first column."
+    ]
+   },
+   {
+    "heading": "Adding Salesforce data",
+    "points": [
+     "Click Add Column to open the Browse Types side bar. Under Data and Actions, select Salesforce.",
+     "You can rename the column by highlighting its title. Here it is renamed to `Account`.",
+     "Open the One Result Per Row popup and set Max Results to 5.",
+     "Leave Query Mode as Object. For Object Type, select Account.",
+     "The Fields area lists Available Fields and Selected Fields. All fields start in Selected Fields.",
+     "The Filters area lets you filter which accounts are pulled in. Click Save and Run to load the data.",
+     "To isolate a field into its own column, click a cell in the Account column (not the account link). The right pane shows the account's field information. Next to a field such as Id, select + Column. This adds `Account.Id` as a new column."
+    ]
+   },
+   {
+    "heading": "Applying a Prompt Template",
+    "points": [
+     "Click Add Column and under AI Powered select Prompt Template. Rename the column `Summary`.",
+     "Run For Each Row under the title means the template runs once for every row.",
+     "For Prompt Template, select Account Summary. The Template Variables then update to the variables the template needs. Here the variable is `objectToSummarize`.",
+     "In the variable box, type @ and select the Account column. Click outside the box, then Save and Run.",
+     "Click a Summary cell to see the result in the right pane. It opens in the Output Preview, and the JSON tab shows the raw template output.",
+     "Click + Column next to the `content` field to add the summary content as its own column (`Summary.content`).",
+     "If you get errors, right-click the Summary header and select Update Column. If errors persist, go to Setup, open Einstein Setup, and click Reconnect for Reconnect Agents to Salesforce Services."
+    ]
+   },
+   {
+    "heading": "Converting HTML to Markdown with Use AI",
+    "points": [
+     "The summary content is HTML. A preview of the HTML is displayed. Convert it to Markdown so it can be saved cleanly to the Account Description field.",
+     "Click Add Column and under AI Powered select Use AI. Rename the column `Markup`.",
+     "For Model, select GPT 5. You may need to refresh the page for it to populate.",
+     "In LLM Instructions, enter a prompt such as: Given an html string convert it to mark down. Here is the html string:",
+     "Place the cursor after the final colon, type @ to open Search columns, and select `Summary.content`.",
+     "Under Response Format, verify Plain Text is selected. Then Save and Run."
+    ]
+   },
+   {
+    "heading": "Bulk record updates and verification",
+    "points": [
+     "Click Add Column and under Data & Actions select Record Update. Rename it `Update Description`.",
+     "For Object Type select Account. For Object Field select Account Description. For Enter a value, type @ and select `Markup`. Then Save and Run.",
+     "The column updates the Description on every account row in bulk.",
+     "To verify, open Sales from the App Launcher, go to the Accounts tab, open an updated account, and click the Details tab. The Description field shows the summary from Agentforce Grid."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Grid",
+    "definition": "A spreadsheet-like workspace where you add data, apply AI such as prompt templates, and run bulk record updates."
+   },
+   {
+    "term": "Worksheet",
+    "definition": "A tab within a grid. A new grid starts with Worksheet1, which has ten rows ready for data."
+   },
+   {
+    "term": "Column type",
+    "definition": "The kind of column you add from the Browse Types side bar, such as Salesforce (Data and Actions), Prompt Template or Use AI (AI Powered), or Record Update (Data & Actions)."
+   },
+   {
+    "term": "Max Results",
+    "definition": "A setting in the One Result Per Row popup that limits how many records the Salesforce column returns. It is set to 5 in this unit."
+   },
+   {
+    "term": "Query Mode",
+    "definition": "A Salesforce column setting for how data is queried. It is left as Object in this unit."
+   },
+   {
+    "term": "Prompt Template column",
+    "definition": "An AI Powered column that runs a chosen prompt template, here Account Summary, for each row."
+   },
+   {
+    "term": "Template Variables",
+    "definition": "Inputs a prompt template requires, such as `objectToSummarize`. You fill them by typing @ and choosing a column."
+   },
+   {
+    "term": "Use AI column",
+    "definition": "An AI Powered column where you choose a model and write LLM Instructions. It is used here to convert HTML to Markdown."
+   },
+   {
+    "term": "Response Format",
+    "definition": "A Use AI setting that controls the output type. Plain Text is used in this unit."
+   },
+   {
+    "term": "Record Update column",
+    "definition": "A Data & Actions column that writes a value to a field on a Salesforce record for each row."
+   },
+   {
+    "term": "+ Column",
+    "definition": "A right-pane option that isolates a field, such as Id or content, into its own grid column."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can create a grid from scratch in Agentforce Grid.",
+   "I can add a Salesforce Account column with Max Results of 5, Object query mode, and Account as the object type.",
+   "I can isolate a field using + Column in the right pane.",
+   "I can add a Prompt Template column, choose Account Summary, and map `objectToSummarize` with @.",
+   "I can use the Output Preview and JSON tab to inspect template output.",
+   "I can troubleshoot errors using Update Column and Reconnect Agents.",
+   "I can use a Use AI column with GPT 5 and Plain Text to convert HTML to Markdown.",
+   "I can add a Record Update column to write the Markdown to Account Description.",
+   "I can verify the update in Sales on the account Details tab."
+  ],
+  "quiz": [
+   {
+    "question": "Which Max Results value does this unit set on the Salesforce Account column?",
+    "options": [
+     "1",
+     "5",
+     "10",
+     "50"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The One Result Per Row popup is used to set Max Results to 5. The grid has ten rows, but only five accounts are returned."
+   },
+   {
+    "question": "What does the Run For Each Row label under a Prompt Template column title mean?",
+    "options": [
+     "The template runs once for the whole grid",
+     "The template runs once for every row",
+     "The template runs only for the first row",
+     "The template runs only when you open the right pane"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Run For Each Row designates that the template executes for each row, so every account gets its own summary."
+   },
+   {
+    "question": "How do you pass the Account column into the `objectToSummarize` template variable?",
+    "options": [
+     "Type @ and select Account",
+     "Paste the account Id manually",
+     "Drag the column into Filters",
+     "Rename the column to objectToSummarize"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Typing @ in the variable box lets you pick a grid column, here Account."
+   },
+   {
+    "question": "How do you isolate a field such as `content` or Id into its own column?",
+    "options": [
+     "Right-click the header and choose Delete",
+     "Select the cell to open the right pane, then click + Column next to the field",
+     "Edit Fields under Selected Fields",
+     "Use the Filters area"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Clicking a cell opens the right pane with field information, and + Column adds that field as a new column."
+   },
+   {
+    "question": "Why is a Use AI column added after the Summary column?",
+    "options": [
+     "To run the account query",
+     "To convert the HTML summary content into Markdown",
+     "To reconnect agents to Salesforce services",
+     "To filter accounts"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The summary content is HTML, so a Use AI column with instructions converts it to Markdown before it is saved to Description."
+   },
+   {
+    "question": "Which column should be referenced in the LLM Instructions for the Markup column?",
+    "options": [
+     "Account.Id",
+     "Account",
+     "Summary.content",
+     "Update Description"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "After the instruction text, you type @ and select Summary.content, the HTML to convert."
+   },
+   {
+    "question": "Which Response Format should be verified for the Markup column?",
+    "options": [
+     "JSON",
+     "Plain Text",
+     "HTML",
+     "Record"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says to verify Plain Text is selected."
+   },
+   {
+    "question": "Which column type writes the Markup value into the Account Description field?",
+    "options": [
+     "Prompt Template",
+     "Use AI",
+     "Record Update",
+     "Salesforce"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A Record Update column with Object Type Account and Object Field Account Description is used, with the value set to @Markup."
+   },
+   {
+    "question": "You see errors in the Summary column. Which steps does the unit suggest? Select all that apply.",
+    "options": [
+     "Right-click the Summary header and select Update Column",
+     "In Setup, open Einstein Setup and click Reconnect for Reconnect Agents to Salesforce Services",
+     "Delete the grid and start again",
+     "Change Query Mode to SOQL"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit recommends Update Column first, and if errors persist, reconnecting agents in Einstein Setup."
+   },
+   {
+    "question": "How do you verify the update worked?",
+    "options": [
+     "Open Sales, go to Accounts, open an updated account, and check the Description on the Details tab",
+     "Check the Worksheet1 tab name",
+     "Check Max Results",
+     "Open the Output Preview of the Account column"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The updated summary appears in the Description field on the account's Details tab in Sales."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

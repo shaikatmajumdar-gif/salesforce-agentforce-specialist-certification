@@ -1,0 +1,234 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on superbadge challenge. Tranquil Trails collects Goals and Interests survey submissions in a custom object called Fitness. The `Survey Input` field holds comments in many languages. Program managers who only speak English need those comments translated automatically. You build a flex prompt template named Translate Survey Input (API name `Translate_Survey_Input`) that takes three inputs: Account, Contact and Fitness. Then you update the partially built record-triggered flow Translate Fitness Survey Input. The flow calls the template through an Action element and writes the AI response into the `Translated Survey Input` field with an Update Records element. Finally, you test with a Fitness record for Latisha Bryce, an Italian client. The challenge is worth 500 points and takes about 25 minutes. It is not step-by-step, so you need to know the concepts well.",
+  "key_learnings": [
+   {
+    "heading": "Business scenario",
+    "points": [
+     "Clients complete a Goals and Interests survey in a client portal. They complete the first one before working with a coach, and can submit several over time.",
+     "Each submission creates a new record in the custom object Fitness. The field Survey Input captures comments in many languages.",
+     "Coaches speak the client's language, but some managers only speak English. They need to read the comments in English.",
+     "The goal is to translate the survey comments into English automatically and store the result in the field Translated Survey Input."
+    ]
+   },
+   {
+    "heading": "Creating the prompt template",
+    "points": [
+     "Create a new prompt template that can work with multiple objects (a flex-style template with several inputs). Name it Translate Survey Input, with API name `Translate_Survey_Input`, and add a description.",
+     "Define three inputs from the source objects: Account with API name `Account`, Contact with API name `Contact`, and Fitness with API name `Fitness`.",
+     "Use the provided prompt text. Replace the bracketed [Survey Input field] with the appropriate resource, which is the Survey Input field of the Fitness input. Remove all placeholder text.",
+     "The prompt sets the persona as a wellness specialist from Tranquil Trails. It tells the model to translate non-English content into English without copying the original language, to add no information that wasn't provided, not to explain what it is doing, and to keep the output under 255 characters.",
+     "The 255-character limit matches what the target field can hold. Experiment with different models and pick one that keeps the response within the number of characters the field can accommodate. The specific model is not checked.",
+     "Test the template before using it. The recommended preview in the Prompt Template Workspace uses Kyrstin Strong's account and contact records and the Fitness record Interest-0906. This preview is not checked."
+    ]
+   },
+   {
+    "heading": "Building the flow",
+    "points": [
+     "The existing flow Translate Fitness Survey Input is a record-triggered flow. It already has a Start element and two Get Records elements, Get Account and Get Contact.",
+     "Add a new Action element immediately after the two Get Records elements. It calls the Translate Survey Input prompt template. Label it Translate Survey Input with API name `Translate_Survey_Input`. Any description works.",
+     "Do not manually assign variables for the response. Let the system store the action's response automatically.",
+     "Set the action inputs: Account = `{!Get_Account}` (Account from Get Account), Contact = `{!Get_Contact}` (Contact from Get Contact), Fitness = `{!$Record}` (Triggering Fitness__c).",
+     "Then add an Update Records element labeled Update Translated Survey Input. It updates the record that started the flow, which is the triggering Fitness record. It sets the field Translated Survey Input to the prompt response output of the prior Translate Survey Input action.",
+     "The flow must run whenever a new survey record is created, so the trigger is on record creation of Fitness."
+    ]
+   },
+   {
+    "heading": "Testing and known issue",
+    "points": [
+     "Test by manually creating a Fitness record from Latisha Bryce's contact record. Latisha is an Italian client.",
+     "Use Survey Input = Ho sempre desiderato correre una maratona and Interest Type = Running. Other details are optional.",
+     "After saving, check that Translated Survey Input contains an English translation of her wish to run a marathon.",
+     "Known issue: a recent change to prompt templates can cause an error when a prompt template is used to update a record in a record-triggered flow. If saving the Fitness record errors, configure the flow to run asynchronously as a workaround. The steps are in the Salesforce Help article Prompt Builder Templates Superbadge: Trailhead Challenge Help."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Prompt Builder",
+    "definition": "The Salesforce tool for creating, testing and managing prompt templates that send instructions and grounded data to a large language model."
+   },
+   {
+    "term": "Flex prompt template",
+    "definition": "A prompt template that accepts several inputs, such as multiple objects, so the prompt can draw on data from more than one record type."
+   },
+   {
+    "term": "Fitness",
+    "definition": "The custom object (`Fitness__c`) at Tranquil Trails that stores each Goals and Interests survey submission."
+   },
+   {
+    "term": "Survey Input",
+    "definition": "The field on Fitness that holds client comments in any language."
+   },
+   {
+    "term": "Translated Survey Input",
+    "definition": "The field on Fitness that the flow updates with the AI-generated English translation."
+   },
+   {
+    "term": "Record-triggered flow",
+    "definition": "A flow that starts automatically when a record is created or updated. Here it starts when a Fitness record is created."
+   },
+   {
+    "term": "`{!$Record}`",
+    "definition": "The global variable that represents the record that triggered the flow. It is used as the Fitness input."
+   },
+   {
+    "term": "Asynchronous path",
+    "definition": "A flow configuration that runs actions after the triggering transaction commits. It is the workaround for the prompt-template-in-flow update error."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Prompt text used in the template",
+    "language": "text",
+    "code": "You are a wellness specialist from a company called Tranquil Trails. Review the content in {!$Input:Fitness.Survey_Input__c}. If the content is in a language other than English, translate the text into English, following the instructions below.\nInstructions:\n\"\"\"\nFollow these instructions precisely. Don't add any information not provided.\n- If the content in the Survey Input field is not in English, translate it into English without copying the text in the original language.\n- Do not explain what you are doing in this situation—simply translate the text.\n- Strictly limit the characters returned to fewer than 255.\n\"\"\""
+   }
+  ],
+  "revision_checklist": [
+   "I can describe the Tranquil Trails scenario and why English translation is needed.",
+   "I know the template name, API name and three inputs with their API names.",
+   "I can explain the key prompt instructions, including the under-255-character limit.",
+   "I know that the model is not checked but the prompt should be tested.",
+   "I can describe the flow: Start, Get Account, Get Contact, Translate Survey Input action, Update Translated Survey Input.",
+   "I remember the three action input values: `{!Get_Account}`, `{!Get_Contact}`, `{!$Record}`.",
+   "I know not to assign variables manually for the action response.",
+   "I know the test data for Latisha Bryce and the async workaround for the known error."
+  ],
+  "quiz": [
+   {
+    "question": "Why does the Translate Survey Input template need to be a template that works with multiple objects?",
+    "options": [
+     "Managers want the translation to incorporate resources from Fitness, Account and Contact",
+     "Prompt templates always require three objects",
+     "Flows can only call templates with three inputs",
+     "The Survey Input field lives on three objects"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The business requirement is that the translated text can use resources from Fitness, Account and Contact, so the template has three inputs. The other statements are false."
+   },
+   {
+    "question": "Which are the correct input API names for the template?",
+    "options": [
+     "`Account`, `Contact`, `Fitness`",
+     "`Account__c`, `Contact__c`, `Fitness__c`",
+     "`Client`, `Coach`, `Survey`",
+     "`Record` only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The challenge specifies the API names Account, Contact and Fitness for the three inputs."
+   },
+   {
+    "question": "What is the API name of the prompt template and of the flow action?",
+    "options": [
+     "`Translate_Survey_Input` for both",
+     "`Translate_Fitness_Survey_Input` for both",
+     "`Translate_Survey_Input` for the template and `Update_Translated_Survey_Input` for the action",
+     "They are auto-generated and cannot be set"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The template is named Translate Survey Input with API name `Translate_Survey_Input`. The action is also labeled Translate Survey Input with API name `Translate_Survey_Input`."
+   },
+   {
+    "question": "Why does the prompt limit the response to fewer than 255 characters?",
+    "options": [
+     "The response must fit in the field that stores it",
+     "Prompt Builder cannot return more than 255 characters",
+     "Flows truncate all text at 255 characters",
+     "Italian text is always under 255 characters"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Translated text is written to a field with limited length, so the model and prompt must keep output within what the field can hold. You should test models to find one that obeys this."
+   },
+   {
+    "question": "Where in the flow do you add the Translate Survey Input action?",
+    "options": [
+     "Immediately after the two Get Records elements",
+     "Before the Start element",
+     "After the Update Records element",
+     "Inside a separate subflow"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The action needs Get Account and Get Contact output as inputs, so it comes right after the two Get Records elements. The Update Records element then follows it."
+   },
+   {
+    "question": "Which values are set for the action inputs?",
+    "options": [
+     "Account = `{!Get_Account}`, Contact = `{!Get_Contact}`, Fitness = `{!$Record}`",
+     "Account = `{!$Record}`, Contact = `{!Get_Contact}`, Fitness = `{!Get_Account}`",
+     "All three = `{!$Record}`",
+     "Account and Contact only, with Fitness omitted"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Account and Contact come from the Get Records elements, and Fitness is the triggering record, `{!$Record}`."
+   },
+   {
+    "question": "How should the prompt response from the action be stored?",
+    "options": [
+     "Let the system store it automatically, without manually assigning variables",
+     "Create a text variable and assign it with an Assignment element",
+     "Store it in a record collection variable",
+     "Use a formula resource"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The instructions say not to assign variables manually, and to let the system store the action's response. The Update Records element then uses that output."
+   },
+   {
+    "question": "What should the Update Translated Survey Input element do?",
+    "options": [
+     "Update the triggering Fitness record, setting Translated Survey Input to the prompt response",
+     "Create a new Fitness record",
+     "Update the Contact record with the translation",
+     "Delete the original Survey Input"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The element updates the record that started the flow (the Fitness record) and maps the prompt response from the prior action to the Translated Survey Input field."
+   },
+   {
+    "question": "Saving the test Fitness record for Latisha Bryce throws an error related to the prompt template in the flow. What is the recommended workaround?",
+    "options": [
+     "Configure the flow to run asynchronously",
+     "Delete the prompt template",
+     "Change the object to Contact",
+     "Remove the Update Records element"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A recent change can cause an error when a prompt template updates a record in a record-triggered flow. Running the flow asynchronously avoids it."
+   },
+   {
+    "question": "Which of these are true about the test record for Latisha Bryce?",
+    "options": [
+     "Survey Input is Ho sempre desiderato correre una maratona",
+     "Interest Type is Running",
+     "It is created manually from her contact record",
+     "The expected result is the original Italian text copied into Translated Survey Input"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The test record uses the Italian survey input and Interest Type Running, and is created from Latisha's contact record. The expected result is an English translation, not a copy of the Italian text."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,245 @@
+{
+ "guide": {
+  "overview": "This unit introduces headless Salesforce. Headless means you can use the Salesforce backend (business logic, data, workflows, permissions and governance) without logging in to the Salesforce org or using its UI. Humans and agents can reach Salesforce from the tools and surfaces they already use, such as Slack, Teams, WhatsApp, ChatGPT, Claude Code and Cursor. Agents reach it through APIs, MCP tools and CLI commands. The unit covers what headless means, the four value pillars, the tools developers can use, and how to create the custom Headless 360 Playground with Agentforce that the hands-on work needs. The Salesforce UI is not going away. Headless adds flexibility, speed and scalability. The badge is in beta, should be completed in English, and must be finished before the playground org expires.",
+  "key_learnings": [
+   {
+    "heading": "What headless means",
+    "points": [
+     "Headless is a system that separates the backend logic (the body) from the frontend presentation layer (the head).",
+     "In Salesforce terms, headless is the ability to use everything Salesforce offers without directly logging in to the Salesforce org.",
+     "Developers interact with the Salesforce backend using the tools they already use. Everyone else interacts on the surfaces they usually work in.",
+     "Salesforce meets you and agents where you already are, instead of asking you to come to Salesforce.",
+     "The surface changes but the platform doesn't. Humans and agents need the same data, workflows and trust layer."
+    ]
+   },
+   {
+    "heading": "Why agents need headless access",
+    "points": [
+     "Traditionally a human logged in, opened a console, clicked into a case and updated it by hand.",
+     "In the agentic enterprise, agents also do the work. They don't use a browser or click through UIs. They call APIs, Model Context Protocol (MCP) tools and run command line interface (CLI) commands.",
+     "The capabilities agents need most are exposed as an API, MCP tool or CLI command so humans and agents can build, act and deliver experiences on any surface.",
+     "Agents don't just get access to data. They inherit security and governance: permissions, compliance rules and approval chains travel with the platform wherever it's accessed.",
+     "Agents can orchestrate your apps, workflows and business logic and inherit all of it without rebuilding it."
+    ]
+   },
+   {
+    "heading": "Flexibility, speed and scalability: the four value pillars",
+    "points": [
+     "Headless doesn't replace what exists. The Salesforce UI isn't going away and you can keep using Salesforce as it is.",
+     "Examples: agents surface Salesforce data in Slack. Developers build Salesforce-powered experiences from Cursor or Claude Code. A custom portal can be powered by Salesforce in any UI framework.",
+     "Adoption: bringing workflows to where users already live removes the friction of getting them to log in to Salesforce.",
+     "Reach: frontline workers, field teams and external partners who never had Salesforce access can join Salesforce-powered workflows through Slack or Teams.",
+     "Speed: less app switching improves daily productivity.",
+     "AI agent strategy: agents get real business data, governed workflows and accountability, which helps them move from pilot to production."
+    ]
+   },
+   {
+    "heading": "Tools and building blocks for headless",
+    "points": [
+     "Developers using Claude Code, Cursor or Windsurf can connect to Salesforce APIs and MCP servers natively, without learning a new IDE or platform from scratch.",
+     "The unit cites 30+ prebuilt coding skills and 60+ MCP tools available today, with more coming.",
+     "The Headless Experience Layer (HXL) takes your business logic and renders it natively in surfaces such as Slack, Microsoft Teams, WhatsApp, ChatGPT and Voice.",
+     "Headless capabilities use three things: MCP tools and coding skills that give your coding agent full access to the platform, a new experience layer for rich native interactions on every surface, and tools to control how agents behave in production, before and after launch.",
+     "Coding agents are AI agents that create code. You can ask them in everyday conversational language to write Salesforce code.",
+     "Coding agents need context, workflows, trust and an engagement layer. A coding agent on a raw database doesn't know about escalations, renewals, SLA breaches or relationships.",
+     "Data 360 is exposed as an API, MCP tool and CLI command, so a coding agent can reach that business context from anywhere without a UI.",
+     "Agentforce agents inherit security and governance."
+    ]
+   },
+   {
+    "heading": "Playground setup and logistics",
+    "points": [
+     "The hands-on work needs a custom Headless 360 Playground that contains Agentforce. Select Create Playground, and the new org is automatically attached to your Trailhead account.",
+     "Note the org's expiration date and finish the badge before then. If you don't complete all units before it expires, you lose your work and must start over.",
+     "The next unit uses the Trailhead headless IDE to build an agent through a conversation with an agent.",
+     "The badge is in beta, so the experience may vary. Complete it in English.",
+     "The unit takes about 10 minutes and has a +500 point challenge."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Headless",
+    "definition": "Separating backend logic (the body) from the frontend presentation layer (the head). For Salesforce, it means using the platform without logging in to the org."
+   },
+   {
+    "term": "MCP (Model Context Protocol)",
+    "definition": "A protocol through which agents call tools. Salesforce exposes capabilities as MCP tools."
+   },
+   {
+    "term": "CLI",
+    "definition": "Command line interface. Agents and developers can run Salesforce capabilities as CLI commands."
+   },
+   {
+    "term": "Headless Experience Layer (HXL)",
+    "definition": "A layer that takes your business logic and renders it natively on surfaces such as Slack, Teams, WhatsApp, ChatGPT and Voice."
+   },
+   {
+    "term": "Coding agent",
+    "definition": "An AI agent that creates code. You can direct it in conversational language to build Salesforce interactions and automations."
+   },
+   {
+    "term": "Agentic enterprise",
+    "definition": "An enterprise where agents span every system and workflow, work moves autonomously, and customer needs are anticipated."
+   },
+   {
+    "term": "Data 360",
+    "definition": "Salesforce data capability exposed as an API, MCP tool and CLI command so coding agents can reach business context from anywhere."
+   },
+   {
+    "term": "Headless 360 Playground",
+    "definition": "A custom Trailhead org with Agentforce, required for this badge. It expires, so finish before then."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Define headless as separating the backend (body) from the frontend (head)",
+   "Explain that agents use APIs, MCP tools and CLI commands instead of UIs",
+   "State that the Salesforce UI isn't going away",
+   "Name the four pillars: Adoption, Reach, Speed, AI agent strategy",
+   "Describe the HXL and the surfaces it supports",
+   "Name the developer tools: Claude Code, Cursor, Windsurf",
+   "Explain that agents inherit security and governance",
+   "Explain why coding agents need context, with Data 360 exposed as API, MCP tool and CLI command",
+   "Remember to create the Headless 360 Playground with Agentforce and finish before it expires"
+  ],
+  "quiz": [
+   {
+    "question": "What does headless mean in the context of the Salesforce Platform?",
+    "options": [
+     "Removing the Salesforce UI entirely",
+     "Using Salesforce's capabilities without having to directly log in to the Salesforce org",
+     "Running Salesforce without any data",
+     "Using Salesforce only through the mobile app"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Headless separates the backend (body) from the presentation layer (head), so you can use Salesforce from other surfaces and tools. The UI isn't removed."
+   },
+   {
+    "question": "Which are ways agents interact with Salesforce headlessly?",
+    "options": [
+     "APIs",
+     "MCP tools",
+     "CLI commands",
+     "Clicking through the browser UI"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Agents call APIs and MCP tools and run CLI commands. They don't navigate a browser or click through UIs."
+   },
+   {
+    "question": "Is the Salesforce UI going away with headless?",
+    "options": [
+     "Yes, it is replaced",
+     "Yes, but only for developers",
+     "No, headless adds flexibility, speed and scalability without removing anything",
+     "No, but it can't be used with agents"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit states the UI isn't going away and you can keep using Salesforce as it is."
+   },
+   {
+    "question": "Which are the four core value pillars of headless interactions?",
+    "options": [
+     "Adoption, Reach, Speed, AI agent strategy",
+     "Cost, Reach, Design, Security",
+     "Adoption, Licensing, Speed, Storage",
+     "Reach, Speed, Branding, Analytics"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The four pillars are Adoption, Reach, Speed and AI agent strategy."
+   },
+   {
+    "question": "Which pillar covers frontline workers, field teams or partners joining Salesforce workflows through Slack or Teams?",
+    "options": [
+     "Adoption",
+     "Reach",
+     "Speed",
+     "AI agent strategy"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Reach is about people who never traditionally had Salesforce access. Adoption is about getting existing users to engage."
+   },
+   {
+    "question": "What does the Headless Experience Layer (HXL) do?",
+    "options": [
+     "Stores Salesforce data off-platform",
+     "Renders your business logic natively on surfaces such as Slack, Teams, WhatsApp and Voice",
+     "Replaces Apex",
+     "Trains LLMs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "HXL takes business logic and renders it natively wherever you're working, so you don't need to open the Salesforce UI."
+   },
+   {
+    "question": "Which tools can developers use to build Salesforce-powered agents and apps headlessly?",
+    "options": [
+     "Claude Code",
+     "Cursor",
+     "Windsurf",
+     "Only the Salesforce Setup menu"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit names Claude Code, Cursor and Windsurf. They connect natively to Salesforce APIs and MCP servers."
+   },
+   {
+    "question": "What do agents inherit when they access Salesforce headlessly?",
+    "options": [
+     "Only read access to data",
+     "Security and governance: permissions, compliance rules and approval chains",
+     "Nothing, so you must rebuild governance",
+     "Only UI themes"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agents inherit the permissions, compliance rules and approval chains that travel with the platform."
+   },
+   {
+    "question": "Why isn't a coding agent connected to a raw database enough?",
+    "options": [
+     "Databases can't be queried",
+     "It lacks business context such as escalations, renewals, SLA breaches and relationships",
+     "LLMs can't write code",
+     "It needs a browser"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Coding agents need context, workflows, trust and an engagement layer. That context lives in Salesforce and is reached through Data 360 exposed as an API, MCP tool and CLI command."
+   },
+   {
+    "question": "What do you need to complete the hands-on work in this badge?",
+    "options": [
+     "A Developer Edition org with no Agentforce",
+     "A custom Headless 360 Playground that contains Agentforce, finished before it expires",
+     "A sandbox from a production org",
+     "Only a browser extension"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You create a custom playground with Agentforce. If it expires before you finish, you lose your work and must start over."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,230 @@
+{
+ "guide": {
+  "overview": "This unit is a superbadge challenge. You configure the Agentforce agent Luna so it gives accurate, personalized answers to guest questions about Coral Cloud Resorts and the Coral Cloud Film Festival. You work in two stages. First, you update two prompt templates, `Coral Cloud FAQ Answer From Document` and `Coral Cloud FAQ Intent Router`. Each gets specific instructions and a guest question input resource, and then you activate it. Second, you edit the General FAQ subagent in Luna. You replace the existing `Answer Questions with Knowledge` action with a new action named `Answer FAQ From PDF`. That action references the flow-type action `Coral Cloud FAQ`. Finally, you save, commit and activate Luna and check the challenge, which is worth 500 points. It takes about 25 minutes and is not step-by-step, so you need to apply what you already know.",
+  "key_learnings": [
+   {
+    "heading": "Goal and structure of the challenge",
+    "points": [
+     "Goal: configure agent Luna to deliver personalized, accurate answers about resort and film festival experiences.",
+     "Stage 1: update the prompt templates. Stage 2: put the prompts to work by creating a new action in the existing FAQ subagent.",
+     "The prompt templates already exist in your org with a name and description only. You add the instructions and the retriever or input.",
+     "Flex prompts let the agent retrieve content from an FAQ file with standard resort information, and from an additional PDF about festival events."
+    ]
+   },
+   {
+    "heading": "Prompt template: Coral Cloud FAQ Answer From Document",
+    "points": [
+     "Paste in the provided prompt text, then insert the input resource for the guest's question after the `Guest question:` label.",
+     "The prompt tells the model to act as a guest-services assistant for Coral Cloud Resorts and to answer ONLY from the attached document, with no outside knowledge or assumptions.",
+     "If the answer isn't in the document, it must respond exactly: \"I'm sorry, I don't have that information. Please contact the Coral Cloud front desk or concierge for help.\"",
+     "It must not mention \"the document\", \"the file\" or \"the PDF\". It answers naturally, and the answer should be concise and friendly."
+    ]
+   },
+   {
+    "heading": "Prompt template: Coral Cloud FAQ Intent Router",
+    "points": [
+     "This prompt is an intent classifier. It reads the guest's question, determines its purpose, and outputs a label (token). The token lets the flow select the correct decision outcome.",
+     "Replace the placeholder text `[Placeholder for Flow decision outcomes]` in the prompt body with the exact decision outcome names from the flow: `FILM_FESTIVAL`, `RESORT_POLICIES` and `UNCLEAR`.",
+     "Insert the guest question input resource after the `Guest question:` label.",
+     "`FILM_FESTIVAL` covers screenings, films, tickets and passes (including ticket refunds and exchanges), schedules, venues, VIP/gala events, filmmaker Q&A, and festival food or seating.",
+     "`RESORT_POLICIES` covers reservations, modifying or cancelling a reservation, stay refunds, check-in/out, deposits, payment, resort fees, pets, smoking, quiet hours, occupancy, housekeeping, Wi-Fi and general resort rules.",
+     "`UNCLEAR` is for questions that fit neither, are ambiguous, or could match both, such as a vague \"what's your cancellation policy?\".",
+     "Disambiguation: classify by the SUBJECT, not the wording. \"Cancel my ticket\" -> `FILM_FESTIVAL`. \"Cancel my reservation\" -> `RESORT_POLICIES`.",
+     "Output only the token in uppercase, with no punctuation, quotes or explanation."
+    ]
+   },
+   {
+    "heading": "Activate the prompt templates",
+    "points": [
+     "After updating, activate both prompt templates so the latest configurations are available for use with Luna."
+    ]
+   },
+   {
+    "heading": "Update the General FAQ subagent action",
+    "points": [
+     "In Luna, review the General FAQ subagent. Replace the existing action `Answer Questions with Knowledge`.",
+     "The new action is named `Answer FAQ From PDF`. It references a flow-type action named `Coral Cloud FAQ`.",
+     "Add a clear description of the action's purpose, configure `userQuestion` as the input, and make the `resultAnswer` output available to show in the conversation.",
+     "The description and input/output configuration are not validated by the checker, but they are best practices that help the action work as intended.",
+     "Save, commit and activate Luna in Agentforce Studio before checking the challenge.",
+     "If the checker doesn't detect the active agent, wait a moment for metadata to propagate and retry. If that fails, deactivate and reactivate Luna to refresh its status."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Luna",
+    "definition": "The Agentforce agent configured in this challenge to answer guest questions for Coral Cloud Resorts."
+   },
+   {
+    "term": "Flex prompt template",
+    "definition": "A prompt template that lets the agent retrieve content, such as an FAQ file or PDF, and use it in the prompt."
+   },
+   {
+    "term": "Intent classifier",
+    "definition": "A prompt that reads a question and returns a single label (token) showing its purpose, so the flow can route it."
+   },
+   {
+    "term": "Token",
+    "definition": "The uppercase label the router returns: `FILM_FESTIVAL`, `RESORT_POLICIES` or `UNCLEAR`."
+   },
+   {
+    "term": "Flow decision outcome",
+    "definition": "A named branch in the flow's Decision element. The router's tokens must match these names exactly."
+   },
+   {
+    "term": "`Coral Cloud FAQ`",
+    "definition": "The flow-type action that the new `Answer FAQ From PDF` action references."
+   },
+   {
+    "term": "`userQuestion` / `resultAnswer`",
+    "definition": "The input and output of the flow action. The input carries the guest's question, and the output holds the answer shown in the conversation."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Paste the Answer From Document prompt text and insert the guest question input after `Guest question:`.",
+   "Paste the Intent Router prompt text, replace the placeholder with `FILM_FESTIVAL`, `RESORT_POLICIES` and `UNCLEAR`, and insert the guest question input.",
+   "Activate both prompt templates.",
+   "In the General FAQ subagent, remove `Answer Questions with Knowledge`.",
+   "Create the `Answer FAQ From PDF` action referencing the flow `Coral Cloud FAQ`, with a description, input `userQuestion`, and output `resultAnswer` shown in the conversation.",
+   "Save, commit and activate Luna, then check the challenge."
+  ],
+  "quiz": [
+   {
+    "question": "What is the purpose of the Coral Cloud FAQ Intent Router prompt?",
+    "options": [
+     "Answer the guest's question from the PDF",
+     "Classify the guest's question and output a single token so the flow picks the right decision outcome",
+     "Translate the guest's question",
+     "Create a case for the guest"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The router is an intent classifier that returns one label. The flow uses that label to choose a decision outcome. The Answer From Document prompt is the one that produces the answer."
+   },
+   {
+    "question": "Which tokens must replace `[Placeholder for Flow decision outcomes]` in the router prompt?",
+    "options": [
+     "FILM_FESTIVAL, RESORT_POLICIES, UNCLEAR",
+     "film, resort, other",
+     "TICKETS, ROOMS, UNKNOWN",
+     "YES, NO, MAYBE"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The exact names of the flow's decision outcomes must be used so the returned token matches a branch: FILM_FESTIVAL, RESORT_POLICIES and UNCLEAR."
+   },
+   {
+    "question": "A guest asks, \"Can I cancel my ticket?\" How should the router classify it?",
+    "options": [
+     "RESORT_POLICIES",
+     "FILM_FESTIVAL",
+     "UNCLEAR",
+     "It should explain the refund policy"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Classification follows the subject, not the wording. A ticket is a festival item, so it is FILM_FESTIVAL. \"Cancel my reservation\" would be RESORT_POLICIES."
+   },
+   {
+    "question": "When should the router return UNCLEAR?",
+    "options": [
+     "When the question is about Wi-Fi",
+     "When the question fits neither category, is ambiguous, or could match both",
+     "Only when the guest question is empty",
+     "For every cancellation question"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "UNCLEAR covers questions that fit neither category, are ambiguous, or match both. A vague \"what's your cancellation policy?\" is an example. Cancellation questions that name a ticket or a reservation are not UNCLEAR."
+   },
+   {
+    "question": "What should the Answer From Document prompt do if the answer is not in the document?",
+    "options": [
+     "Use general knowledge",
+     "Guess based on similar content",
+     "Respond exactly with the apology message directing the guest to the front desk or concierge",
+     "Return UNCLEAR"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The prompt restricts the model to the document and gives a fixed fallback message. This prevents hallucinated answers."
+   },
+   {
+    "question": "Where do you insert the guest question input resource in both prompts?",
+    "options": [
+     "At the very top",
+     "After the `Guest question:` label",
+     "Inside the rules list",
+     "In the template description"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The provided text ends with the `Guest question:` label, and the input resource goes right after it."
+   },
+   {
+    "question": "Which are true about the new action in the General FAQ subagent? Select all that apply.",
+    "options": [
+     "It is named `Answer FAQ From PDF`",
+     "It references the flow action `Coral Cloud FAQ`",
+     "It replaces `Answer Questions with Knowledge`",
+     "It uses `resultAnswer` as the input"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The new action replaces the knowledge action and references the flow. `userQuestion` is the input and `resultAnswer` is the output, so the last option is wrong."
+   },
+   {
+    "question": "Which input and output should be configured on the action?",
+    "options": [
+     "Input `resultAnswer`, output `userQuestion`",
+     "Input `userQuestion`, output `resultAnswer` available to show in the conversation",
+     "No input, output `userQuestion`",
+     "Input and output both `resultAnswer`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The guest's question is passed in as `userQuestion`, and the flow's `resultAnswer` is shown to the guest. These settings aren't validated, but they are best practice."
+   },
+   {
+    "question": "What should you do before checking the challenge if the checker doesn't detect Luna as active?",
+    "options": [
+     "Delete the agent",
+     "Wait for metadata to propagate and retry. If it still fails, deactivate and reactivate Luna",
+     "Recreate the prompt templates",
+     "Change the org"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "There can be a brief delay while metadata propagates. Reactivating Luna refreshes its status."
+   },
+   {
+    "question": "After editing the two prompt templates, what must you do before they are available to Luna?",
+    "options": [
+     "Nothing",
+     "Activate both prompt templates",
+     "Delete the old versions",
+     "Export them as PDF"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The prompt templates must be activated so the latest configurations can be used with Luna."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

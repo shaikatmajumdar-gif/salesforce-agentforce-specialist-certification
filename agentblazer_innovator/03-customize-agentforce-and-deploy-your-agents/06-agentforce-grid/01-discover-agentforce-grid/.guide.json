@@ -1,0 +1,251 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce Grid, a spreadsheet-like workspace inside Salesforce where you combine CRM or Data 360 data with AI prompts, agents, actions, formulas and evaluations. It explains the benefits (no export and copy-paste, chained AI workflows, batch runs at scale, built-in security), the roles that use it, and how to prepare your hands-on environment: sign up for a special Developer Edition org with Agentforce, connect it to Trailhead, turn on Agentforce Studio in Salesforce Go, and confirm you have the Manage Agentforce Grids system permission.",
+  "key_learnings": [
+   {
+    "heading": "What Agentforce Grid is and why it matters",
+    "points": [
+     "Agentforce Grid gives you a single, intuitive interface to orchestrate AI tools and data, so you avoid juggling multiple AI tools across platforms.",
+     "It is a workspace where you find patterns in data like in a spreadsheet, alongside AI-generated content from your org.",
+     "With it you can analyze opportunities and accounts in a single view, update record fields automatically from AI-generated values, build end-to-end automations without complex custom tools, and visualize data in new ways.",
+     "It is described as a new type of spreadsheet that brings together data, AI, agents, prompt templates, formulas, evaluations and invocable actions."
+    ]
+   },
+   {
+    "heading": "What you build in Agentforce Grid",
+    "points": [
+     "You build AI workflows where every column builds on the last, moving from raw data to insight to action.",
+     "You can pull in any data from Salesforce CRM or Data 360, then run AI prompts or actions at scale, simultaneously, across hundreds of rows.",
+     "You can chain prompts, agents and actions together, linking enrichment, analysis and automation into end-to-end workflows inside Salesforce.",
+     "The recommended approach is to prototype fast on a single row, validate, iterate, and then scale across thousands of records on demand.",
+     "You can run AI in batch: execute multi-turn tests, mine transcripts and scale workflows across hundreds of rows."
+    ]
+   },
+   {
+    "heading": "Ending the spreadsheet shuffle",
+    "points": [
+     "The old pattern is exporting records to CSV, running AI prompts in a separate browser tab, and copying and pasting results back into Salesforce (the 'copy-paste tax').",
+     "Because everything happens natively in Salesforce, there is no need to export data or hop between tools.",
+     "For admins, this means fewer requests for bulk data extracts and manual updates, because end users can safely do these tasks themselves in the Grid."
+    ]
+   },
+   {
+    "heading": "Security",
+    "points": [
+     "Agentforce Grid lives entirely within Salesforce, so existing data governance is respected.",
+     "It strictly enforces object-level security (OLS) and field-level security (FLS) for the running user.",
+     "If a user cannot view or edit an object or field in the org, they cannot access or update it in Agentforce Grid either."
+    ]
+   },
+   {
+    "heading": "Who builds in Agentforce Grid",
+    "points": [
+     "Support lead: turn thousands of transcripts into actionable FAQ articles.",
+     "RevOps manager: bulk-update stale opportunities without nagging account executives.",
+     "Demand gen manager: draft 1:1 outreach based on member goals.",
+     "Marketing ops manager: score and route high-value leads without manual CSVs.",
+     "SDR manager: extract 10K insights into ready-made meeting briefs.",
+     "Channel manager: move from 12-week manual cycles to biweekly nudges.",
+     "Product ops lead: convert chat failure logs into Jira-ready roadmaps.",
+     "Salesforce admin: test new AI models against real data before launch."
+    ]
+   },
+   {
+    "heading": "Setting up the hands-on org",
+    "points": [
+     "You need a special free Developer Edition org with Agentforce that contains Agentforce Grid and sample data. It is designed for this badge and may not work for others.",
+     "In the sign-up form, select United States for Country; orgs created on other instances may have errors.",
+     "Enter an active email, and a unique username that looks like an email address (it need not be a valid email account, e.g. yourname@example.com).",
+     "Click Sign me up, open the activation email, click Verify Account, then set your password and challenge question. Save credentials securely.",
+     "To connect to Trailhead: log in to Trailhead, in the Challenge section click the org name then Connect Org, enter the Developer Edition credentials, click Allow on Allow Access?, then click Yes! Save it.",
+     "Optionally but recommended, rename the org to Agentforce Grid Org via Manage Orgs, then Rename, so you do not use it for other badges. Then select it and click Launch."
+    ]
+   },
+   {
+    "heading": "Verifying readiness and permissions",
+    "points": [
+     "In Setup, use Quick Find to open Salesforce Go, then search features for Agentforce Studio.",
+     "If it shows Completed, you are ready. If it shows Set Up, select Set Up, click Get Started, then click Turn On and Turn On again.",
+     "To access the Grid you need the Manage Agentforce Grids system permission. This org already assigns it to you.",
+     "Click Check Challenge to earn 500 points. In the next unit you enter the Grid and build your first Account Summary."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Grid",
+    "definition": "A spreadsheet-like workspace in Salesforce that combines data, AI prompts, agents, formulas, evaluations and invocable actions to build and run AI workflows at scale."
+   },
+   {
+    "term": "Data 360",
+    "definition": "A data source, alongside Salesforce CRM, from which Agentforce Grid can pull data."
+   },
+   {
+    "term": "Object-level security (OLS)",
+    "definition": "Controls which objects a user can access; enforced by Agentforce Grid for the running user."
+   },
+   {
+    "term": "Field-level security (FLS)",
+    "definition": "Controls which fields a user can view or edit; enforced by Agentforce Grid for the running user."
+   },
+   {
+    "term": "Manage Agentforce Grids",
+    "definition": "The system permission required to access Agentforce Grid."
+   },
+   {
+    "term": "Salesforce Go",
+    "definition": "The Setup page where you search for features such as Agentforce Studio and turn them on."
+   },
+   {
+    "term": "Copy-paste tax",
+    "definition": "The slow process of exporting data, running AI elsewhere and pasting results back into Salesforce, which Grid eliminates."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain how Agentforce Grid removes the export/copy-paste loop",
+   "Describe how columns compound from data to insight to action",
+   "State that OLS and FLS are enforced for the running user",
+   "List example roles and use cases",
+   "Recall sign-up steps, including selecting United States",
+   "Connect and rename the org as Agentforce Grid Org",
+   "Verify Agentforce Studio in Salesforce Go and turn it on if needed",
+   "Remember the Manage Agentforce Grids permission"
+  ],
+  "quiz": [
+   {
+    "question": "What is the main problem Agentforce Grid addresses?",
+    "options": [
+     "Lack of any AI tools",
+     "Managing multiple AI tools across platforms slows you down",
+     "Salesforce cannot store records",
+     "Users cannot create reports"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Grid provides a single interface to orchestrate AI tools and data, removing the slowdown from juggling multiple tools. The other options are not stated problems."
+   },
+   {
+    "question": "Which system permission is required to access Agentforce Grid?",
+    "options": [
+     "Modify All Data",
+     "Manage Agentforce Grids",
+     "Customize Application",
+     "View Setup"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Manage Agentforce Grids system permission is needed; the Trailhead org already assigns it."
+   },
+   {
+    "question": "Which are true about security in Agentforce Grid? Select all that apply.",
+    "options": [
+     "It enforces object-level security for the running user",
+     "It enforces field-level security for the running user",
+     "It bypasses sharing so bulk updates always work",
+     "Users can edit fields they lack access to if using Grid"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Grid enforces OLS and FLS for the running user, so users cannot access or update what they lack permission for."
+   },
+   {
+    "question": "Which country should you select when signing up for the Developer Edition org?",
+    "options": [
+     "Any country",
+     "Canada",
+     "United States",
+     "United Kingdom"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Orgs created on other instances may experience errors, so select United States."
+   },
+   {
+    "question": "Where in Setup do you verify Agentforce Studio is turned on?",
+    "options": [
+     "Salesforce Go",
+     "Object Manager",
+     "Flow Builder",
+     "Permission Sets"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Open Salesforce Go from Quick Find and search for Agentforce Studio; Completed means ready, Set Up means you must turn it on."
+   },
+   {
+    "question": "What is the recommended approach to building a workflow in Grid?",
+    "options": [
+     "Run on all records immediately",
+     "Prototype on a single row, validate, then scale to thousands of records",
+     "Export to CSV first",
+     "Build only outside Salesforce"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit recommends designing on one row, validating, then scaling up on demand."
+   },
+   {
+    "question": "What does the 'copy-paste tax' refer to?",
+    "options": [
+     "A licensing fee",
+     "Exporting data to CSV, running AI elsewhere and pasting results back into Salesforce",
+     "A Setup permission",
+     "A formula type"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "It is the cumbersome manual loop Grid removes by working natively inside Salesforce."
+   },
+   {
+    "question": "Which role is matched with the correct Grid use case?",
+    "options": [
+     "RevOps manager: bulk-update stale opportunities without nagging AEs",
+     "Support lead: score and route leads",
+     "Salesforce admin: draft 1:1 outreach",
+     "Channel manager: convert chat logs into Jira roadmaps"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "RevOps managers bulk-update stale opportunities. Lead scoring is marketing ops, outreach is demand gen, Jira roadmaps are product ops."
+   },
+   {
+    "question": "Which data sources can Agentforce Grid pull from?",
+    "options": [
+     "Only uploaded CSV files",
+     "Salesforce CRM or Data 360",
+     "Only external spreadsheets",
+     "Only Slack"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Grid pulls in any data from Salesforce CRM or Data 360."
+   },
+   {
+    "question": "Is the special Developer Edition org suitable for all other Trailhead badges?",
+    "options": [
+     "Yes, always",
+     "No, it is designed for this badge and may not work for others",
+     "Only for Admin badges",
+     "Only if renamed"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The org is designed for this badge's challenges; renaming it is just a reminder not to use it elsewhere."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

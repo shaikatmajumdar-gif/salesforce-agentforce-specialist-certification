@@ -1,0 +1,220 @@
+{
+ "guide": {
+  "overview": "This unit shows Agentforce for Financial Services in action at a fictional large financial services provider, Cumulus Cloud Bank. Cumulus started from the Agentforce templates for Financial Services and saw better productivity and client satisfaction. Staff now spend more time on challenging, relationship-building work. You look at two examples. In the first, a service rep uses an agent built from the Banking Employee Service Assistance template (called Banking Service Assistance in the learning objectives and wrap-up) to reverse an overdraft fee. In the second, a customer uses an agent built from the Loan Product Assistance template to choose a loan product. The unit also mentions the Banking Service Customer Assistance template, which is customer-facing.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Describe how service reps use Banking Service Assistance to streamline banking tasks.",
+     "Explain how customers use Loan Product Assistance to select a loan product.",
+     "The unit takes about 5 minutes and builds on earlier units about the benefits of Agentforce for Financial Services and the included templates."
+    ]
+   },
+   {
+    "heading": "Cumulus Cloud Bank context",
+    "points": [
+     "Cumulus Cloud Bank is a large financial services provider that implemented Agentforce starting from the Agentforce templates for Financial Services.",
+     "Results: improved productivity and client satisfaction, and a team that gets to do more challenging, fulfilling work that builds client relationships."
+    ]
+   },
+   {
+    "heading": "Agents and service reps (Banking Employee Service Assistance)",
+    "points": [
+     "The problem before Agentforce: reps struggled to resolve issues quickly because of high expectations, complex processes and multiple systems. Even a simple issue was frustrating for customers and reps.",
+     "Example: a client calls to request a fee reversal on an unexpected overdraft fee. The rep used to lose several minutes switching pages and sifting through case history, transaction data and bank policies. The result was delayed resolution and a client waiting on hold.",
+     "With an agent built from the Banking Employee Service Assistance template, the rep simply asks the banking service assistant to reverse the customer's overdraft fee.",
+     "Agentforce understands the context and follows its instructions to dynamically plan a resolution. The agent then takes the relevant actions.",
+     "Actions in the example: get the customer's financial accounts, retrieve fee transactions from the core banking system, and, with the service rep's consent, create a fee reversal case with all the relevant details.",
+     "Each step uses actions in the Agentforce template for Financial Services. These actions are fully integrated with Financial Services Cloud data models and features.",
+     "Outcome: a quick resolution, a happy client, a pleased rep, and reps free to focus on more difficult problems."
+    ]
+   },
+   {
+    "heading": "Agents and your customers",
+    "points": [
+     "Agents also help clients directly, not only service reps, bankers and wealth managers.",
+     "The Banking Service Customer Assistance template helps customers handle many of the same issues that reps handle with Banking Employee Service Assistance. It deflects many cases before they reach service reps.",
+     "Cumulus also built a customer-facing agent from the Loan Product Assistance template to help clients choose a loan product.",
+     "The borrower opens the loan product assistance agent on Cumulus's website and asks questions in natural language, such as 'What types of loans do you offer?'. The agent returns a list of available loan types.",
+     "For a specific loan product, the borrower can ask about a potential maximum loan amount. The agent asks for the intended monthly payment and repayment period, then gives an estimate.",
+     "The borrower can ask the agent to compare loan types on specific parameters, for example the interest rate.",
+     "Outcome: the borrower knows which loan product to apply for, the estimated loan amount and the expected monthly payment.",
+     "Benefits: loan officers can focus on later, high-touch interactions with applicants. Informed borrowers raise conversion rates and customer satisfaction."
+    ]
+   },
+   {
+    "heading": "Wrap up",
+    "points": [
+     "Agentforce for Financial Services is a set of prebuilt, role-based AI solutions that automate key tasks for financial institutions while staying in line with regulations.",
+     "The templates covered in the badge are Financial Advisor Assistance, Banking Service Assistance, Loan Product Assistance and Collections Assistance.",
+     "Resources: Salesforce Help and the Salesforce site for Agentforce for Financial Services."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Cumulus Cloud Bank",
+    "definition": "The fictional large financial services provider used as the example in this unit."
+   },
+   {
+    "term": "Banking Employee Service Assistance template",
+    "definition": "The template used for the agent that helps Cumulus service reps with tasks such as reversing an overdraft fee. The unit's objectives and wrap-up call this Banking Service Assistance."
+   },
+   {
+    "term": "Banking Service Customer Assistance template",
+    "definition": "A template for a customer-facing agent that helps customers with many of the same issues reps resolve. It deflects cases before they reach service reps."
+   },
+   {
+    "term": "Loan Product Assistance template",
+    "definition": "A template for a customer-facing agent that helps potential borrowers learn about, estimate and compare loan products."
+   },
+   {
+    "term": "Fee reversal case",
+    "definition": "A case the agent creates, with the service rep's consent, containing all the relevant details of an overdraft fee reversal request."
+   },
+   {
+    "term": "Case deflection",
+    "definition": "Resolving customer issues through a customer-facing agent before they reach service reps."
+   },
+   {
+    "term": "Dynamic planning",
+    "definition": "Agentforce understands the context, follows its instructions and plans a resolution, then takes the relevant actions."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain how a service rep uses a Banking Service Assistance agent to reverse an overdraft fee.",
+   "I can list the actions the agent takes: get accounts, retrieve fee transactions from the core banking system, create a fee reversal case with the rep's consent.",
+   "I can explain how the Banking Service Customer Assistance template deflects cases.",
+   "I can walk through a borrower's conversation with the Loan Product Assistance agent: list loan types, estimate a loan amount, compare loan types.",
+   "I know the agent asks for the intended monthly payment and repayment period to estimate a loan amount.",
+   "I can name the four templates: Financial Advisor Assistance, Banking Service Assistance, Loan Product Assistance, Collections Assistance.",
+   "I can state the benefits for reps, customers and loan officers."
+  ],
+  "quiz": [
+   {
+    "question": "How do service reps benefit from agents built with the Banking Service Assistance template?",
+    "options": [
+     "They spend more time searching through customer data.",
+     "They avoid complex customer cases and handle only basic issues.",
+     "They resolve customer issues quickly, so the reps can focus on complex problems.",
+     "They increase wait times for customers who call support."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The agent does the searching and the actions, so reps resolve issues quickly and have time for harder problems. The other options describe the old problems or the opposite of what happens."
+   },
+   {
+    "question": "Which piece of information does a Loan Product Assistance agent provide to potential borrowers?",
+    "options": [
+     "A loan officer's email address and phone number",
+     "Comparisons of products provided by different lenders",
+     "Historical data about past borrowers",
+     "Available loan types and loan amount estimates"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The agent lists available loan types and estimates loan amounts. It compares Cumulus's own loan types, not other lenders' products. It doesn't share past borrower data or officer contact details."
+   },
+   {
+    "question": "In the Cumulus overdraft fee example, when does the agent create the fee reversal case?",
+    "options": [
+     "Automatically, without anyone being asked",
+     "With the service rep's consent",
+     "Only after the customer visits the website",
+     "Only after a loan officer approves it"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent creates the fee reversal case with all relevant details with the service rep's consent, so a human stays in the loop."
+   },
+   {
+    "question": "Which actions does the agent take while resolving the overdraft fee request? Select all that apply.",
+    "options": [
+     "Gets the customer's financial accounts",
+     "Retrieves fee transactions from the core banking system",
+     "Creates a fee reversal case",
+     "Submits a loan application for the customer"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The agent gets accounts, retrieves fee transactions and creates the case. Submitting a loan application belongs to neither example."
+   },
+   {
+    "question": "What does the Banking Service Customer Assistance template mainly do?",
+    "options": [
+     "Helps customers with many issues reps handle, deflecting cases before they reach reps",
+     "Replaces loan officers in all interactions",
+     "Only produces reports for bank executives",
+     "Handles collections calls on behalf of the bank"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "It is customer-facing and deflects many cases before they reach service reps."
+   },
+   {
+    "question": "A borrower asks the Loan Product Assistance agent about a potential maximum loan amount. What does the agent ask for to give an estimate?",
+    "options": [
+     "Social Security number and employer name",
+     "Intended monthly payment and repayment period",
+     "Credit card number and PIN",
+     "Preferred branch and loan officer"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent asks for the borrower's intended monthly payment and repayment period and uses them to estimate the loan amount."
+   },
+   {
+    "question": "How does a borrower interact with the Loan Product Assistance agent?",
+    "options": [
+     "By filling out a long paper form",
+     "By asking questions in natural language on the bank's website",
+     "By calling a loan officer who runs the agent for them",
+     "By using only fixed menu codes"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The borrower opens the agent on the bank's website and converses in natural language, for example asking 'What types of loans do you offer?'."
+   },
+   {
+    "question": "What is a benefit of giving borrowers fully informed answers through the loan agent? Select all that apply.",
+    "options": [
+     "Loan officers can focus on later, high-touch interactions with applicants",
+     "Conversion rates increase",
+     "Customer satisfaction increases",
+     "Loan officers are no longer needed at all"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Informed borrowers convert more and are more satisfied, and loan officers focus on later, high-touch work. Loan officers are not eliminated."
+   },
+   {
+    "question": "Why do the agent's actions work well with the bank's existing data and features?",
+    "options": [
+     "They are fully integrated with Financial Services Cloud data models and features",
+     "They run only outside Salesforce",
+     "They require reps to switch between multiple systems",
+     "They ignore bank policies"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The actions in the Agentforce templates for Financial Services are fully integrated with Financial Services Cloud's data models and features."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

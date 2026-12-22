@@ -1,0 +1,250 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project for the Coral Cloud Resorts service agent. You update the `Get Experience Details` flow so it returns the experience price. You then update the matching agent action's output instructions and import a preconfigured agent with Agent Script. After that, you add instructions to the `Customer Experience Support` subagent with the AI assistant in Agentforce Builder. Finally, you commit, activate and test the agent in Simulate Mode. The core idea: subagents contain actions, actions can use flows (or prompt templates), and all of them can be edited after creation. The unit takes about 15 minutes and needs a new custom Agentforce Playground.",
+  "key_learnings": [
+   {
+    "heading": "How subagents, actions and flows relate",
+    "points": [
+     "Subagents are categories of actions related to particular jobs to be done. The actions dictate what the agent does.",
+     "Subagents contain actions, and actions can be based on flows, prompt templates and more.",
+     "Subagents, actions and flows can be edited or updated after they are created and connected.",
+     "An agent triggers a flow when it needs to retrieve information."
+    ]
+   },
+   {
+    "heading": "Update the Get Experience Details flow",
+    "points": [
+     "In Setup, use Quick Find to open Flows, then select the `Get Experience Details` flow.",
+     "Click the `Get Experience by Name` element, scroll to the bottom of the right panel and click Add Field. Enter `price` and select `Price__c`. This makes the flow return the price, which it did not before.",
+     "Click the `Assign Experience Record` element. Close the AI assistant window with the x if it blocks the click.",
+     "Change its Description to: Assign an Experience__c record for presentation back to the user with details about the requested experience.",
+     "Click Save As New Version, then Save in the dialog, then Activate. Then use the back arrow in Flow Builder to return to Setup."
+    ]
+   },
+   {
+    "heading": "Update the corresponding agent action",
+    "points": [
+     "In Setup Quick Find, open Agentforce Assets and go to the Actions tab. Select the `Get Experience Details` action.",
+     "Under Output, click the pencil icon next to the instructions for the `experienceRecord` output variable. Enter the same text as the flow description and click Save.",
+     "The description must be updated by hand because the flow's descriptions are pulled in as input and output instructions automatically only when a new action is created. This action already existed."
+    ]
+   },
+   {
+    "heading": "Import an agent with Agent Script",
+    "points": [
+     "Agentforce Builder is portable, so agents can be shared across teams or environments and built on without starting from scratch.",
+     "In the App Launcher open Agentforce Studio. Click the down arrow next to New Agent, choose New from Script, and paste the provided script.",
+     "Click Create Agent, then open Service Agent Coral Cloud if needed and click Save.",
+     "In the section for assigning a user record to the agent, choose Select User, search for and select `EinsteinServiceAgent User`, then click Save.",
+     "The script defines the agent `Service_Agent_Coral_Cloud`, with linked variables such as `EndUserId`, `RoutableId`, `ContactId` and `EndUserLanguage`, and mutable variables `VerifiedCustomerId` and `converted_date`.",
+     "The start subagent is `agent_router`. It transitions to the `escalation`, `off_topic`, `ambiguous_question` and `Customer_Experience_Support` subagents.",
+     "`Customer_Experience_Support` has the actions `Get_Sessions`, `Create_Booking`, `Get_Customer_Details`, `Get_Experience_Details` and `Generate_Personalized_Schedule`. The first four are flows and the last is a prompt template (`generatePromptResponse://`)."
+    ]
+   },
+   {
+    "heading": "Update the subagent instructions",
+    "points": [
+     "Agentforce Builder has a built-in AI assistant that helps assemble an agent using natural language.",
+     "Ask the assistant in the Agentforce pane to add two instructions to the `Customer Experience Support` subagent. First: if asked about an experience Name, Description, Activity Level, Type or Price, call `Get_Experience_Details`. Second: if asked to recommend experiences, use `Generate_Personalized_Schedule`, passing the contact record from `Get_Customer_Details` into the Contact input.",
+     "Click Accept All, then Save, then Commit Version (confirm), then Activate (confirm).",
+     "Naming which action to use for which request is a guardrail. The AI can still interpret whether a request is about a resort experience."
+    ]
+   },
+   {
+    "heading": "Test the updates",
+    "points": [
+     "Open the Preview tab. Switch the Live Test Mode drop down to Simulate Mode and click Switch. Live Test Mode works with live data. Simulate Mode does not affect live data.",
+     "Prompt: Tell me more about the Guided Nature Walk. The response now includes the price because of the flow change.",
+     "Ask to book 2 people for the Guided Nature Walk tomorrow and pick one of the times offered. Then identify yourself with: I am sofiarodriguez@example.com and my membership number is 10008155.",
+     "Ask for a personalized schedule for today. It uses Sofia's known interests and is formatted per the prompt template model adjusted earlier.",
+     "The Interaction Details panel shows exactly what the agent is executing, so you can see how it builds a plan and runs actions."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Subagent",
+    "definition": "A category of actions related to a particular job to be done. It holds the instructions and actions the agent uses for that job. It was formerly called a topic."
+   },
+   {
+    "term": "Agent action",
+    "definition": "A task an agent can perform, based on a flow, prompt template or other resource."
+   },
+   {
+    "term": "Flow",
+    "definition": "An automation the agent can trigger to retrieve or process information, such as `Get Experience Details`."
+   },
+   {
+    "term": "Agentforce Assets",
+    "definition": "The Setup page where you manage agent assets such as actions."
+   },
+   {
+    "term": "Agentforce Studio",
+    "definition": "The App Launcher app where you create agents, including from a script."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "A script format used to define and import an agent's configuration, subagents, variables and actions."
+   },
+   {
+    "term": "Simulate Mode",
+    "definition": "A Preview mode that does not affect live data. Live Test Mode works with live data."
+   },
+   {
+    "term": "Interaction Details panel",
+    "definition": "A panel in Preview that shows what the agent is executing for each interaction."
+   },
+   {
+    "term": "Commit Version",
+    "definition": "The step that commits the agent's changes as a version before it is activated."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain how subagents, actions and flows relate.",
+   "Add `Price__c` to the `Get Experience by Name` element and update the `Assign Experience Record` description.",
+   "Save the flow as a new version and activate it.",
+   "Update the `experienceRecord` output instructions in Agentforce Assets > Actions.",
+   "Import the agent using New from Script, then assign `EinsteinServiceAgent User`.",
+   "Use the AI assistant to add two instructions to `Customer Experience Support`.",
+   "Save, Commit Version and Activate the agent.",
+   "Test in Simulate Mode and know what each test prompt shows."
+  ],
+  "quiz": [
+   {
+    "question": "Why was the `Price__c` field added to the `Get Experience by Name` element in the flow?",
+    "options": [
+     "So the agent response can include the experience price",
+     "So the flow runs faster",
+     "So bookings are created automatically",
+     "So the agent can escalate to a human"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The flow originally returned experience details but not the price. Adding `Price__c` makes the price part of the returned record, so the agent's response now includes it."
+   },
+   {
+    "question": "After editing the flow, what must you do before the changes take effect?",
+    "options": [
+     "Delete the old flow",
+     "Click Save As New Version and then Activate",
+     "Restart the Playground",
+     "Nothing, changes apply instantly"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit saves the change as a new version and then activates it."
+   },
+   {
+    "question": "Why do you manually update the `experienceRecord` output instructions in the agent action?",
+    "options": [
+     "Action descriptions only auto-populate from the flow when an action is newly created",
+     "Flows never provide descriptions",
+     "Agent actions cannot be edited",
+     "Setup requires it for every flow"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Descriptions are pulled in automatically only when a new action is created. This action already existed, so the text had to be updated by hand."
+   },
+   {
+    "question": "Where do you edit an existing agent action's output instructions?",
+    "options": [
+     "Agentforce Assets > Actions tab",
+     "Flow Builder only",
+     "Preview tab",
+     "Object Manager"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Setup > Agentforce Assets > Actions tab lets you select the action and edit its output instructions with the pencil icon."
+   },
+   {
+    "question": "Which option imports the preconfigured Coral Cloud agent?",
+    "options": [
+     "Agentforce Studio > New Agent dropdown > New from Script",
+     "Setup > Flows > Import",
+     "Preview > Switch",
+     "Agentforce Assets > Actions > New"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In Agentforce Studio, the down arrow next to New Agent offers New from Script, where you paste the Agent Script."
+   },
+   {
+    "question": "Which user is assigned to the imported agent?",
+    "options": [
+     "EinsteinServiceAgent User",
+     "Admin User",
+     "Sofia Rodriguez",
+     "Integration User"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "After saving, you select the `EinsteinServiceAgent User` in the section for assigning a user record to the agent."
+   },
+   {
+    "question": "Which action is based on a prompt template rather than a flow in the imported script?",
+    "options": [
+     "`Generate_Personalized_Schedule`",
+     "`Get_Sessions`",
+     "`Create_Booking`",
+     "`Get_Customer_Details`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "`Generate_Personalized_Schedule` has the target `generatePromptResponse://`, which marks a prompt template. The others use `flow://` targets."
+   },
+   {
+    "question": "Which are correct statements about the two instructions added to the `Customer Experience Support` subagent? (Select all that apply.)",
+    "options": [
+     "Questions about an experience's Name, Description, Activity Level, Type or Price call `Get_Experience_Details`",
+     "Recommendation requests use `Generate_Personalized_Schedule` with the contact from `Get_Customer_Details`",
+     "All requests are escalated to a human",
+     "They act as guardrails by naming which action to use"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The added instructions map request types to specific actions, which guides the agent. Escalation is a separate subagent and is not part of these instructions."
+   },
+   {
+    "question": "What is the correct order to publish the subagent changes?",
+    "options": [
+     "Accept All, Save, Commit Version, Activate",
+     "Activate, Save, Commit Version",
+     "Commit Version, Accept All, Save",
+     "Save, Preview, Delete"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You accept the assistant's changes, save, commit the version (confirming), then activate (confirming)."
+   },
+   {
+    "question": "What is the difference between Live Test Mode and Simulate Mode?",
+    "options": [
+     "Live Test Mode works with live data. Simulate Mode does not affect live data.",
+     "They are identical",
+     "Simulate Mode changes live data",
+     "Live Test Mode needs no agent"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Simulate Mode is used in the unit so that testing, such as booking, does not affect live data."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

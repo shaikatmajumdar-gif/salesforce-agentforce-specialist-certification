@@ -1,0 +1,242 @@
+{
+ "guide": {
+  "overview": "This unit introduces Meeting Concierge, an Agentforce-powered Salesforce feature that supports the whole meeting lifecycle for client-facing professionals such as financial advisors. It explains the problems it solves (scattered prep, divided attention in meetings, inconsistent follow-up), the two groups of objects behind it (setup objects and run-time objects), and the Meeting Concierge home page where meeting workflows start.",
+  "key_learnings": [
+   {
+    "heading": "Modern Meeting Management",
+    "points": [
+     "Client-facing professionals, such as financial advisors, depend on meetings, but each good meeting needs tedious research and administrative work.",
+     "Before a meeting, people compile scattered information from multiple systems by hand, so the quality of preparation becomes inconsistent when meetings are frequent.",
+     "During a meeting, divided attention is the challenge: taking detailed notes while staying engaged with the client can cause nuanced concerns and decisions to be abbreviated or lost.",
+     "After a meeting, people turn raw notes into follow-up tasks, emails, and Salesforce record updates. Quality and timeliness often depend on individual habits rather than a consistent process.",
+     "Meeting Concierge eases these pressures by embedding Agentforce AI into the entire meeting lifecycle: pre-meeting preparation, in-meeting facilitation, and post-meeting follow-through."
+    ]
+   },
+   {
+    "heading": "Your Meeting Agent",
+    "points": [
+     "Meeting Concierge is an Agentforce-powered Salesforce feature that transforms the full meeting lifecycle, turning hours of manual work into minutes.",
+     "Before the meeting: you prepare with context assembled automatically from existing client financial and relationship data.",
+     "During the meeting: you capture structured meeting notes while staying fully present in the client discussion.",
+     "After the meeting: you follow through with AI-generated post-meeting summaries and complete next steps.",
+     "The result is a repeatable, AI-assisted workflow. Less time goes to administration and more to conversations that move relationships forward and grow revenue."
+    ]
+   },
+   {
+    "heading": "Key Objects: Setup Objects",
+    "points": [
+     "There are two groups of objects: setup objects and run-time objects.",
+     "Setup objects define each repeatable meeting type. Admins configure them in a low-code setup flow.",
+     "`Meeting Playbook Definition`: a reusable template for a meeting type, defining its stages, prompts, and actions.",
+     "`Meeting Playbook Definition Stage`: defines each pre-meeting, in-session, and post-meeting stage and connects it to prompts, actions, and action plan templates. There is one record per stage per meeting playbook definition.",
+     "`Meeting Playbook Definition Stage Capability`: defines the associated AI prompt templates and actions that power content generation and actions at each stage.",
+     "`Meeting Playbook Definition Permission Set`: connects a meeting playbook definition to the permission sets that can use it."
+    ]
+   },
+   {
+    "heading": "Key Objects: Run-Time Objects",
+    "points": [
+     "Run-time objects store the work your team does as they prepare for, conduct, and follow up on meetings. Your team uses them every time they work with Meeting Concierge.",
+     "`Meeting Playbook`: tracks each client or account meeting, using capabilities specified in a meeting playbook definition.",
+     "`Meeting Playbook Stage`: stores information about each stage of a meeting, such as associated action plans. There is one record per stage per meeting playbook.",
+     "`Meeting Playbook Stage Text`: stores the AI-generated and user-edited content for each stage.",
+     "`Meeting Playbook Stage Capability`: tracks which actions are running or have run.",
+     "`Meeting Playbook Stage Content Document`: relates a playbook stage to an uploaded document and stores that document's AI-generated summary."
+    ]
+   },
+   {
+    "heading": "Meeting Concierge Home",
+    "points": [
+     "The Meeting Concierge home page is where you start meeting workflows.",
+     "From it you can find past and upcoming meetings.",
+     "From it you can also open a meeting playbook to prepare, conduct, or follow up on a meeting.",
+     "For any individual meeting, you work through the entire lifecycle from a single meeting playbook record.",
+     "The next unit follows a financial advisor using Meeting Concierge for a client meeting, from preparation through follow-up."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Meeting Concierge",
+    "definition": "An Agentforce-powered Salesforce feature that supports the full meeting lifecycle: pre-meeting preparation, in-meeting facilitation, and post-meeting follow-through."
+   },
+   {
+    "term": "Setup objects",
+    "definition": "Objects that define each repeatable meeting type. Admins configure them in a low-code setup flow."
+   },
+   {
+    "term": "Run-time objects",
+    "definition": "Objects that store the work a team does as they prepare for, conduct, and follow up on meetings."
+   },
+   {
+    "term": "Meeting Playbook Definition",
+    "definition": "A reusable template for a meeting type, defining its stages, prompts, and actions."
+   },
+   {
+    "term": "Meeting Playbook Definition Stage",
+    "definition": "Defines a pre-meeting, in-session, or post-meeting stage and links it to prompts, actions, and action plan templates. One record per stage per definition."
+   },
+   {
+    "term": "Meeting Playbook Definition Stage Capability",
+    "definition": "Defines the AI prompt templates and actions that power content generation and actions at each stage."
+   },
+   {
+    "term": "Meeting Playbook Definition Permission Set",
+    "definition": "Connects a meeting playbook definition to the permission sets that can use it."
+   },
+   {
+    "term": "Meeting Playbook",
+    "definition": "A run-time record that tracks a client or account meeting using capabilities from a meeting playbook definition."
+   },
+   {
+    "term": "Meeting Playbook Stage",
+    "definition": "Stores information about a meeting stage, such as associated action plans. One record per stage per meeting playbook."
+   },
+   {
+    "term": "Meeting Playbook Stage Text",
+    "definition": "Stores the AI-generated and user-edited content for each stage."
+   },
+   {
+    "term": "Meeting Playbook Stage Capability",
+    "definition": "Tracks which actions are running or have run."
+   },
+   {
+    "term": "Meeting Playbook Stage Content Document",
+    "definition": "Relates a playbook stage to an uploaded document and stores that document's AI-generated summary."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain how Meeting Concierge uses Agentforce before, during, and after a meeting.",
+   "I can name the challenges of manual meeting prep, note-taking, and follow-up.",
+   "I can tell setup objects from run-time objects.",
+   "I can state the role of each of the four setup objects.",
+   "I can state the role of each of the five run-time objects.",
+   "I know that one meeting playbook record covers every stage of a meeting.",
+   "I can describe what you can do from the Meeting Concierge home page."
+  ],
+  "quiz": [
+   {
+    "question": "Which object is a reusable blueprint that defines the stages, prompts, and actions for a meeting type?",
+    "options": [
+     "Meeting Playbook Stage",
+     "Meeting Playbook Definition",
+     "Meeting Playbook Stage Text",
+     "Meeting Playbook"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Meeting Playbook Definition is the reusable template for a meeting type. Meeting Playbook is the run-time record for a specific meeting. Meeting Playbook Stage and Stage Text are run-time objects that store stage information and content."
+   },
+   {
+    "question": "Where does a user complete their preparation, facilitation, and follow-up work?",
+    "options": [
+     "In separate apps for each stage of the meeting",
+     "In a meeting playbook definition record",
+     "Within a single meeting playbook that contains every stage",
+     "In an Agentforce chat window"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "For each meeting, users work through the whole lifecycle from a single meeting playbook record. The definition is an admin setup template, and the stages are not split across separate apps."
+   },
+   {
+    "question": "Which object stores the AI-generated and user-edited content for each stage?",
+    "options": [
+     "Meeting Playbook Stage Text",
+     "Meeting Playbook Definition Stage Capability",
+     "Meeting Playbook Stage Capability",
+     "Meeting Playbook Definition Permission Set"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Meeting Playbook Stage Text holds the AI-generated and user-edited content. The capability objects define or track actions, and the permission set object controls access."
+   },
+   {
+    "question": "Which of the following are setup objects? Select all that apply.",
+    "options": [
+     "Meeting Playbook Definition Stage",
+     "Meeting Playbook Stage Content Document",
+     "Meeting Playbook Definition Permission Set",
+     "Meeting Playbook Stage Capability"
+    ],
+    "correct": [
+     0,
+     2
+    ],
+    "explanation": "Setup objects have 'Definition' in their names. Meeting Playbook Stage Content Document and Meeting Playbook Stage Capability are run-time objects."
+   },
+   {
+    "question": "What does the Meeting Playbook Definition Permission Set object do?",
+    "options": [
+     "Stores AI summaries of uploaded documents",
+     "Connects a meeting playbook definition to the permission sets that can use it",
+     "Tracks which actions are running",
+     "Defines the AI prompt templates for each stage"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "It links a playbook definition to the permission sets allowed to use it. Document summaries belong to Stage Content Document, running actions to Stage Capability, and prompt templates to Definition Stage Capability."
+   },
+   {
+    "question": "Which object relates a playbook stage to an uploaded document and stores that document's AI-generated summary?",
+    "options": [
+     "Meeting Playbook Stage Text",
+     "Meeting Playbook Stage Content Document",
+     "Meeting Playbook Definition Stage",
+     "Meeting Playbook"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Meeting Playbook Stage Content Document connects a stage to an uploaded document and stores its AI-generated summary."
+   },
+   {
+    "question": "Which three parts of the meeting lifecycle does Meeting Concierge support?",
+    "options": [
+     "Pre-meeting preparation, in-meeting facilitation, post-meeting follow-through",
+     "Lead capture, opportunity management, contract renewal",
+     "Scheduling, billing, reporting",
+     "Onboarding, training, certification"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Meeting Concierge embeds Agentforce AI into the entire meeting lifecycle: before, during, and after the meeting."
+   },
+   {
+    "question": "What can you do from the Meeting Concierge home page? Select all that apply.",
+    "options": [
+     "Find past and upcoming meetings",
+     "Open a meeting playbook to prepare, conduct, or follow up on a meeting",
+     "Edit the Apex code for meeting prompts",
+     "Configure the low-code setup flow for permission sets"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Home is where you find meetings and open a meeting playbook. Configuring meeting types is done by admins in the low-code setup flow using setup objects."
+   },
+   {
+    "question": "How many records exist for the Meeting Playbook Stage object?",
+    "options": [
+     "One per meeting playbook definition",
+     "One per stage per meeting playbook",
+     "One per user",
+     "One per uploaded document"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Meeting Playbook Stage has one record per stage per meeting playbook. The setup counterpart, Meeting Playbook Definition Stage, has one record per stage per definition."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

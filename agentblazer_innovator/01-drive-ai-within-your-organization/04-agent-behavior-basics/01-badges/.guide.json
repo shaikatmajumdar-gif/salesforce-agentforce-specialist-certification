@@ -1,0 +1,202 @@
+{
+ "guide": {
+  "overview": "The text captured for this unit is the Cookie Consent Manager from the Trailhead page. It isn't the badge's lesson on agent behavior and conversation design. This guide covers only what the captured text says: the three cookie categories (required, functional and advertising), what each one does, and which ones you can control. The captured text had no quiz questions, so every question below is new and drawn from that text. To revise the agent behavior and conversation design material itself, go back to the full unit on Trailhead.",
+  "key_learnings": [
+   {
+    "heading": "General information about the cookie categories",
+    "points": [
+     "The websites use three kinds of cookies: required, functional, and advertising.",
+     "You can choose whether functional and advertising cookies apply. Required cookies are not described as optional.",
+     "Clicking each cookie category shows more detail about it and lets you change the default settings.",
+     "A Privacy Statement link is provided for more information."
+    ]
+   },
+   {
+    "heading": "Required cookies",
+    "points": [
+     "Required cookies are necessary for basic website functionality.",
+     "Examples: session cookies needed to transmit the website, authentication cookies, and security cookies."
+    ]
+   },
+   {
+    "heading": "Functional cookies",
+    "points": [
+     "Functional cookies enhance functions, performance, and services on the website.",
+     "Examples: cookies used to analyze site traffic, cookies used for market research, and cookies used to display advertising that is not directed to a particular individual.",
+     "You can choose whether they apply."
+    ]
+   },
+   {
+    "heading": "Advertising cookies",
+    "points": [
+     "Advertising cookies track activity across websites to understand a viewer's interests and direct specific marketing to them.",
+     "Examples: cookies used for remarketing, and cookies used for interest-based advertising.",
+     "You can choose whether they apply."
+    ]
+   },
+   {
+    "heading": "How to tell the categories apart",
+    "points": [
+     "Required cookies keep the site working: sessions, authentication and security.",
+     "Functional cookies improve the site's performance and services. Their advertising example is not directed to a particular individual.",
+     "Advertising cookies follow activity across websites and are used to target marketing to a specific viewer's interests."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Required cookies",
+    "definition": "Cookies necessary for basic website functionality, such as session, authentication and security cookies."
+   },
+   {
+    "term": "Functional cookies",
+    "definition": "Cookies that enhance functions, performance and services on the website, such as those used to analyze site traffic, for market research, or to display advertising not directed to a particular individual."
+   },
+   {
+    "term": "Advertising cookies",
+    "definition": "Cookies that track activity across websites to understand a viewer's interests and direct specific marketing to them, such as remarketing or interest-based advertising cookies."
+   },
+   {
+    "term": "Remarketing",
+    "definition": "An example given for advertising cookies, in which activity tracked across websites is used to direct marketing."
+   },
+   {
+    "term": "Cookie Consent Manager",
+    "definition": "The panel where you read about each cookie category and change the default settings for functional and advertising cookies."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three cookie categories: required, functional, advertising.",
+   "State which categories you can choose to apply: functional and advertising.",
+   "Give examples of required cookies: session, authentication, security.",
+   "Give examples of functional cookies: site traffic analysis, market research, advertising not directed to a particular individual.",
+   "Give examples of advertising cookies: remarketing, interest-based advertising.",
+   "Remember that the captured text did not include the agent behavior and conversation design lesson, so review that on Trailhead."
+  ],
+  "quiz": [
+   {
+    "question": "How many kinds of cookies do the websites use, according to the Cookie Consent Manager?",
+    "options": [
+     "Two",
+     "Three",
+     "Four",
+     "Five"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The text says three kinds are used: required, functional, and advertising."
+   },
+   {
+    "question": "Which cookie categories can you choose whether to apply?",
+    "options": [
+     "Required and functional",
+     "Required and advertising",
+     "Functional and advertising",
+     "All three categories"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The text says you can choose whether functional and advertising cookies apply. Required cookies are necessary for basic functionality."
+   },
+   {
+    "question": "Which of these are examples of required cookies?",
+    "options": [
+     "Session cookies needed to transmit the website",
+     "Authentication cookies",
+     "Security cookies",
+     "Remarketing cookies"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Session, authentication and security cookies are the listed required examples. Remarketing cookies are an advertising example."
+   },
+   {
+    "question": "Which category enhances functions, performance, and services on the website?",
+    "options": [
+     "Required cookies",
+     "Functional cookies",
+     "Advertising cookies",
+     "None of them"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "That is the definition of functional cookies."
+   },
+   {
+    "question": "Cookies used to analyze site traffic belong to which category?",
+    "options": [
+     "Required",
+     "Functional",
+     "Advertising",
+     "Security"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Analyzing site traffic is a listed example of functional cookies."
+   },
+   {
+    "question": "What distinguishes advertising cookies from the other categories?",
+    "options": [
+     "They are needed for authentication",
+     "They track activity across websites to understand a viewer's interests and direct specific marketing",
+     "They only measure page performance",
+     "They can't be changed"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Advertising cookies track activity across websites and are used to direct specific marketing based on interests. Authentication is a required-cookie use. Performance is functional. The text says you can choose whether advertising cookies apply."
+   },
+   {
+    "question": "Which are examples of advertising cookies?",
+    "options": [
+     "Remarketing cookies",
+     "Interest-based advertising cookies",
+     "Market research cookies",
+     "Security cookies"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Remarketing and interest-based advertising are the listed advertising examples. Market research is functional, and security is required."
+   },
+   {
+    "question": "Functional cookies may be used to display advertising. Which kind?",
+    "options": [
+     "Advertising directed to a particular individual",
+     "Advertising that is not directed to a particular individual",
+     "Any advertising, including remarketing",
+     "No advertising at all"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The text lists cookies that display advertising not directed to a particular individual as functional. Individually directed, interest-based marketing falls under advertising cookies."
+   },
+   {
+    "question": "What happens when you click a cookie category in the Cookie Consent Manager?",
+    "options": [
+     "You find out more about the category and can change its default settings",
+     "The website closes",
+     "All cookies are deleted automatically",
+     "You are signed out"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The General Information text says clicking the categories lets you find out more and change the default settings."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,287 @@
+{
+ "guide": {
+  "overview": "This unit explains why your Salesforce data and metadata must be ready before AI-native tools (Agentforce Vibes, Cursor, Claude) connect to your org headlessly, meaning without the browser UI. Programmatic callers have no page layouts, tooltips or on-screen help, so they depend on schema metadata: object and field labels, descriptions, picklist values and relationships. The unit defines a data foundation as five capabilities: master data management, data quality, data integration and federation, governance, and data catalog. It covers the first of three pillars, Metadata and Context Grounding. The other two are Data 360 and Cross-Cloud MCPs. It then shows how agents read metadata with the Discover and Describe tools, gives a metadata audit checklist, and explains UI-independent error handling. It ends with a pre-go-live checklist and the security model: MCP transactions run as the authenticated user and respect FLS, CRUD and sharing.",
+  "key_learnings": [
+   {
+    "heading": "Why the data foundation matters for headless tools",
+    "points": [
+     "AI-native tools can explore your org, run routine tasks, automate workflows and troubleshoot without the browser UI. Connecting them takes minimal effort, but a strong foundation takes real work.",
+     "The work is familiar admin work: clean metadata, clear permissions and deliberate configuration. You don't need to be a developer.",
+     "In the browser, page layouts, field labels and tooltips explain things like a picklist value `STAT_3`. Programmatic callers have no visual layer, so they rely on available schema metadata (object descriptions, field labels, picklist values).",
+     "Without clear descriptions, labels and explicit picklist values, tools can't resolve field definitions or infer business context.",
+     "Headless capabilities make your business context (data, workflows, governance) available across supported surfaces while respecting your configured security and governance controls."
+    ]
+   },
+   {
+    "heading": "What is a data foundation?",
+    "points": [
+     "Without a governed foundation, an AI model pointed at raw database tables causes problems. Every user builds their own version of the same workflow, processes become inconsistent, the AI makes judgment calls your business rules should make, and governance disappears.",
+     "The right approach is to keep business logic inside the Salesforce domain, with data that is governed, unified and ready for agents.",
+     "Master data management (MDM) gives each entity one authoritative record. Data 360 does native identity resolution across customer profiles. The Informatica MCP Server extends mastering and deduplication beyond Salesforce.",
+     "Data quality means completeness, accuracy and freshness. The Informatica MCP Server delivers data quality, lineage and hygiene checks from IDMC.",
+     "Data integration and federation connect disparate systems. Data 360 uses zero-copy federation (querying data in place, without copying it into Salesforce) against data warehouses and hyperscalers such as AWS, Azure and Google Cloud. The MuleSoft MCP Server exposes existing enterprise APIs and integrations as MCP tools.",
+     "Governance defines who sees what. The platform enforces FLS, sharing rules and RBAC, and Data 360 adds automated tagging and dynamic masking. Governance never happens automatically. A service without configured governance has ungoverned access and can expose sensitive fields unredacted.",
+     "Data catalog is a structured index that lets callers discover and read business assets before acting. The Salesforce MCP server (built on MCP, an open standard for how AI tools communicate with external platforms) provides it through its Discover and Describe tools.",
+     "The three pillars of the data foundation are Metadata and Context Grounding, Data 360, and Cross-Cloud MCPs. This unit covers the first."
+    ]
+   },
+   {
+    "heading": "Metadata as the grounding layer and how agents read it",
+    "points": [
+     "Every object and field carries metadata: labels, descriptions, help text and relationship definitions. For example, Account has a label, a description and fields like Industry and Annual Revenue, each with its own label and description.",
+     "Through the Salesforce MCP Server, Salesforce surfaces the available schema metadata (labels, descriptions, data types, picklist values, relationships). Tools use it to find relevant objects and fields for summarizing records, finding related data and drafting responses.",
+     "Clear metadata improves interpretation, but it does not replace validation rules, automation, permissions and application logic.",
+     "Discover returns the list of objects in the org with their API names, labels and descriptions. It tells the agent what the org contains and which objects are relevant.",
+     "Describe returns the details of one object: each field's API name, label, data type, description, picklist values and relationships. The agent uses it to map a user request to the right fields.",
+     "Both tools return only the schema metadata available to the authenticated user, reflecting your labels, descriptions, fields, picklist values, relationships and access permissions. They don't expose every business rule implemented in validation rules, flows or Apex."
+    ]
+   },
+   {
+    "heading": "Metadata quality and the audit checklist",
+    "points": [
+     "Well-maintained metadata: the object description reads 'Tracks active service contracts for enterprise accounts, including renewal dates and SLA tiers', and the field label is Contract Renewal Date with a clear description. Neglected metadata: a blank description, so the agent sees only the API name, and a label like `CRD_Auto`.",
+     "If a description is blank, the server returns the developer API name and nothing else. A search for revenue may never connect to a field named `Opp_Rev_Adj_Q3` without a descriptive label.",
+     "Audit high-traffic objects first, then work outward. The checklist covers object labels (clear, business-friendly), object descriptions (detailed, on every custom object), field labels (meaningful, not developer shorthand), field descriptions (especially custom fields and picklists), help text (accurate and current, because stale help text misleads agents) and picklist values (explicit names, not abbreviations or legacy codes).",
+     "Example picklist fix: use 'Pending — Legacy Contract Review' instead of `PND_LGCY_2`.",
+     "With incomplete metadata an agent may infer the meaning, ask for clarification or fail. Unsupported inference can cause silent errors.",
+     "Reliable actions also depend on permissions, validation, automation, error handling and application logic."
+    ]
+   },
+   {
+    "heading": "UI-independent error handling",
+    "points": [
+     "In a browser, users read a red error banner and fix their input. Programmatic tools and agents need structured, deterministic error messages.",
+     "Custom Apex, flows and validation rules should return clear, explicit error strings, not generic system exceptions.",
+     "Errors should carry actionable detail so external agents can process them programmatically, recover gracefully and retry without failing the workflow."
+    ]
+   },
+   {
+    "heading": "Before you go live and security",
+    "points": [
+     "Before connecting your first external tool or agent, register your third-party agent with the Headless Toolkit App.",
+     "Integration user and permissions: review the permission sets and role hierarchy assigned to the integration user, and apply FLS to mask or hide sensitive fields for every profile connected to programmatic tools.",
+     "Metadata: audit object labels and descriptions on high-traffic custom objects, review field labels, descriptions and help text, and replace abbreviations and legacy codes in picklist values.",
+     "Error handling: confirm that Apex, flows and validation rules return explicit error strings.",
+     "A programmatic tool gets no shortcut around the security model. It inherits the same FLS, object permissions and sharing rules as every user.",
+     "Every MCP Server transaction runs as the authenticated user, scoped through an External Client App with the `mcp_api` scope. CRUD, FLS, sharing rules, profile permissions and permission sets all apply, and all actions are logged and attributed to that user in the audit trail.",
+     "The next unit covers how Data 360 and cross-cloud MCPs extend the foundation."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data foundation",
+    "definition": "A governed, unified base of data and metadata, built from five capabilities, that lets agents and tools act reliably and safely."
+   },
+   {
+    "term": "Headless functionality",
+    "definition": "Using Salesforce data, workflows and governance through tools and agents outside the browser UI."
+   },
+   {
+    "term": "Master data management (MDM)",
+    "definition": "Assigning one authoritative record to each entity. Data 360 identity resolution and the Informatica MCP Server support it."
+   },
+   {
+    "term": "Identity resolution",
+    "definition": "Matching records across systems to a single authoritative profile, handled natively by Data 360."
+   },
+   {
+    "term": "Zero-copy federation",
+    "definition": "Querying data in place, for example in warehouses or hyperscalers, without copying it into Salesforce."
+   },
+   {
+    "term": "Hyperscalers",
+    "definition": "Large cloud platforms such as AWS, Azure and Google Cloud."
+   },
+   {
+    "term": "Model Context Protocol (MCP)",
+    "definition": "An open standard that defines how AI tools communicate with external platforms."
+   },
+   {
+    "term": "Salesforce MCP Server",
+    "definition": "The server through which tools connect to the org and read schema metadata. It exposes Discover and Describe."
+   },
+   {
+    "term": "Discover",
+    "definition": "Metadata tool that lists the objects in the org with their API names, labels and descriptions."
+   },
+   {
+    "term": "Describe",
+    "definition": "Metadata tool that returns a specific object's fields with API names, labels, data types, descriptions, picklist values and relationships."
+   },
+   {
+    "term": "Data catalog",
+    "definition": "A structured index that helps callers discover and read business assets before running actions."
+   },
+   {
+    "term": "Field-level security (FLS)",
+    "definition": "Controls which fields a profile or permission set can see or edit. It must be configured explicitly for integration users."
+   },
+   {
+    "term": "Headless Toolkit App",
+    "definition": "The app where you register a third-party agent before connecting it."
+   },
+   {
+    "term": "External Client App",
+    "definition": "The app construct that scopes MCP Server access using the `mcp_api` scope."
+   },
+   {
+    "term": "Integration user",
+    "definition": "The user whose permission sets and role hierarchy govern what a connected programmatic tool can access."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what happens when AI points at raw tables without a governed data foundation.",
+   "I can name the five capabilities of a data foundation and the tool or product tied to each.",
+   "I can name the three pillars and say which one this unit covers.",
+   "I can describe the difference between Discover and Describe.",
+   "I can explain why blank descriptions and labels like `CRD_Auto` hurt agents.",
+   "I can list the six metadata audit items.",
+   "I can explain why error handling must be UI-independent.",
+   "I know that I must register the agent in the Headless Toolkit App before connecting.",
+   "I can explain that MCP transactions run as the authenticated user via an External Client App with the `mcp_api` scope.",
+   "I know that metadata does not replace validation rules, automation or permissions, and that governance must be configured explicitly."
+  ],
+  "quiz": [
+   {
+    "question": "What happens when an AI model points directly at raw database tables without a governed data foundation?",
+    "options": [
+     "The model runs faster with fewer API calls.",
+     "The model automatically applies Salesforce sharing rules.",
+     "Processes become inconsistent and governance disappears.",
+     "FLS is enforced by default."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Without a governed foundation, every user builds their own version of a workflow, the AI makes judgment calls your business rules should make, and governance is lost. Sharing rules and FLS are not applied automatically in that case, and speed is not the issue."
+   },
+   {
+    "question": "What administrative step must you complete in Salesforce Setup before an external tool or agent can connect to the Salesforce Hosted MCP Server?",
+    "options": [
+     "Install a managed package from the AppExchange.",
+     "Complete steps to register an agent in the Headless Toolkit App.",
+     "Grant full System Administrator permissions to all external callers.",
+     "Convert all custom Apex code into REST web services manually."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You must register your third-party agent with the Headless Toolkit App before connecting it. Granting full admin rights would undermine governance, and the other two steps aren't required."
+   },
+   {
+    "question": "Which tool returns every field's API name, label, data type, description, picklist values and relationships for one specific object?",
+    "options": [
+     "Discover",
+     "Describe",
+     "Zero-copy federation",
+     "Identity resolution"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Describe returns the details of a specific object. Discover only lists the objects with their API names, labels and descriptions."
+   },
+   {
+    "question": "Which are among the five capabilities of a strong data foundation?",
+    "options": [
+     "Master data management",
+     "Governance",
+     "Data catalog",
+     "Page layout customization",
+     "Data quality"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "explanation": "The five capabilities are MDM, data quality, data integration and federation, governance and data catalog. Page layout customization is not one of them."
+   },
+   {
+    "question": "A field has the API name `Opp_Rev_Adj_Q3` and a blank description. What does the MCP metadata layer return for it?",
+    "options": [
+     "An AI-generated description",
+     "Only the developer API name",
+     "The help text from the page layout",
+     "The validation rules on the field"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The metadata layer only surfaces what the org contains. With no label or description, the caller gets just the API name, so it may not link the field to the concept of revenue."
+   },
+   {
+    "question": "Which picklist value is best for programmatic callers?",
+    "options": [
+     "`PND_LGCY_2`",
+     "`STAT_3`",
+     "Pending — Legacy Contract Review",
+     "P2"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Callers choose picklist values by their explicit names, so abbreviations and legacy codes should be replaced with clear, descriptive values."
+   },
+   {
+    "question": "Why should custom Apex, flows and validation rules return explicit error strings?",
+    "options": [
+     "Because programmatic tools can't read a red UI banner and need structured, actionable errors to recover and retry.",
+     "Because generic system exceptions are faster to process.",
+     "Because explicit errors replace the need for FLS.",
+     "Because MCP servers only work with Apex."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agents rely on structured, deterministic error messages. Explicit, actionable errors let them recover gracefully and retry, whereas generic exceptions cause failures."
+   },
+   {
+    "question": "How does an MCP Server transaction treat Salesforce security?",
+    "options": [
+     "It bypasses FLS to read all fields.",
+     "It runs as a system user with no audit trail.",
+     "It runs as the authenticated user, scoped through an External Client App with the `mcp_api` scope, and CRUD, FLS and sharing apply.",
+     "Only profile permissions apply, not permission sets."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Transactions run as the authenticated user. CRUD, FLS, sharing rules, profile permissions and permission sets all apply, and actions are logged against that user."
+   },
+   {
+    "question": "Which statement about governance in a headless setup is correct?",
+    "options": [
+     "It is applied automatically to any service that connects.",
+     "You must explicitly configure it, or a service may expose sensitive fields unredacted.",
+     "Only Data 360 can enforce governance.",
+     "Governance is not needed if metadata is clean."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Governance never happens automatically. A service without configured governance has ungoverned access. The platform enforces FLS, sharing and RBAC, and Data 360 adds tagging and masking. Clean metadata does not replace governance."
+   },
+   {
+    "question": "Which are valid items on the pre-launch metadata audit?",
+    "options": [
+     "Object descriptions on custom objects",
+     "Field labels that aren't developer shorthand",
+     "Accurate, up-to-date help text",
+     "Removing all picklist fields from the org"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The audit covers object labels and descriptions, field labels and descriptions, help text and picklist values. Stale help text actively misleads agents. You don't remove picklists. You give their values clear names."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

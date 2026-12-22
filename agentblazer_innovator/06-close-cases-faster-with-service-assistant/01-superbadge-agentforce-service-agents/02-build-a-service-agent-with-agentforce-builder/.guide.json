@@ -1,0 +1,210 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on superbadge challenge (about 25 minutes, +500 points). You use the new Agentforce Builder in Agentforce Studio to create a service agent named Luna. You start from the Agentforce Service Agent template, assign the existing user EinsteinServiceAgent User, write a description of Luna's role, delete six subagents you don't need, and then save, commit and activate the agent. Later units continue with this same agent, so it must be configured correctly before you move on. This is not a step-by-step challenge. You need to know what to configure and why.",
+  "key_learnings": [
+   {
+    "heading": "Goal of the challenge",
+    "points": [
+     "Create an agent named `Luna` in Agentforce Builder, which is in Agentforce Studio.",
+     "Luna's role is to help customers discover resort experiences and book sessions, particularly during the film festival.",
+     "Superbadges are not step-by-step. They test your skills on a realistic business problem in your own hands-on org.",
+     "You keep working with Luna in the following units, so the configuration must be right before you continue."
+    ]
+   },
+   {
+    "heading": "Creating the agent",
+    "points": [
+     "Start from the Agentforce Service Agent template. It comes with predefined subagents, which gets you started quickly.",
+     "Assign the existing user `EinsteinServiceAgent User` as the agent's user.",
+     "Set the agent description to summarize Luna's role. Any description is accepted. The sample is: This is Luna, an agent that helps customers discover resort experiences and book sessions seamlessly, particularly during the film festival."
+    ]
+   },
+   {
+    "heading": "Simplifying subagents",
+    "points": [
+     "Delete the subagents Luna does not need to keep it simple.",
+     "The six to delete are: Service Customer Verification, Case Management, Account Management, Reservation Management, Delivery Issues, and Order Inquiries.",
+     "Any subagents from the template that are not on this list stay in place."
+    ]
+   },
+   {
+    "heading": "Saving, committing and activating",
+    "points": [
+     "Luna must be saved, committed and active in Agentforce Studio before you check the challenge.",
+     "The checker may not detect the active agent right away, because metadata changes can take a short time to propagate in the org. Wait a moment and check again.",
+     "If the problem continues, deactivate Luna and then reactivate it in Agentforce Studio to refresh its status."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "The unit points to the Salesforce Help article Agentforce Service Agents Superbadge: Trailhead Help and Troubleshooting Guide."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Builder",
+    "definition": "The tool in Agentforce Studio used to create and configure agents, including their subagents."
+   },
+   {
+    "term": "Agentforce Studio",
+    "definition": "The workspace where you build, save, commit and activate agents."
+   },
+   {
+    "term": "Agentforce Service Agent template",
+    "definition": "A starting template for a service agent that includes predefined subagents."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A predefined area of the agent's capability, such as Case Management. You can delete the ones the agent doesn't need."
+   },
+   {
+    "term": "EinsteinServiceAgent User",
+    "definition": "The existing user assigned as the agent's user for Luna."
+   },
+   {
+    "term": "Luna",
+    "definition": "The agent built in this challenge. It helps customers discover resort experiences and book sessions, especially during the film festival."
+   },
+   {
+    "term": "Metadata propagation delay",
+    "definition": "A short delay before changes to the agent are detected by the challenge checker."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Create the agent named Luna in Agentforce Builder in Agentforce Studio.",
+   "Select the Agentforce Service Agent template.",
+   "Assign the existing user EinsteinServiceAgent User.",
+   "Write a description summarizing Luna's role (resort experiences and session booking during the film festival).",
+   "Delete the six listed subagents: Service Customer Verification, Case Management, Account Management, Reservation Management, Delivery Issues, Order Inquiries.",
+   "Save, commit and activate Luna before checking the challenge.",
+   "If the checker doesn't detect Luna, wait and retry, then deactivate and reactivate if needed."
+  ],
+  "quiz": [
+   {
+    "question": "Which template should you select to create Luna?",
+    "options": [
+     "Agentforce Service Agent",
+     "Agentforce Sales Agent",
+     "Blank agent with no template",
+     "Einstein Copilot template"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The challenge says to select the Agentforce Service Agent template, which includes predefined subagents."
+   },
+   {
+    "question": "Which user should be assigned as Luna's agent user?",
+    "options": [
+     "Your own admin user",
+     "EinsteinServiceAgent User",
+     "Automated Process user",
+     "Any new guest user"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The challenge says to assign the existing user EinsteinServiceAgent User. You don't create a new user."
+   },
+   {
+    "question": "Which of the following subagents should be deleted from Luna? (Select all that apply.)",
+    "options": [
+     "Case Management",
+     "Order Inquiries",
+     "Delivery Issues",
+     "Service Customer Verification"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four are on the delete list. The other two on the list are Account Management and Reservation Management."
+   },
+   {
+    "question": "How many subagents does the challenge tell you to delete?",
+    "options": [
+     "Three",
+     "Four",
+     "Six",
+     "Eight"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The list has six: Service Customer Verification, Case Management, Account Management, Reservation Management, Delivery Issues and Order Inquiries."
+   },
+   {
+    "question": "What state must Luna be in before you check the challenge?",
+    "options": [
+     "Saved only",
+     "Saved, committed and active",
+     "Deactivated",
+     "Draft with no description"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The note says Luna must be saved, committed and active in Agentforce Studio before you check the challenge."
+   },
+   {
+    "question": "The challenge checker doesn't detect the active agent right after activation. What should you do first?",
+    "options": [
+     "Delete Luna and recreate it",
+     "Wait a moment and try again, because metadata changes can take time to propagate",
+     "Create a new org",
+     "Assign a different user"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A brief delay is expected while metadata propagates. Only if the issue persists should you deactivate and reactivate Luna."
+   },
+   {
+    "question": "If the issue persists after waiting, what is the suggested fix?",
+    "options": [
+     "Temporarily deactivate and reactivate Luna in Agentforce Studio",
+     "Re-enable the template",
+     "Remove the agent description",
+     "Delete all subagents"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Deactivating and reactivating Luna refreshes the agent's status."
+   },
+   {
+    "question": "What must the agent description be?",
+    "options": [
+     "Exactly the sample text, or the check fails",
+     "Any description that summarizes Luna's role. The sample text is optional.",
+     "Left blank",
+     "The name of the user"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The challenge says you can enter any description you'd like, or use the sample, as long as it summarizes Luna's role."
+   },
+   {
+    "question": "Why is it important to configure Luna correctly in this unit?",
+    "options": [
+     "The agent is deleted after the challenge",
+     "You continue working with this agent in the following units",
+     "It is needed to pass the cookie consent",
+     "Only the first unit uses agents"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The challenge states that you'll continue working with Luna in the following units."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

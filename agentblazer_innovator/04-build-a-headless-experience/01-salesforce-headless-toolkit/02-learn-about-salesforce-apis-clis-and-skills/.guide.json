@@ -1,0 +1,273 @@
+{
+ "guide": {
+  "overview": "This unit explains why Salesforce takes an API-first approach to headless architecture and introduces three of the tools that come from it: APIs, Salesforce CLI, and Skills. It also covers when to use each tool, alongside MCP (Model Context Protocol). Together they make Salesforce accessible to humans, AI agents, and third-party tools without needing a browser or a fixed UI.",
+  "key_learnings": [
+   {
+    "heading": "An API-First Approach",
+    "points": [
+     "An API-first approach means Salesforce designs, builds, and exposes robust APIs for its features. Headless architecture is built on it.",
+     "Decoupled architecture: logic and data are isolated from the visual screen design, which gives users more flexibility.",
+     "System of execution: the CRM works as a backend engine for both human and agent interactions.",
+     "Agentic readiness: clean, deterministic endpoints let automated AI agents run tasks without a browser.",
+     "Developer flexibility: teams can build unique, composable front ends on the same underlying capabilities.",
+     "Specialized APIs cover data operations (REST, SOAP, Bulk), metadata (Metadata API), real-time events, and modern patterns (GraphQL, Named Queries). Choose the API type based on your integration pattern and data volume needs.",
+     "The Salesforce developer portal has references with code samples, rate limits, and versioning information.",
+     "Salesforce maintains official Postman collections with preconfigured auth and sample requests. They let you explore and test APIs without writing code.",
+     "APIs are also classified by product. For example, Connect REST API gives programmatic access to Salesforce Search, B2B Commerce, and Experience Cloud.",
+     "Salesforce is prioritizing a complete, usable API surface with every feature, error messages that are independent of the UI so agents can act on them, comprehensive reference documentation, and the ability to plug into any interface."
+    ]
+   },
+   {
+    "heading": "Salesforce Command-Line Interface",
+    "points": [
+     "Salesforce CLI is the primary command-line interface for working with Salesforce orgs from any terminal or IDE.",
+     "You can use it to create orgs, deploy and retrieve metadata, run Apex, query data, manage authentication, and script CI/CD workflows.",
+     "It is a robust, scriptable tool for developers, architects, and admins to access Salesforce without a browser.",
+     "It is based on oclif, an open-source framework for building command-line interfaces in Node.js.",
+     "You can access it from Agentforce Vibes, Claude, or Cursor.",
+     "The executable is `sf`. It comes bundled with the Salesforce CLI extension.",
+     "Install the latest CLI with `npm install --global @salesforce/cli`.",
+     "Check the version and commands with `sf --version`, `sf --help`, and `sf commands`.",
+     "List connected orgs with `sf org list`. List the metadata types enabled in an org with `sf org list metadata-types --api-version 57.0 --target-org my-dev-org`."
+    ]
+   },
+   {
+    "heading": "What Are Skills?",
+    "points": [
+     "Skills are specialized capabilities you invoke from an AI assistant such as Claude or Cursor. They are prebuilt workflows with domain expertise that extend what natural language queries can do.",
+     "They are invoked in a standard way, `/skill-name`. They are context aware, use specialized knowledge, and are composable.",
+     "Skills turn common multistep workflows into single commands. For example, `/code-review` finds changed files, analyzes them with security and quality guidance, evaluates test coverage, and generates a report with recommendations.",
+     "Skills can be distributed as individual files in a repository with authenticated access, or grouped together as plugins.",
+     "A skills directory must contain a `SKILL.md` file, which holds the skill name, description, and instructions for an agent. Everything else is optional.",
+     "Optional parts: reference files (supplementary documents), scripts (executable code that automates repetitive tasks, validates outputs, or processes data), and evals (systematic tests of whether an agent triggers, follows, and executes the skill).",
+     "Salesforce curates agent skills for development and implementation workflows in the sf-skills GitHub repository. They are auto-installed and auto-enabled with Agentforce Vibes.",
+     "You can install them in any AI interface, such as Claude or Cursor, with `npx skills add forcedotcom/sf-skills`.",
+     "The library covers Lightning apps, Apex, Flow, and Data 360. The skills are optimized for Agentforce Vibes but work with any AI interface.",
+     "Example: the `platform-sandbox-configure` skill lists sandbox inventory, reports the status of a sandbox, creates a sandbox, and refreshes a sandbox with the latest production data."
+    ]
+   },
+   {
+    "heading": "When to Use the Tools",
+    "points": [
+     "MCP is a universal, OAuth-based connector with a range of server types that all respect the standard security model. Use MCP servers to let an AI agent act on a Salesforce org securely.",
+     "APIs expose deterministic endpoints that let agents run tasks without a browser. Use them to integrate Salesforce with third-party systems programmatically.",
+     "Scriptable CLIs give developers, architects, and admins access from a terminal or any AI interface. Use them to automate development or deployment tasks through scripts.",
+     "Skills package domain expertise into composable, reusable commands. Use them to give AI agents repeatable workflows with consistent outputs.",
+     "Together, MCP, APIs, CLIs, and Skills make Salesforce an agent-ready platform that is not tied to a fixed UI."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "API-first approach",
+    "definition": "Salesforce designs, builds, and exposes robust APIs for its features. Headless architecture is built on this approach."
+   },
+   {
+    "term": "Headless architecture",
+    "definition": "An architecture that decouples the platform's logic and data from any fixed UI, so every layer is accessible to agents, models, and third-party tools."
+   },
+   {
+    "term": "Salesforce CLI",
+    "definition": "The primary command-line interface for interacting with Salesforce orgs from any terminal or IDE. Its executable is `sf`."
+   },
+   {
+    "term": "oclif",
+    "definition": "The open-source framework for building command-line interfaces in Node.js that Salesforce CLI is based on."
+   },
+   {
+    "term": "Skill",
+    "definition": "A prebuilt, composable, context-aware workflow with domain expertise, invoked from an AI assistant as `/skill-name`."
+   },
+   {
+    "term": "SKILL.md",
+    "definition": "The required file in a skills directory. It contains the skill name, description, and instructions for an agent."
+   },
+   {
+    "term": "Evals",
+    "definition": "Skill evaluations. These are systematic tests that measure whether an AI agent triggers, follows, and executes a skill's instructions or workflows."
+   },
+   {
+    "term": "MCP (Model Context Protocol)",
+    "definition": "A universal, OAuth-based connector with server types that respect the standard security model. It lets AI agents act on a Salesforce org securely."
+   },
+   {
+    "term": "Connect REST API",
+    "definition": "A product-classified API that gives programmatic access to Salesforce Search, B2B Commerce, and Experience Cloud."
+   },
+   {
+    "term": "sf-skills",
+    "definition": "The GitHub repository (`forcedotcom/sf-skills`) with Salesforce's curated agent skills."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Install Salesforce CLI",
+    "language": "bash",
+    "code": "npm install --global @salesforce/cli"
+   },
+   {
+    "title": "Check CLI version and commands",
+    "language": "bash",
+    "code": "sf --version\nsf --help\nsf commands"
+   },
+   {
+    "title": "List orgs and metadata types",
+    "language": "bash",
+    "code": "sf org list\nsf org list metadata-types --api-version 57.0 --target-org my-dev-org"
+   },
+   {
+    "title": "Install Salesforce agent skills",
+    "language": "bash",
+    "code": "npx skills add forcedotcom/sf-skills"
+   }
+  ],
+  "revision_checklist": [
+   "I can define an API-first approach and list its four principles.",
+   "I can name the API types: REST, SOAP, Bulk, Metadata, GraphQL, and Named Queries.",
+   "I know what Salesforce CLI does and that it is based on oclif.",
+   "I can recall `npm install --global @salesforce/cli`, `sf --version`, `sf org list`, and the metadata-types command.",
+   "I know a skill is invoked as `/skill-name` and that `SKILL.md` is the only required file.",
+   "I can name the optional skill parts: reference files, scripts, and evals.",
+   "I can install sf-skills with `npx skills add forcedotcom/sf-skills`.",
+   "I can match MCP, APIs, CLIs, and Skills to their best use cases."
+  ],
+  "quiz": [
+   {
+    "question": "What does an “API-first approach” mean at Salesforce?",
+    "options": [
+     "APIs are added only after the UI is fully built.",
+     "All features must be accessed through an API first.",
+     "APIs are reserved for internal Salesforce teams only.",
+     "Salesforce designs, builds, and exposes robust APIs for its features."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "API-first means Salesforce designs, builds, and exposes robust APIs for its features. APIs are not an afterthought added after the UI, and they are not limited to internal teams. The option about accessing features through an API first misstates the idea, because it is about how Salesforce builds features, not a rule for how users access them."
+   },
+   {
+    "question": "What are Skills in the context of an AI assistant like Claude or Cursor?",
+    "options": [
+     "Prebuilt, composable workflows with domain expertise",
+     "Manual step-by-step instructions the user types out each time",
+     "A type of Salesforce REST API endpoint",
+     "Browser extensions that replace the Salesforce UI"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Skills are prebuilt, composable workflows with domain expertise that you invoke as `/skill-name`. They remove the need to type out each step. They are not REST API endpoints or browser extensions."
+   },
+   {
+    "question": "Which file must every skills directory contain?",
+    "options": [
+     "`README.md`",
+     "`SKILL.md`",
+     "`evals.json`",
+     "`scripts.sh`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A skills directory must contain a `SKILL.md` file with the name, description, and instructions. Reference files, scripts, and evals are optional."
+   },
+   {
+    "question": "Which framework is Salesforce CLI based on?",
+    "options": [
+     "oclif",
+     "GraphQL",
+     "Postman",
+     "Flow"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Salesforce CLI is based on oclif, an open-source framework for building command-line interfaces in Node.js."
+   },
+   {
+    "question": "Which command installs Salesforce's curated agent skills in any AI interface such as Claude or Cursor?",
+    "options": [
+     "`npm install --global @salesforce/cli`",
+     "`sf commands`",
+     "`npx skills add forcedotcom/sf-skills`",
+     "`sf org list`"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "`npx skills add forcedotcom/sf-skills` installs the sf-skills collection. The `npm install` command installs the CLI itself. The `sf` commands list commands or orgs."
+   },
+   {
+    "question": "Which are core principles of an API-first approach? Select all that apply.",
+    "options": [
+     "Decoupled architecture",
+     "System of execution",
+     "Agentic readiness",
+     "Mandatory browser-only access"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The principles are decoupled architecture, system of execution, agentic readiness, and developer flexibility. Agents work without a browser, so browser-only access is not a principle."
+   },
+   {
+    "question": "A team wants to automate deployment tasks through scripts from a terminal. Which tool fits best?",
+    "options": [
+     "Salesforce CLI",
+     "Skills",
+     "Postman collections only",
+     "Connect REST API"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Scriptable CLIs automate development or deployment tasks through scripts. Skills give agents repeatable workflows. APIs integrate Salesforce with third-party systems."
+   },
+   {
+    "question": "Which command lists the Salesforce orgs you are connected to?",
+    "options": [
+     "`sf --version`",
+     "`sf org list`",
+     "`sf commands`",
+     "`sf --help`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "`sf org list` lists connected orgs. `sf --version` shows the version, and `sf --help` and `sf commands` show help and supported commands."
+   },
+   {
+    "question": "Which statements about Skills are true? Select all that apply.",
+    "options": [
+     "They are invoked in a standard way such as `/code-review`.",
+     "They can turn a multistep workflow into a single command.",
+     "They are distributed only as browser extensions.",
+     "They can be grouped together as plugins."
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Skills are invoked as `/skill-name`, collapse multistep workflows into single commands, and can be distributed as files in a repository or grouped as plugins. They are not distributed as browser extensions."
+   },
+   {
+    "question": "Which tool is described as a universal, OAuth-based connector that lets an AI agent act on a Salesforce org securely?",
+    "options": [
+     "MCP",
+     "oclif",
+     "Evals",
+     "Named Queries"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "MCP (Model Context Protocol) is the universal, OAuth-based connector with server types that respect the standard security model."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

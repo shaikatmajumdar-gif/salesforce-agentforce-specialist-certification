@@ -1,0 +1,235 @@
+{
+ "guide": {
+  "overview": "This unit introduces headless functionality for Sales. Sales reps work across Slack, Teams, email, mobile apps and conversational AI tools, while Salesforce sits in a separate browser tab and needs manual updates. Headless functionality decouples the platform (your org's data, business logic and governance) from the interface, so reps can use Salesforce intelligence where they already work. The unit explains the sales productivity problem, defines headless, covers the four pillars (Metadata, Model Context Protocol and API, Skills, Headless Experience Layer) and lists the surfaces where headless works. It takes about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "The sales productivity problem",
+    "points": [
+     "Example: Jordan Kim, an account executive at Ursa Major Solar, works in Slack, a notebook app and a spreadsheet before she logs in to Salesforce at 10:00 AM to manually update 12 opportunity records.",
+     "Modern reps work in Slack, Microsoft Teams, email, mobile apps and conversational AI tools, but Salesforce, the system of record, is in a separate browser tab.",
+     "Context switching and manual data entry can lead to outdated pipeline data, missed opportunities, and more time on admin work than selling.",
+     "Sales teams need Salesforce intelligence and data where they already work. They need AI agents that can read opportunity data, suggest next actions, build strategic plans and update records without making reps leave their flow."
+    ]
+   },
+   {
+    "heading": "What is headless?",
+    "points": [
+     "Headless functionality is the Salesforce ability to deliver your data and business logic to any surface without requiring the traditional Salesforce UI.",
+     "It decouples the platform (your org with its data and intelligence) from the interface (where you interact with the data).",
+     "Reps can use Salesforce in Slack, Claude, Teams, mobile apps or custom-built interfaces. The platform stays the same while the experience goes everywhere.",
+     "Business logic, data and governance stay centralized in Salesforce. Only how and where you access them changes.",
+     "Example: a rep uses Slackbot to launch a built-in skill that shows at-risk deals, reviews suggestions (powered by Sales Cloud and grounded in the org's metadata), and approves sharing them with a manager, all inside Slack. You don't rebuild Salesforce or duplicate business rules."
+    ]
+   },
+   {
+    "heading": "Pillar 1: Metadata",
+    "points": [
+     "Metadata is how Salesforce understands your sales process. It includes object schemas, field definitions, picklist values, validation rules, workflows, flows, custom configurations and the sales path.",
+     "When an agent connects to your org, metadata tells it what an opportunity looks like, which stages a deal moves through, what is required before a stage changes, and what happens when it does.",
+     "Example: before moving an opportunity from Proposal to Negotiation, the agent checks whether Negotiation is the next stage and whether a validation rule requires Amount and Close Date.",
+     "Metadata also carries logic you don't often see, such as a Negotiation stage deal rolling up into the Commit forecast category.",
+     "Agents rely on metadata instead of assuming a one-size-fits-all process."
+    ]
+   },
+   {
+    "heading": "Pillar 2: Model Context Protocol (MCP) and API",
+    "points": [
+     "MCP and the Salesforce API are the secure bridges that let agents and external applications access Salesforce data.",
+     "MCP provides more than 60 tools that let AI agents query records, update fields, retrieve reports and execute actions, while respecting the org's permissions and sharing rules.",
+     "Example: an agent in Slack runs a SOQL query to pull the rep's open opportunities. An approved stage change goes through the REST API record endpoint, the same API a Lightning page uses."
+    ]
+   },
+   {
+    "heading": "Pillar 3: Skills",
+    "points": [
+     "Skills are prebuilt, reusable prompt templates that make AI agent capabilities discoverable and executable with a single click.",
+     "They work as shortcuts for common sales actions. For example, you call a skill titled View Top Opportunities instead of typing 'Show me my top 10 deals'.",
+     "Salesforce provides prebuilt skills that turn abstract AI capabilities into concrete workflows across sales use cases."
+    ]
+   },
+   {
+    "heading": "Pillar 4: Headless Experience Layer (HXL)",
+    "points": [
+     "HXL is the rendering engine that displays Salesforce data and workflows in any interface. It is the visual layer and adapts to wherever you are.",
+     "One widget renders natively across surfaces. The same 'review pipeline suggestions' widget appears in Slackbot, Claude, ChatGPT and Agentforce without rebuilding the logic."
+    ]
+   },
+   {
+    "heading": "Where headless works",
+    "points": [
+     "Development environments: developers and admins build and automate with conversational AI in tools such as Claude Code, Cursor and IDE extensions.",
+     "Team collaboration: reps pull AI suggestions and act on opportunities in Slack and Microsoft Teams.",
+     "Conversational AI: reps retrieve data and run workflows through natural language in tools such as ChatGPT and Gemini.",
+     "Mobile apps: field reps access pipeline intelligence and update records on the go.",
+     "Custom applications: companies build bespoke interfaces for specialized workflows.",
+     "The next unit focuses on Slack and a day in the life of a rep using agentic workflows."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Headless functionality",
+    "definition": "The Salesforce ability to deliver data and business logic to any surface without requiring the traditional Salesforce UI, by decoupling the platform from the interface."
+   },
+   {
+    "term": "Metadata",
+    "definition": "The description of your sales process (object schemas, fields, picklists, validation rules, flows, sales path and more) that lets agents understand how your org works."
+   },
+   {
+    "term": "Model Context Protocol (MCP)",
+    "definition": "A secure bridge, with more than 60 tools, that lets AI agents query records, update fields, retrieve reports and execute actions while respecting permissions and sharing rules."
+   },
+   {
+    "term": "Skills",
+    "definition": "Prebuilt, reusable prompt templates that make agent capabilities discoverable and executable with one click, such as View Top Opportunities."
+   },
+   {
+    "term": "Headless Experience Layer (HXL)",
+    "definition": "The rendering engine that displays Salesforce data and workflows natively in any interface, so one widget works across Slackbot, Claude, ChatGPT and Agentforce."
+   },
+   {
+    "term": "System of record",
+    "definition": "Salesforce, where the authoritative sales data lives."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Pipeline query an agent might run",
+    "language": "soql",
+    "code": "SELECT Name, Amount, StageName, CloseDate FROM Opportunity WHERE OwnerID = :me AND IsClosed = false"
+   }
+  ],
+  "revision_checklist": [
+   "I can explain how context switching and manual updates hurt sales productivity.",
+   "I can define headless as decoupling the platform from the interface.",
+   "I can name the four pillars: Metadata, MCP and API, Skills, Headless Experience Layer.",
+   "I can say what each pillar does, using an example.",
+   "I know MCP provides more than 60 tools and respects permissions and sharing rules.",
+   "I can list the surfaces where headless works: development environments, team collaboration, conversational AI, mobile apps and custom applications."
+  ],
+  "quiz": [
+   {
+    "question": "How does headless experience specifically address the sales productivity challenge of context switching?",
+    "options": [
+     "It duplicates business logic into every third-party application.",
+     "It requires reps to verify all external updates within the core Salesforce Ul.",
+     "It brings Salesforce data and Al intelligence directly into tools like Slack and Teams.",
+     "It limits sales reps to use only mobile applications for record updates."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Headless delivers Salesforce data and intelligence to the tools reps already use, such as Slack and Teams. Logic stays centralized rather than duplicated, reps aren't forced back into the Salesforce UI, and mobile is only one of many surfaces."
+   },
+   {
+    "question": "Which headless pillar ensures an AI agent understands specific sales processes, such as the required order of opportunity stages?",
+    "options": [
+     "Skills",
+     "Model Context Protocol",
+     "Headless Experience Layer",
+     "Metadata"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Metadata describes your sales process, including stages, validation rules and the sales path. Skills are prompt templates, MCP is the access bridge, and HXL renders the interface."
+   },
+   {
+    "question": "What does headless mean in the context of Salesforce?",
+    "options": [
+     "Removing all data from Salesforce",
+     "Decoupling the platform (data and logic) from the interface",
+     "Running Salesforce without any security",
+     "Replacing the org with a third-party CRM"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Headless decouples the platform from the interface. Data, logic and governance stay in Salesforce and only the place of access changes."
+   },
+   {
+    "question": "Which pillar is a rendering engine that lets the same widget appear in Slackbot, Claude, ChatGPT and Agentforce?",
+    "options": [
+     "Headless Experience Layer",
+     "Metadata",
+     "Skills",
+     "Salesforce API"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "HXL is the visual layer that renders Salesforce data and workflows natively across surfaces without rebuilding logic."
+   },
+   {
+    "question": "What are Skills?",
+    "options": [
+     "Certifications for sales reps",
+     "Prebuilt, reusable prompt templates that run common actions with one click",
+     "Validation rules on opportunities",
+     "Custom object schemas"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Skills are prebuilt, reusable prompt templates, such as View Top Opportunities, that make agent capabilities discoverable and executable with a single click."
+   },
+   {
+    "question": "Which statements about MCP and the Salesforce API are true?",
+    "options": [
+     "MCP provides more than 60 tools for agents to query and update records",
+     "Agents bypass org permissions and sharing rules",
+     "They are secure bridges for agents and external applications to access Salesforce data",
+     "They are only used for visual rendering"
+    ],
+    "correct": [
+     0,
+     2
+    ],
+    "explanation": "MCP offers more than 60 tools and acts with the API as a secure bridge. It respects permissions and sharing rules, and rendering is the job of HXL."
+   },
+   {
+    "question": "Before an agent moves an opportunity from Proposal to Negotiation, what does it use metadata to check?",
+    "options": [
+     "Whether Negotiation is the next valid stage and whether validation rules block the change",
+     "The rep's calendar availability",
+     "Which Slack channel to use",
+     "The color theme of the Lightning page"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Metadata includes stage definitions and validation rules, so the agent can confirm the move is valid, for example that Amount and Close Date are filled in."
+   },
+   {
+    "question": "Which are surfaces where headless Salesforce intelligence can be accessed?",
+    "options": [
+     "Slack and Microsoft Teams",
+     "ChatGPT and Gemini",
+     "Mobile apps and custom applications",
+     "Only the Salesforce browser UI"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Headless works across collaboration tools, conversational AI, mobile apps, development environments and custom apps, so it is not limited to the Salesforce browser UI."
+   },
+   {
+    "question": "What stays centralized in Salesforce when you use a headless experience?",
+    "options": [
+     "Business logic, data and governance",
+     "Only the user interface",
+     "Nothing; everything is copied to each tool",
+     "Only mobile configuration"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The platform keeps your data, business logic and governance. Only the interface and where you access it change."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

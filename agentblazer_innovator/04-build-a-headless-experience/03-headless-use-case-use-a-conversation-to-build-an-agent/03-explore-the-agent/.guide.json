@@ -1,0 +1,223 @@
+{
+ "guide": {
+  "overview": "This unit walks you through checking and testing the Agentforce agent that a coding agent built for you from natural-language prompts in a Headless 360 Playground. You open Agentforce Studio, find the deployed agent (`bookings_help_agent`, or a similarly named one), review its subagents and actions, and then use Preview in the Builder to run a restaurant booking conversation as a guest. The unit ends with ideas for taking the work further with prompt engineering. It takes about 10 minutes and is part of a beta experience, so what you see may vary.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and setup",
+    "points": [
+     "Navigate Agentforce Studio to review deployed agents and their underlying subagents.",
+     "Preview the new agent and its subagents.",
+     "This badge needs a new custom Headless 360 Playground. Time is limited. If the org expires before you finish all units, you lose your work and must start over.",
+     "The badge is a beta version of the Trailhead headless builder experience, so your experience may vary. Complete it in English.",
+     "If Agentforce Studio shows an error message, select Take me there. You can ignore content security policy error messages when you test the agent."
+    ]
+   },
+   {
+    "heading": "Check the new agent",
+    "points": [
+     "Select Launch to open your environment in a new tab.",
+     "Open the App Launcher, then search for and select Agentforce Studio.",
+     "Select `bookings_help_agent`. Your agent's name may differ slightly but should be similar.",
+     "Select Subagents to review the subagents the coding agent added, including Finalize Reservation and Get Reservation Time Slots.",
+     "Expand the Guest Complaints subagent to see its Create Case action.",
+     "The `reservation_management` subagent gets reservations for the contact and displays the details. It can also create a reservation."
+    ]
+   },
+   {
+    "heading": "Preview the new agent",
+    "points": [
+     "In the Builder, select Preview.",
+     "In the chat box labeled Describe your task or ask a question, enter: What times do you have for the fine dining restaurant tomorrow? You may need to ask more than once.",
+     "The agent returns available times. Then enter: Will you book the latest one for me?",
+     "The agent asks for a name, email, or phone number. Enter: My name is Sofia Rodriguez. My email is sofia@example.com.",
+     "The agent might ask for the number of guests. Enter 2.",
+     "The agent shows the final details and asks you to confirm. Enter Yes."
+    ]
+   },
+   {
+    "heading": "Level up",
+    "points": [
+     "The same prompts used to build this agent work for other agents. Modify them for the type of agent you want.",
+     "You can also add to existing agents with the same prompt tools.",
+     "Suggested resources: Salesforce Prompt Engineering: Your Fast Crash Course, Salesforce What Is Prompt Engineering?, Trailhead Prompt Engineering Techniques, and Trailhead Prompt Fundamentals."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Studio",
+    "definition": "The area, opened from the App Launcher, where you review deployed agents and their subagents."
+   },
+   {
+    "term": "`bookings_help_agent`",
+    "definition": "The agent built for you in this badge. Your agent's name may be slightly different."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A part of an agent that handles a specific job, such as Finalize Reservation, Get Reservation Time Slots, Guest Complaints, or `reservation_management`."
+   },
+   {
+    "term": "Create Case action",
+    "definition": "An action in the Guest Complaints subagent."
+   },
+   {
+    "term": "Preview",
+    "definition": "A Builder feature for chatting with the agent to test how it behaves."
+   },
+   {
+    "term": "Headless 360 Playground",
+    "definition": "A time-limited custom org used for this beta badge. It expires if you don't finish."
+   },
+   {
+    "term": "Prompt engineering",
+    "definition": "Writing and refining prompts to build or extend agents, as covered in the Level Up resources."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Launch the playground and open Agentforce Studio from the App Launcher.",
+   "Select `bookings_help_agent` and review its subagents.",
+   "Name the subagents Finalize Reservation, Get Reservation Time Slots and Guest Complaints, and the Create Case action.",
+   "Explain what `reservation_management` does.",
+   "Run the Preview conversation: ask for times, book the latest, give name and email, answer 2 guests, confirm Yes.",
+   "Remember to use English, to ignore content security policy errors, and to finish before the playground expires.",
+   "Know that the same prompts can build or extend other agents."
+  ],
+  "quiz": [
+   {
+    "question": "Where do you go in the launched environment to review the deployed agent?",
+    "options": [
+     "Setup > Flows",
+     "App Launcher > Agentforce Studio",
+     "Developer Console",
+     "Service Console > Cases"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You open the App Launcher, search for Agentforce Studio, and select it. The other locations are not the steps given in this unit."
+   },
+   {
+    "question": "Which agent do you select in Agentforce Studio?",
+    "options": [
+     "`bookings_help_agent` (or a similarly named one)",
+     "`case_router_agent`",
+     "`guest_survey_bot`",
+     "Einstein Copilot"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit tells you to select `bookings_help_agent`, noting that your agent's name may differ slightly."
+   },
+   {
+    "question": "Which subagents does the unit say the coding agent added?",
+    "options": [
+     "Finalize Reservation",
+     "Get Reservation Time Slots",
+     "Guest Complaints",
+     "Delete Account"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Finalize Reservation, Get Reservation Time Slots and Guest Complaints are named in the unit. Delete Account is not."
+   },
+   {
+    "question": "Which action appears when you expand the Guest Complaints subagent?",
+    "options": [
+     "Create Case",
+     "Create Reservation",
+     "Send Survey",
+     "Get Contact"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Expanding Guest Complaints shows the Create Case action."
+   },
+   {
+    "question": "What does the `reservation_management` subagent do?",
+    "options": [
+     "Gets reservations for the contact and displays details, and can create a reservation",
+     "Only handles complaints",
+     "Deploys the agent to production",
+     "Deletes old reservations"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "It retrieves and shows the contact's reservations, and it can also create one."
+   },
+   {
+    "question": "What is the first message you enter in Preview?",
+    "options": [
+     "What times do you have for the fine dining restaurant tomorrow?",
+     "Cancel my reservation",
+     "Create a case",
+     "Show me all contacts"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The test starts by asking for the fine dining restaurant's available times for tomorrow."
+   },
+   {
+    "question": "What does the agent ask for after you request to book the latest time?",
+    "options": [
+     "A name, email, or phone number",
+     "A credit card number",
+     "A Salesforce admin password",
+     "A case number"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The agent needs to identify the guest, so it asks for a name, email, or phone number. It may then ask for the number of guests, and you answer 2."
+   },
+   {
+    "question": "How do you finish the booking in Preview?",
+    "options": [
+     "Enter Yes when the agent asks you to confirm the final info",
+     "Close the tab",
+     "Select Deploy again",
+     "Enter Cancel"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The agent summarizes the booking details and asks for confirmation. You enter Yes."
+   },
+   {
+    "question": "What should you do about content security policy error messages while testing?",
+    "options": [
+     "Ignore them",
+     "Reinstall the agent",
+     "Delete the playground",
+     "Switch language to French"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says you can ignore content security policy errors. If Agentforce Studio itself shows an error, select Take me there. You should also use English."
+   },
+   {
+    "question": "What happens if your Headless 360 Playground expires before you finish all units?",
+    "options": [
+     "You lose your work and must start over",
+     "Nothing, it renews automatically",
+     "You keep the work in production",
+     "You get extra points"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The playground is time-limited. If it expires before you complete the units, you lose access to your work and must start over."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

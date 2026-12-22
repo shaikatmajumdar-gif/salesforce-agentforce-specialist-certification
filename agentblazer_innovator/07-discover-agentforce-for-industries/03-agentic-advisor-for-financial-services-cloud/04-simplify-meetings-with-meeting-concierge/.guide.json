@@ -1,0 +1,244 @@
+{
+ "guide": {
+  "overview": "This unit introduces Meeting Concierge, an Agentforce-powered feature of the Agentic Advisor Experience suite for Financial Services Cloud. It helps wealth advisors plan, conduct, and follow up on client meetings, turning hours of manual work into minutes. You follow advisor Ryan through the three-stage meeting lifecycle (Pre Meeting, In Session, Post Meeting). You also see how Meeting Concierge connects to Run My Day and Enhanced Client Detail Pages. The unit takes about 10 minutes and doesn't go deep into setup. The separate Meeting Concierge badge covers setup.",
+  "key_learnings": [
+   {
+    "heading": "Why Meeting Concierge exists",
+    "points": [
+     "Advisors do their best work when interacting with clients, but meeting admin is a burden. Ryan's prep used to take at least an hour: pulling financial data, reviewing portfolio performance in a custodian portal, sorting old emails, and typing an agenda.",
+     "Meeting Concierge helps advisors plan, conduct, and follow up on meetings.",
+     "It builds on Run My Day (a prioritized list of work) and Enhanced Client Detail Pages (aggregated client and household information)."
+    ]
+   },
+   {
+    "heading": "Meeting Concierge basics",
+    "points": [
+     "It uses Agentforce to transform the meeting lifecycle, turning hours of manual work into minutes. It gives firms a repeatable, AI-assisted workflow for meeting prep, note taking, and follow-up.",
+     "Advisors open it through a dedicated homepage or by selecting a meeting on the Run My Day page.",
+     "Each meeting has its own meeting playbook record. With simple admin configuration, the system automatically creates it when a client meeting appears on the advisor's calendar (in Ryan's case, a flow created it), so no manual record creation is needed.",
+     "Meeting playbooks are generated from role- and task-specific meeting playbook definitions. Admins configure these definitions with prompts, action plans, and Agentforce actions for each meeting type.",
+     "Setup uses included templates and a low-code playbook builder. It guides admins through configuring meeting stages and assigning the definition to specific permission sets.",
+     "Each playbook has three stages (tabs): Pre Meeting, In Session, and Post Meeting."
+    ]
+   },
+   {
+    "heading": "Pre-Meeting preparation (Pre Meeting tab)",
+    "points": [
+     "Agentforce generates a Client Summary covering financial health, goals, portfolio performance, past interactions, and life events. It assembles the summary from Salesforce and Data 360 data in seconds.",
+     "Agentforce also generates a Meeting Preparation Brief with a suggested agenda.",
+     "To change the Client Summary or Brief, the advisor selects Edit and makes changes, or describes the changes to Agentforce, which revises the output.",
+     "The advisor works through preparation tasks defined by the admin in an Action Plan.",
+     "The advisor can upload relevant documents and choose for Agentforce to summarize them and add the new information to the pre-meeting summaries.",
+     "When ready, the advisor clicks Generate Meeting Discussion Guide. Agentforce creates a summary and agenda to follow during the meeting."
+    ]
+   },
+   {
+    "heading": "In-Meeting facilitation (In Session tab)",
+    "points": [
+     "The advisor uses the AI-generated Meeting Discussion Guide to stay focused on the agenda and critical client decisions. It can be edited before the meeting, manually or by asking Agentforce to revise it.",
+     "The advisor can capture audio with the client's consent, type notes into the meeting session, upload reference documents, and upload handwritten notes.",
+     "Written notes, audio summaries, and uploaded materials are captured in the meeting playbook.",
+     "Meeting Concierge does not store full audio recordings or transcripts. It retains only AI-generated summaries of audio discussions, so firms stay within compliance rules.",
+     "Selecting Generate Meeting Follow-Up moves to the Post Meeting tab and generates follow-up notes."
+    ]
+   },
+   {
+    "heading": "Post-Meeting follow-up (Post Meeting tab)",
+    "points": [
+     "Agentforce combines meeting notes with the client's Salesforce and Data 360 data to generate a structured follow-up summary covering topics discussed, decisions made, and next steps.",
+     "The advisor reviews, refines, and saves the Meeting Follow-Up Summary. It becomes part of Salesforce records only after the advisor accepts and saves it, so the advisor stays in control of the firm's single source of truth.",
+     "Post-meeting Agentforce actions include drafting a follow-up email, updating financial goals, creating follow-up tasks, updating household members, and creating referrals. Agentforce ranks the actions relevant to the meeting summary.",
+     "The advisor also works through a list of meeting follow-up tasks so nothing slips through the cracks.",
+     "Next unit: Intelligent Referral Management."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Meeting Concierge",
+    "definition": "An Agentforce-powered tool that helps advisors plan, conduct, and follow up on meetings through an AI-assisted workflow."
+   },
+   {
+    "term": "Meeting playbook",
+    "definition": "A record created for each meeting that organizes the advisor's work into Pre Meeting, In Session, and Post Meeting stages."
+   },
+   {
+    "term": "Meeting playbook definition",
+    "definition": "A role- and task-specific configuration, built by admins, with prompts, action plans, and Agentforce actions for a meeting type. Meeting playbooks are generated from it."
+   },
+   {
+    "term": "Client Summary",
+    "definition": "An AI-generated pre-meeting summary of the client's financial health, goals, portfolio performance, past interactions, and life events."
+   },
+   {
+    "term": "Meeting Preparation Brief",
+    "definition": "An Agentforce-generated brief with a suggested agenda, produced in the Pre Meeting stage."
+   },
+   {
+    "term": "Meeting Discussion Guide",
+    "definition": "An AI-generated summary and agenda used during the meeting on the In Session tab. It's created with Generate Meeting Discussion Guide."
+   },
+   {
+    "term": "Meeting Follow-Up Summary",
+    "definition": "A structured post-meeting summary of topics, decisions, and next steps. It becomes a Salesforce record only after the advisor saves it."
+   },
+   {
+    "term": "Action Plan",
+    "definition": "A set of tasks defined by the admin, such as meeting preparation tasks, that the advisor works through."
+   },
+   {
+    "term": "Data 360",
+    "definition": "The data source, along with Salesforce data, that Agentforce uses to generate summaries."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe Meeting Concierge and how it reduces advisors' admin burden.",
+   "I can name the three playbook stages: Pre Meeting, In Session, Post Meeting.",
+   "I know how a meeting playbook is created and who defines meeting playbook definitions.",
+   "I can list what the Client Summary covers and where its data comes from.",
+   "I know how to edit AI-generated summaries, briefs, and guides: Edit, or ask Agentforce.",
+   "I know what Generate Meeting Discussion Guide and Generate Meeting Follow-Up do.",
+   "I remember that audio recordings and transcripts aren't stored, only AI summaries.",
+   "I know the follow-up summary is saved to records only after the advisor accepts it.",
+   "I can list the post-meeting Agentforce actions.",
+   "I can explain how Meeting Concierge connects to Run My Day and Client Detail Pages."
+  ],
+  "quiz": [
+   {
+    "question": "How does Meeting Concierge reduce administrative burdens for wealth advisors?",
+    "options": [
+     "It cancels low-priority meetings automatically to free up an advisor’s schedule.",
+     "It replaces client meetings with AI-generated video summaries sent directly to clients.",
+     "It transforms meeting prep, notetaking, and follow-up from hours of manual work into minutes with AI-assisted workflows.",
+     "It pulls meeting notes from custodian portals and files them automatically in Salesforce."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Meeting Concierge uses Agentforce to create a repeatable AI-assisted workflow for prep, note taking, and follow-up, turning hours into minutes. It doesn't cancel meetings, replace client meetings, or pull notes from custodian portals."
+   },
+   {
+    "question": "How can a financial advisor change AI-generated summaries and briefs in Meeting Concierge?",
+    "options": [
+     "Submit a revision request to the compliance team, who reviews and approves AI-generated content before it’s saved.",
+     "Select Edit and then type changes directly, or describe the desired changes to Agentforce, which revises the output.",
+     "Delete the AI-generated summary and manually retype the content in the meeting playbook.",
+     "Adjust the meeting playbook definition in Setup to regenerate the summary with updated parameters."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Advisors can select Edit and change content, or tell Agentforce what to change. They don't need compliance approval, retyping, or admin changes to the definition."
+   },
+   {
+    "question": "What are the three stages (tabs) of a meeting playbook?",
+    "options": [
+     "Plan, Execute, Review",
+     "Pre Meeting, In Session, Post Meeting",
+     "Prepare, Meet, Close",
+     "Client Summary, Discussion Guide, Follow-Up"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Each meeting playbook has Pre Meeting, In Session, and Post Meeting tabs. The other options are not the stage names; the last one lists generated outputs."
+   },
+   {
+    "question": "How is a meeting playbook record typically created for a client meeting?",
+    "options": [
+     "The advisor manually creates it for each meeting.",
+     "The system automatically creates it when a client meeting appears on the advisor’s calendar, with simple admin configuration.",
+     "The client creates it through a portal.",
+     "An admin creates it by hand after each meeting."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "With admin configuration, playbooks are created automatically (for Ryan, via a flow) when a client meeting event is created, so no manual record creation is needed."
+   },
+   {
+    "question": "Which does Meeting Concierge retain from audio captured during a meeting?",
+    "options": [
+     "Full audio recordings only",
+     "Full transcripts only",
+     "Both recordings and transcripts",
+     "Only AI-generated summaries of the audio discussions"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "It doesn't store full audio or transcripts. It keeps only AI-generated summaries, which helps firms stay within compliance rules."
+   },
+   {
+    "question": "When does the Meeting Follow-Up Summary become part of Salesforce records?",
+    "options": [
+     "Immediately when Agentforce generates it",
+     "Only after the advisor reviews, accepts, and saves it",
+     "After an admin approves it",
+     "At the end of each day automatically"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The advisor stays in control: the generated summary becomes a record only after they accept and save it."
+   },
+   {
+    "question": "Which are post-meeting Agentforce actions mentioned in this unit? (Select all that apply.)",
+    "options": [
+     "Drafting a follow-up email",
+     "Updating financial goals",
+     "Creating referrals",
+     "Cancelling the client’s account"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Post-meeting actions include drafting follow-up emails, updating financial goals, creating follow-up tasks, updating household members, and creating referrals. Cancelling accounts isn't one of them."
+   },
+   {
+    "question": "Who configures meeting playbook definitions, and what do they include?",
+    "options": [
+     "Advisors, who add client notes",
+     "Salesforce admins, who configure prompts, action plans, and Agentforce actions for each meeting type",
+     "Clients, who set the agenda",
+     "Compliance officers, who store audio transcripts"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Admins configure role- and task-specific meeting playbook definitions with prompts, action plans, and Agentforce actions, using templates and a low-code playbook builder."
+   },
+   {
+    "question": "Which button does the advisor click in the Pre Meeting stage when ready to meet the client?",
+    "options": [
+     "Generate Meeting Follow-Up",
+     "Generate Meeting Discussion Guide",
+     "Save Follow-Up Summary",
+     "Edit Client Summary"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Generate Meeting Discussion Guide creates the summary and agenda used during the meeting. Generate Meeting Follow-Up is used at the end of the meeting to move to Post Meeting."
+   },
+   {
+    "question": "Which data sources does Agentforce use to assemble the Client Summary?",
+    "options": [
+     "Salesforce and Data 360 data",
+     "Only emails from the advisor's inbox",
+     "Only custodian portal data",
+     "Only uploaded documents"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Client Summary is assembled from Salesforce and Data 360 data in seconds. Uploaded documents can be summarized and added, but they aren't the only source."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

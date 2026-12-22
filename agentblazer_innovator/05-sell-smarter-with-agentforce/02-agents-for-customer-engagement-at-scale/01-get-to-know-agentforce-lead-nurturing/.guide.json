@@ -1,0 +1,252 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce Lead Nurturing (the Engagement agent for sales). It explains how Agentforce engages leads, contacts, and person accounts across the customer lifecycle, describes the prebuilt building blocks (subagents, actions, instructions, prompts, prompt templates, Prompt Builder), outlines the six-step setup journey, and walks through the first step: turning on Agentforce for Sales using Salesforce Go in Setup. You complete the hands-on work in your own Agentforce Playground, which has a limited lifetime, so finish the badge before the org expires.",
+  "key_learnings": [
+   {
+    "heading": "Engage customers with Agentforce",
+    "points": [
+     "Agentforce is built on the trusted Salesforce AI platform and helps sales teams scale by engaging leads, contacts, and person accounts across every channel.",
+     "It can act as the first point of contact for inbound leads, conduct personalized outreach, answer customer questions, and book meetings on sellers' behalf.",
+     "Beyond new business, it supports the whole lifecycle: onboarding, renewals, and reengagement of stale opportunities.",
+     "While the agent works in the background, sellers focus on targeted accounts and relationships to close deals faster.",
+     "Sellers can track agent activity and effectiveness through the Control Center and the dedicated Agent Analytics dashboard."
+    ]
+   },
+   {
+    "heading": "Prebuilt features for engaging leads",
+    "points": [
+     "Agentforce comes with prebuilt, out-of-the-box subagents, instructions, actions, and prompt templates to engage leads.",
+     "Subagents group actions into functional jobs to be done, limiting the agent to relevant actions for the topic at hand.",
+     "Actions are the specific tasks a subagent's agent can complete. To customize an action, include natural language instructions that guide which actions to take or what clarifying questions to ask.",
+     "Instructions describe what an action does and when to use it in a conversation.",
+     "A prompt is a natural language query telling the large language model (LLM) what you want. It can be a question, statement, response, or detailed set of instructions.",
+     "A prompt template is a reusable prompt.",
+     "Prompt Builder is the tool to create and manage prompts that integrate generative AI into workflows, particularly within CRM."
+    ]
+   },
+   {
+    "heading": "Setup journey overview",
+    "points": [
+     "Salesforce Go is a step-by-step coach that shows what's happening, what to do next, and how, all in one place. It makes most steps quick, with a few clicks.",
+     "Step 1: Turn on Agentforce, the platform your agents run on. Required before you can build, customize, test, and launch agents.",
+     "Step 2: Enable the Engagement agent. It automates outreach, helps qualify prospects, and builds pipeline, and works with Einstein Activity Capture, Salesforce Inbox, and Data 360. Enabling it makes sure those features are turned on.",
+     "Step 3: Assign user access and permissions so the right people can create, edit, and manage the agent.",
+     "Step 4: Set up the agent user. The agent runs as a Salesforce user, giving it secure access to data and the ability to complete tasks regular users may not have permission to do.",
+     "Step 5: Configure a Data 360 data library so the agent has a trusted source of business information for accurate, personalized answers.",
+     "Step 6: Build, test, and activate the agent in Sales Agent Configuration, a guided process for customizing, testing, and launching AI agents."
+    ]
+   },
+   {
+    "heading": "Turning on Agentforce with Salesforce Go",
+    "points": [
+     "From the App Launcher select Salesforce Go to open its home page in Setup. If already in Setup, use Quick Find to search for Salesforce Go.",
+     "In the Search features textbox, enter and select Agentforce for Sales.",
+     "On the Agentforce for Sales page, click Turn On in the Turn On Agentforce card, then click Turn On again to confirm.",
+     "Salesforce then activates the features and configurations Agentforce needs behind the scenes, and you are ready to set up the Engagement agent.",
+     "This badge requires a new custom Agentforce Playground with limited time. If it expires before you finish, you lose your work and must start over."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce",
+    "definition": "Salesforce platform for AI agents that engage leads, contacts, and person accounts across channels and the customer lifecycle."
+   },
+   {
+    "term": "Engagement agent",
+    "definition": "The Agentforce sales agent that automates outreach, helps qualify prospects, and builds pipeline."
+   },
+   {
+    "term": "Salesforce Go",
+    "definition": "A step-by-step coaching experience in Setup that guides you through what to do next and how to do it."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A grouping of actions into a functional job to be done, limiting the agent to relevant actions for the topic."
+   },
+   {
+    "term": "Action",
+    "definition": "A specific task an agent can complete within a subagent; customized with natural language instructions."
+   },
+   {
+    "term": "Instructions",
+    "definition": "Natural language text describing what an action does and when to use it in a conversation."
+   },
+   {
+    "term": "Prompt",
+    "definition": "A natural language query telling the LLM what you want to do."
+   },
+   {
+    "term": "Prompt Template",
+    "definition": "A reusable prompt."
+   },
+   {
+    "term": "Prompt Builder",
+    "definition": "Tool for creating and managing prompts that integrate generative AI into workflows, particularly in CRM."
+   },
+   {
+    "term": "Agent user",
+    "definition": "The Salesforce user the agent runs as, giving it secure access to data and the ability to complete tasks."
+   },
+   {
+    "term": "Data 360 data library",
+    "definition": "A trusted source of business information that helps the agent give accurate, personalized responses."
+   },
+   {
+    "term": "Sales Agent Configuration",
+    "definition": "Guided process for building, testing, and activating the sales agent."
+   },
+   {
+    "term": "Control Center and Agent Analytics",
+    "definition": "Places where sellers track agent activity and effectiveness."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe how Agentforce engages leads, contacts, and person accounts across the lifecycle.",
+   "I can define subagents, actions, instructions, prompts, prompt templates, and Prompt Builder.",
+   "I can list the six setup steps in order.",
+   "I can explain why the agent runs as a Salesforce user.",
+   "I can explain the role of a Data 360 data library.",
+   "I can turn on Agentforce for Sales via Salesforce Go.",
+   "I know where sellers track agent performance: Control Center and Agent Analytics.",
+   "I remember the Agentforce Playground has limited time."
+  ],
+  "quiz": [
+   {
+    "question": "Which of the following can Agentforce do for a sales team?",
+    "options": [
+     "Act as first point of contact for inbound leads",
+     "Conduct personalized outreach",
+     "Book meetings on sellers' behalf",
+     "All of the above"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The unit lists all of these: first contact for inbound leads, personalized outreach, answering questions, and booking meetings."
+   },
+   {
+    "question": "What is the purpose of a subagent?",
+    "options": [
+     "To store customer data",
+     "To group actions into functional jobs to be done, limiting the agent to relevant actions",
+     "To replace the agent user",
+     "To track analytics"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Subagents group actions by job to be done so the agent uses only actions relevant to the topic at hand."
+   },
+   {
+    "question": "What is a prompt template?",
+    "options": [
+     "A reusable prompt",
+     "A one-time chat message",
+     "A permission set",
+     "A Data 360 object"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A prompt template is a reusable prompt; a prompt is the natural language query to the LLM."
+   },
+   {
+    "question": "Which tool creates and manages prompts that integrate generative AI into CRM workflows?",
+    "options": [
+     "Prompt Builder",
+     "Control Center",
+     "Salesforce Inbox",
+     "Agent Analytics"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Prompt Builder is the tool for creating and managing prompts. Control Center and Agent Analytics track agent activity."
+   },
+   {
+    "question": "Which is the first step in the setup journey?",
+    "options": [
+     "Configure a Data 360 data library",
+     "Turn on Agentforce",
+     "Activate the agent",
+     "Assign permissions"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Turning on Agentforce is first because it is required before you can build, customize, test, and launch agents."
+   },
+   {
+    "question": "Why does the agent run as a Salesforce agent user?",
+    "options": [
+     "To give it secure access to data and let it complete tasks regular users may not have permission to do",
+     "To avoid using Data 360",
+     "To replace Salesforce Go",
+     "To make it visible in the Control Center"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The agent user gives the agent secure access to data and the ability to perform tasks regular users may lack permission for."
+   },
+   {
+    "question": "Where do you build, test, and activate the agent?",
+    "options": [
+     "Prompt Builder",
+     "Sales Agent Configuration",
+     "Quick Find",
+     "Einstein Activity Capture"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sales Agent Configuration is the guided process for customizing, testing, and launching AI agents."
+   },
+   {
+    "question": "Which are the correct steps to turn on Agentforce in Salesforce Go? (Select all that apply.)",
+    "options": [
+     "Open Salesforce Go in Setup",
+     "Search for and select Agentforce for Sales",
+     "Click Turn On in the Turn On Agentforce card",
+     "Create an agent user first"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "You open Salesforce Go, search Agentforce for Sales, and click Turn On (then confirm). Creating the agent user is a later step."
+   },
+   {
+    "question": "What is the role of a Data 360 data library?",
+    "options": [
+     "Provides a trusted source of business information for accurate, personalized answers",
+     "Assigns permissions",
+     "Tracks agent analytics",
+     "Turns on Agentforce"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The data library grounds the agent in trusted business information."
+   },
+   {
+    "question": "Where can sellers track agent activity and effectiveness?",
+    "options": [
+     "Control Center and Agent Analytics dashboard",
+     "Prompt Builder",
+     "Quick Find",
+     "Data library"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit names Control Center and the dedicated Agent Analytics dashboard for tracking agent activity and effectiveness."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

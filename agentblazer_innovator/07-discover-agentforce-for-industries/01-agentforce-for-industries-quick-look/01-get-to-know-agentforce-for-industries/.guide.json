@@ -1,0 +1,237 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce for Industries. Agentforce is a suite of customizable autonomous AI agents powered by Customer 360, Data 360, and the Salesforce Platform. This unit explains how agents can be used in industry-specific Salesforce Clouds. It also covers the out-of-the-box capabilities Agentforce offers for an Industry Cloud: predefined roles, industry data models, and a library of domain-specific business processes that work as agent actions. It finishes with the basic building blocks of an agent (topics, actions, and instructions) and example use cases in Financial Services, Nonprofit, and Health & Life Sciences. Estimated time: about 10 minutes.",
+  "key_learnings": [
+   {
+    "heading": "What Agentforce is",
+    "points": [
+     "Agentforce is a suite of customizable autonomous agents powered by Customer 360, Data 360, and the Salesforce Platform. It aims to make deploying and getting value from trusted AI easier.",
+     "An agent is a digital assistant, securely grounded in your Salesforce data, that can learn, adapt, and perform tasks without constant human intervention.",
+     "Conversational AI agents integrate with Salesforce to simplify processes, offer personalized interactions, and ensure efficient issue resolution.",
+     "Agentforce is meant for every customer experience in every industry, such as retail, banking, and nonprofit. Salesforce offers more than a dozen industry solutions.",
+     "The unit recommends the trail Get Ready for Agentforce for the basics and for learning to build your own custom agent."
+    ]
+   },
+   {
+    "heading": "Business challenges Agentforce can address",
+    "points": [
+     "Employees spend too much time on low-value or repetitive tasks.",
+     "You have too many tasks and not enough people to do them.",
+     "You want seamless customer interactions, whether customers contact you or you reach out to them.",
+     "You want to build loyalty and trust among prospects and customers through personalized interactions.",
+     "You can build custom agents for specific business issues. One example is an agent that gives product recommendations grounded in your company's own product catalog."
+    ]
+   },
+   {
+    "heading": "Industry-specific customization and out-of-the-box capabilities",
+    "points": [
+     "An agent gathers information from your Salesforce data and other sources. It reasons accurately, takes autonomous actions, and hands work off to your employees when it falls outside the agent's guardrails.",
+     "The scope of actions can be customized from simple to complex to fit your business needs.",
+     "Salesforce Industries Clouds have roles already defined. This lets an agent solve domain-specific customer problems.",
+     "Industry data models give strong grounding context, which makes agents more accurate.",
+     "Industry customers have spent about 10 years building a rich library of domain-specific business processes. These can be used as Agentforce actions out of the box.",
+     "For some industry use cases, compliance features improve the Trust Layer. This gives more trust in regulated environments. For example, guardrails can make an agent that summarizes patient care follow privacy rules for personal health information."
+    ]
+   },
+   {
+    "heading": "Building blocks and planning a custom agent",
+    "points": [
+     "The basic building blocks of Agentforce are topics, actions, and instructions. Together they control when and how an agent functions.",
+     "Salesforce provides a variety of AI prompts, but you are encouraged to extend and customize agents for your specific needs.",
+     "Once comfortable, you can reference your custom business processes in Salesforce or a Salesforce Data 360 connection. Agents can then serve customers 24x7 and improve employee productivity.",
+     "One of the first design decisions is to clarify the agent's use case and business objectives."
+    ]
+   },
+   {
+    "heading": "Example industry use cases",
+    "points": [
+     "Financial Services, client meeting preparation: gathering and summarizing client data is labor-intensive. An agent automates aggregating and summarizing it, giving prep materials for productive, informed meetings.",
+     "Nonprofit, donor engagement: gift officers spend a lot of time on personalized proposals for high-net-worth donors. An agent gathers data from the Account, Donor Gift Summary, and Contact profile. It then drafts a proposal based on that data and the prompt inputs, which scales gift officer capacity.",
+     "Health & Life Sciences, patient data management: professionals need a complete, current view of medical history, medications, and test results. An agent gathers the full patient profile and summarizes it in natural language without tab navigation. It then stores the summary in a provider-accessible format."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce",
+    "definition": "A suite of customizable autonomous AI agents powered by Customer 360, Data 360, and the Salesforce Platform."
+   },
+   {
+    "term": "Agent",
+    "definition": "A digital assistant, securely grounded in your Salesforce data, that can learn, adapt, and perform tasks without constant human intervention."
+   },
+   {
+    "term": "Topics, actions, and instructions",
+    "definition": "The basic building blocks of Agentforce, used to customize when and how an agent functions."
+   },
+   {
+    "term": "Industry data model",
+    "definition": "Industry-specific data structures in Salesforce Industries Clouds that give grounding context and so make agents more accurate."
+   },
+   {
+    "term": "Defined roles",
+    "definition": "Roles already defined in Salesforce Industries Clouds that let an agent solve domain-specific customer problems."
+   },
+   {
+    "term": "Guardrails",
+    "definition": "Boundaries for an agent. Work outside them is handed off to employees, and they can encode rules such as privacy rules for personal health information."
+   },
+   {
+    "term": "Trust Layer",
+    "definition": "The trust framework for Agentforce. Compliance features for some industry use cases improve it for regulated environments."
+   },
+   {
+    "term": "Data 360",
+    "definition": "Part of what powers Agentforce. A Data 360 connection can be referenced by custom agents."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define Agentforce and an agent.",
+   "I can name what powers Agentforce: Customer 360, Data 360, and the Salesforce Platform.",
+   "I can list common business challenges Agentforce addresses.",
+   "I can explain why defined roles in Industries Clouds let agents solve domain-specific problems.",
+   "I can explain how industry data models and out-of-the-box business processes improve agents.",
+   "I can name the building blocks: topics, actions, and instructions.",
+   "I can describe guardrails and handoff to employees.",
+   "I can describe the Financial Services, Nonprofit, and Health & Life Sciences use cases.",
+   "I know the next step is the Get Ready for Agentforce trail."
+  ],
+  "quiz": [
+   {
+    "question": "What allows Agentforce to solve domain-specific customer problems?",
+    "options": [
+     "Agents build themselves",
+     "Certified integration partners",
+     "Mulesoft connectors",
+     "Defined roles in Industries Clouds"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Salesforce Industries Clouds have roles already defined, and this lets an agent solve domain-specific customer problems. Agents do not build themselves, and partners and MuleSoft connectors are not named as the reason."
+   },
+   {
+    "question": "What are the basic building blocks of Agentforce?",
+    "options": [
+     "Intelligent question generators",
+     "Topics, actions, and instructions",
+     "Trust Layer, Data 360, and Platform",
+     "Copilot and Prompt Builder"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agents are built from topics, actions, and instructions. Trust Layer, Data 360, and Platform relate to what powers or protects Agentforce, not its building blocks."
+   },
+   {
+    "question": "Which describes an agent in Agentforce?",
+    "options": [
+     "A digital assistant grounded in Salesforce data that can perform tasks without constant human intervention",
+     "A report that refreshes on a schedule",
+     "A human support rep with extra permissions",
+     "A data connector for external systems only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "An agent is a digital assistant, securely grounded in your Salesforce data, that can learn, adapt, and perform tasks without constant human intervention."
+   },
+   {
+    "question": "Which are named as powering Agentforce?",
+    "options": [
+     "Customer 360",
+     "Data 360",
+     "Salesforce Platform",
+     "Visualforce"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Agentforce is powered by Customer 360, Data 360, and the Salesforce Platform. Visualforce is not mentioned."
+   },
+   {
+    "question": "What happens when work falls outside an agent's guardrails?",
+    "options": [
+     "The agent guesses and proceeds",
+     "The agent hands off seamlessly to employees",
+     "The agent deletes the task",
+     "The agent shuts down permanently"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agents reason accurately, take autonomous actions, and hand off seamlessly to employees when work falls outside their guardrails."
+   },
+   {
+    "question": "Which business challenge is listed as one Agentforce can help with?",
+    "options": [
+     "Employees spending too much time on low-value or repetitive tasks",
+     "Replacing the Salesforce Platform",
+     "Removing all customer contact",
+     "Eliminating the need for data"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Repetitive, low-value tasks are a listed challenge. The other options are not."
+   },
+   {
+    "question": "Why do industry data models matter for agents?",
+    "options": [
+     "They give grounding context that makes agents more accurate",
+     "They replace topics and actions",
+     "They remove the need for guardrails",
+     "They only affect page layouts"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Industry data models provide excellent grounding context, which results in more accurate agents."
+   },
+   {
+    "question": "In the Nonprofit donor engagement use case, which data does the agent gather to craft a proposal?",
+    "options": [
+     "Account, Donor Gift Summary, and Contact profile",
+     "Case, Opportunity, and Campaign",
+     "Lead and Product only",
+     "Only external web data"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The agent gathers data from the Account, Donor Gift Summary, and Contact profile, then crafts a proposal based on that data and the prompt inputs."
+   },
+   {
+    "question": "Which use case summarizes a patient's profile in natural language and stores it in a provider-accessible format?",
+    "options": [
+     "Financial Services client meeting preparation",
+     "Nonprofit donor engagement",
+     "Health & Life Sciences patient data management",
+     "Retail product recommendation"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "This is the Health & Life Sciences patient data management use case. It avoids navigating tabs to see medical history, medications, and test results."
+   },
+   {
+    "question": "What is one of the first decisions when designing a custom agent?",
+    "options": [
+     "Clarifying the use case and business objectives",
+     "Choosing the agent's color theme",
+     "Deleting existing business processes",
+     "Disabling the Trust Layer"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says one of the first decisions is to clarify the agent's use case and business objectives."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

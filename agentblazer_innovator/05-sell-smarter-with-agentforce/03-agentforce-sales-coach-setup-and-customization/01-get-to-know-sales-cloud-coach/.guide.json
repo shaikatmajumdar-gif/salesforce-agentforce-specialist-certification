@@ -1,0 +1,253 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce Sales Coach, a Salesforce solution that gives sellers deal-specific, personalized, on-demand coaching on their messaging and customer communication. It explains the value for reps and managers, then walks through what comes out of the box (subagents, actions, instructions, prompts, prompt templates, and Prompt Builder) and the features required to set it up (Agentforce, Einstein Generative AI, Agentforce Studio, Data 360). Time estimate is about 5 minutes, and the unit ends with a quiz challenge worth 100 points.",
+  "key_learnings": [
+   {
+    "heading": "Value of Agentforce Sales Coach",
+    "points": [
+     "Sales teams face constant change: reps leave, inexperienced reps struggle with negotiations, and managers lack time to review every deal or give 1:1 coaching.",
+     "Agentforce Sales Coach gives deal-specific, personalized feedback to sellers on their messaging and customer communication.",
+     "Autonomous, on-demand coaching: reps get guidance anytime without needing a live coach.",
+     "Pitch practice before meetings: sellers rehearse and get tailored, actionable feedback based on the deal and its current stage.",
+     "AI-driven role-play scenarios: reps practice tough conversations with a simulated customer or buyer.",
+     "Personalized feedback on role-plays: insights are specific to the rep's deal.",
+     "Managers benefit because the coach can process all the data and is available anytime, with knowledge of every opportunity, so managers can scale.",
+     "At its simplest, it helps reps work through questions and objections before they get on the phone."
+    ]
+   },
+   {
+    "heading": "Out-of-the-box components",
+    "points": [
+     "Agentforce Sales Coach ships with prebuilt subagents, actions, and prompt templates so you can start quickly.",
+     "Subagents group actions into functional jobs to be done, limiting the agent to only the actions relevant to the subagent at hand.",
+     "Actions are the specific set of things an agent can do within a subagent. You can customize them with natural language instructions that guide which actions to take or which clarifying questions to ask.",
+     "Instructions describe what an action does and when to use it in a conversation.",
+     "A prompt is a natural language query telling the large language model (LLM) what you want. It can be a question, statement, response, or detailed set of instructions.",
+     "A prompt template is used to create prompts. It has placeholders for details about customers, products, and more, and merges data each time it is used to produce a personalized prompt and response. Templates are reusable and key to scalable AI.",
+     "Prompt Builder is the tool used to create and manage prompts that integrate generative AI into workflows, particularly in CRM."
+    ]
+   },
+   {
+    "heading": "Prebuilt subagents",
+    "points": [
+     "There are currently three prebuilt subagents: Agentforce Sales Coach: Opportunity Coaching; Agentforce Sales Coach: Negotiation/Review Role-Play; and Agentforce Sales Coach: Proposal Quote Role-Play.",
+     "The Negotiation/Review Role-Play and Proposal Quote Role-Play subagents let the coach simulate a customer in role-play scenarios. They are preconfigured with a description, scope, and instructions informed by best practices.",
+     "The Opportunity Coaching subagent gives the rep feedback after a role-play or pitch practice. It has preconfigured description and scope, plus actions that give feedback based on best practices for five opportunity stages: Qualification, Needs Analysis, Discovery, Proposal/Pricing, and Negotiation/Review.",
+     "Each supported stage has a prompt template that gives the LLM stage-specific criteria. In Prompt Builder you can review each template's criteria to see what CRM data the coach can access and what stage-specific questions it expects the rep to answer."
+    ]
+   },
+   {
+    "heading": "Prompts drive feedback",
+    "points": [
+     "During role-play, Topics (subagents) and Instructions tell the agent what to do, but the actual feedback is driven by the prompt.",
+     "The prompt holds the grounding data, evaluation criteria, and feedback format.",
+     "Feedback depends first on the opportunity stage. Each stage's prompt template has stage-specific questions, and responses are analyzed with cross-references to CRM data if available. This makes feedback specific, relevant, and easy to understand."
+    ]
+   },
+   {
+    "heading": "Required features",
+    "points": [
+     "Agentforce: used to configure and manage agents.",
+     "Einstein Generative AI: powers prompt templates and guides the LLM to generate feedback for the rep.",
+     "Agentforce Studio: used to configure subagents and actions, power the agent, and equip it to role-play and generate feedback.",
+     "Data 360: hosts files and supports retrieval-augmented generation (RAG)."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Salesforce Help articles: Agentforce Sales Coach Overview, Considerations, Generative AI Considerations, and Ethical Guidance for Agentforce Sales Coach.",
+     "The next step after this unit is learning how to set up the coach."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Sales Coach",
+    "definition": "A Salesforce solution giving sellers autonomous, on-demand, deal-specific coaching, pitch practice, and AI-driven role-play with personalized feedback."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A grouping of actions into a functional job to be done, limiting the agent to relevant actions."
+   },
+   {
+    "term": "Action",
+    "definition": "A specific task an agent can complete within a subagent; customizable with natural language instructions."
+   },
+   {
+    "term": "Instructions",
+    "definition": "Text describing what an action does and when to use it in a conversation."
+   },
+   {
+    "term": "Prompt",
+    "definition": "A natural language query telling the LLM what to do; contains grounding data, evaluation criteria, and feedback format."
+   },
+   {
+    "term": "Prompt template",
+    "definition": "A reusable template with placeholders that merges data to create personalized prompts."
+   },
+   {
+    "term": "Prompt Builder",
+    "definition": "The tool for creating and managing prompts that integrate generative AI into workflows, especially in CRM."
+   },
+   {
+    "term": "Agentforce Studio",
+    "definition": "Used to configure subagents and actions and equip the agent to role-play and generate feedback."
+   },
+   {
+    "term": "Data 360",
+    "definition": "Hosts files and supports retrieval-augmented generation (RAG)."
+   },
+   {
+    "term": "Einstein Generative AI",
+    "definition": "Powers prompt templates and guides the LLM to generate feedback for reps."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain how Sales Coach helps both reps and managers.",
+   "List the four coaching capabilities: on-demand coaching, pitch practice, AI role-play, personalized role-play feedback.",
+   "Name the three prebuilt subagents and what each does.",
+   "List the five supported opportunity stages.",
+   "Define subagent, action, instructions, prompt, prompt template, and Prompt Builder.",
+   "Explain that the prompt drives feedback (grounding data, criteria, format).",
+   "Name the four required features and the role of each."
+  ],
+  "quiz": [
+   {
+    "question": "How does Agentforce Sales Coach help a sales rep prepare for meetings with prospects?",
+    "options": [
+     "It helps them schedule time with their manager to get guidance.",
+     "It allows reps to practice pitches before they meet with prospective buyers.",
+     "It searches the web for little-known facts about potential customers so they’re prepared for small talk.",
+     "It helps them with coverage when they’re short-staffed."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sales Coach offers pitch practice and role-play with tailored feedback before meetings. It doesn't schedule manager time, search the web for small talk, or provide staffing coverage."
+   },
+   {
+    "question": "What are three out-of-the-box features of Agentforce Sales Coach?",
+    "options": [
+     "Agentforce Studio, Einstein Generative AI, and prompts",
+     "Subagents, actions, and prompts",
+     "Prompts, prompt templates, and roles",
+     "Actions, prompts, and Einstein Generative AI"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sales Coach comes with prebuilt subagents, actions, and prompt templates/prompts. Agentforce Studio and Einstein Generative AI are required features to set up, not out-of-the-box components, and roles aren't a feature."
+   },
+   {
+    "question": "Which are prebuilt subagents for Agentforce Sales Coach? (Select all that apply.)",
+    "options": [
+     "Opportunity Coaching",
+     "Negotiation/Review Role-Play",
+     "Proposal Quote Role-Play",
+     "Lead Scoring"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "There are three prebuilt subagents: Opportunity Coaching, Negotiation/Review Role-Play, and Proposal Quote Role-Play. Lead Scoring is not one of them."
+   },
+   {
+    "question": "Which opportunity stages does the Opportunity Coaching subagent give feedback on?",
+    "options": [
+     "Prospecting, Closed Won, Closed Lost",
+     "Qualification, Needs Analysis, Discovery, Proposal/Pricing, Negotiation/Review",
+     "Qualification, Discovery, Onboarding, Renewal",
+     "Only Negotiation/Review"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The subagent covers five stages: Qualification, Needs Analysis, Discovery, Proposal/Pricing, and Negotiation/Review."
+   },
+   {
+    "question": "What actually drives the feedback the agent generates for a rep?",
+    "options": [
+     "The prompt, which holds grounding data, evaluation criteria, and feedback format",
+     "Only the subagent's description",
+     "The manager's calendar",
+     "Data 360 file names"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Topics and instructions direct the agent's behavior in role-play, but feedback is driven by the prompt, which contains the grounding data, evaluation criteria, and format."
+   },
+   {
+    "question": "Which required feature hosts files and supports retrieval-augmented generation (RAG)?",
+    "options": [
+     "Agentforce Studio",
+     "Data 360",
+     "Einstein Generative AI",
+     "Prompt Builder"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 hosts files and supports RAG. Agentforce Studio configures subagents and actions; Einstein Generative AI powers prompt templates."
+   },
+   {
+    "question": "What is the purpose of a subagent?",
+    "options": [
+     "To store CRM data",
+     "To group actions into functional jobs, limiting the agent to relevant actions",
+     "To replace prompt templates",
+     "To host files for RAG"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Subagents group actions into jobs to be done so the agent only uses actions relevant to the task at hand."
+   },
+   {
+    "question": "Why are prompt templates considered key to scalable AI implementation?",
+    "options": [
+     "They are reusable and merge specific data into placeholders to create personalized prompts",
+     "They remove the need for an LLM",
+     "They only work for one customer",
+     "They replace CRM data"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Templates contain placeholders for customer, product, and other details and merge data each time, so one template yields many personalized prompts."
+   },
+   {
+    "question": "Which tool lets you review a stage's prompt template criteria to see what CRM data the coach can access?",
+    "options": [
+     "Prompt Builder",
+     "Data 360",
+     "Flow Builder",
+     "Report Builder"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In Prompt Builder you can review each stage's prompt template criteria, including accessible CRM data and the stage-specific questions expected of the rep."
+   },
+   {
+    "question": "How do the role-play subagents help reps?",
+    "options": [
+     "They simulate a customer in role-play scenarios",
+     "They approve discounts",
+     "They schedule meetings",
+     "They write quotes automatically"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Negotiation/Review and Proposal Quote Role-Play subagents let the coach simulate a customer so reps can practice."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,245 @@
+{
+ "guide": {
+  "overview": "This unit follows Ryan Dobson, a financial advisor at Cumulus Wealth, through a full client meeting using Meeting Concierge and Agentforce Financial Services. Before, Ryan spent hours pulling client data, checking a custodian portal, reading emails and texts, taking handwritten notes and turning them into follow-ups. With Meeting Concierge, the work splits into three stages inside a meeting playbook record: pre-meeting preparation (Pre Meeting tab), in-meeting facilitation (In Session tab) and post-meeting follow-up (Post Meeting tab). At each stage Agentforce generates AI content that the user can review and edit, and checklists keep tasks trackable. By the end you should be able to describe the pre-meeting tools, explain how to capture notes and stay on task in a meeting, and describe how to generate summaries, post-meeting actions and complete follow-up checklists.",
+  "key_learnings": [
+   {
+    "heading": "Meeting playbook and the three stages",
+    "points": [
+     "A flow automatically creates the meeting playbook record when the user has a meeting with the client on their calendar. The next unit covers the flow.",
+     "The user opens the Meeting Concierge home page and selects the upcoming meeting playbook record.",
+     "The playbook has three tabs that match the stages: Pre Meeting, In Session and Post Meeting.",
+     "Agentforce builds content from household data and related records in seconds instead of hours."
+    ]
+   },
+   {
+    "heading": "Pre-meeting preparation (Pre Meeting tab)",
+    "points": [
+     "The AI-generated Client Summary covers financial health, relationship health, goal progress, portfolio performance, past interactions and life events. The admin can configure the prompt to include information from other objects.",
+     "The Meeting Preparation Brief summarizes recent changes and suggests a meeting agenda.",
+     "If the user uploads a document to the pre-meeting step, they can ask Agentforce to summarize it. Agentforce adds the new information to the pre-meeting summaries, and the Meeting Preparation Brief regenerates with the new client details.",
+     "The user does not have to accept the generated brief as is. They select Edit, then either type changes manually or enter a description of the change and let Agentforce revise it. They then save their work.",
+     "The Meeting Preparation Tasks checklist is powered by the Action Plans feature, which the admin configures. Each checklist item maps to a task record in Salesforce, so preparation is trackable and reportable across the team. Users can add more tasks.",
+     "After closing the open tasks, the user clicks Generate Meeting Discussion Guide to have Agentforce create a summary and agenda for the meeting."
+    ]
+   },
+   {
+    "heading": "In-meeting facilitation (In Session tab)",
+    "points": [
+     "The AI-generated Meeting Discussion Guide on the In Session tab keeps the advisor focused on the agenda and critical client decisions. As with the preparation brief, it can be edited manually or by asking Agentforce to revise it.",
+     "The user types notes directly into the meeting session, uploads reference documents, and can upload handwritten notes from the session.",
+     "The meeting playbook captures the full context: written notes, audio summaries and uploaded materials.",
+     "Meeting Concierge does not store full audio recordings or transcripts. It keeps only AI-generated summaries of the audio discussions.",
+     "At the end of the meeting the user clicks Generate Meeting Follow-Up. This moves them to the Post Meeting tab and generates follow-up notes."
+    ]
+   },
+   {
+    "heading": "Post-meeting follow-up (Post Meeting tab)",
+    "points": [
+     "The Meeting Follow-Up Summary is generated from notes, audio summaries, other in-meeting content and the rest of the client's information. It is structured around topics discussed, decisions made and next steps.",
+     "The user can edit the summary manually or give Agentforce written instructions to refine it.",
+     "The summary becomes part of Salesforce records only after the user reviews, accepts and saves it. This keeps the user in control of what goes into the firm's single source of truth.",
+     "Post-meeting Agentforce actions appear based on the meeting content, so only the most applicable actions show in the playbook.",
+     "Create Email drafts a personalized client email summarizing key discussion points and next steps.",
+     "Suggest Action Items creates a prioritized task list for the user and team, for example a task to schedule a follow-up meeting about a client need that came up.",
+     "Update Life Event or Goals uses meeting notes to add or update a life event or financial goal. For example, a new child can lead to a suggested life event and a college savings goal.",
+     "The Meeting Follow-Up Tasks checklist makes sure no task is forgotten, which builds client confidence and can increase assets under management."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Meeting Concierge",
+    "definition": "A feature of Agentforce Financial Services that uses AI to help client-facing professionals prepare for, run and follow up on client meetings."
+   },
+   {
+    "term": "Meeting playbook record",
+    "definition": "The record, created automatically by a flow from a calendar event, that holds the Pre Meeting, In Session and Post Meeting content for one meeting."
+   },
+   {
+    "term": "Client Summary",
+    "definition": "An AI-generated summary of the client's financial health, relationship health, goal progress, portfolio performance, past interactions and life events."
+   },
+   {
+    "term": "Meeting Preparation Brief",
+    "definition": "An AI-generated summary of recent changes with a suggested meeting agenda. It regenerates when a summarized document is added."
+   },
+   {
+    "term": "Meeting Preparation Tasks",
+    "definition": "A checklist powered by Action Plans. Each item maps to a Salesforce task record."
+   },
+   {
+    "term": "Meeting Discussion Guide",
+    "definition": "An AI-generated summary and agenda used on the In Session tab to stay on the agenda and focus on critical decisions."
+   },
+   {
+    "term": "Meeting Follow-Up Summary",
+    "definition": "A structured AI-generated summary of topics discussed, decisions made and next steps. It is saved to Salesforce records only after a user reviews and saves it."
+   },
+   {
+    "term": "Create Email",
+    "definition": "A post-meeting Agentforce action that drafts a personalized client email."
+   },
+   {
+    "term": "Suggest Action Items",
+    "definition": "A post-meeting Agentforce action that creates a prioritized task list from the meeting content."
+   },
+   {
+    "term": "Update Life Event or Goals",
+    "definition": "A post-meeting Agentforce action that adds or updates a life event or financial goal from meeting notes."
+   },
+   {
+    "term": "Meeting Follow-Up Tasks",
+    "definition": "The post-meeting checklist that makes sure no follow-up task is forgotten."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three playbook tabs and what each stage does: Pre Meeting, In Session, Post Meeting.",
+   "List what the Client Summary covers.",
+   "Explain what the Meeting Preparation Brief contains and how uploading a document changes it.",
+   "Describe two ways to edit AI-generated content: manually, or by instructing Agentforce.",
+   "Explain that Action Plans power the checklists and that each item maps to a task record.",
+   "Know which button moves you between stages: Generate Meeting Discussion Guide and Generate Meeting Follow-Up.",
+   "Remember that only AI-generated summaries of audio are kept, with no recordings or transcripts.",
+   "Remember that the Follow-Up Summary is saved to records only after the user reviews and saves it.",
+   "Be able to describe Create Email, Suggest Action Items and Update Life Event or Goals."
+  ],
+  "quiz": [
+   {
+    "question": "When a user uploads a new document to the Pre Meeting tab, what can Meeting Concierge do with it?",
+    "options": [
+     "Store the file on the client’s account record.",
+     "Summarize the document and add details to the Meeting Preparation Brief.",
+     "Convert the document into an Agentforce action.",
+     "Flag the document for admin review so it can be included in summaries."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce can summarize an uploaded document and add the new information to the pre-meeting summaries, so the Meeting Preparation Brief regenerates with the new client details. The unit does not describe storing it on the account, turning it into an action, or admin review."
+   },
+   {
+    "question": "After a meeting, Agentforce generates a Meeting Follow-Up Summary. When is this summary saved as part of Salesforce records?",
+    "options": [
+     "When the meeting ends",
+     "When its related task is marked complete",
+     "When a user reviews and saves it",
+     "When an admin publishes it to the meeting playbook definition"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The summary becomes part of Salesforce records only after the user reviews, accepts and saves it. This keeps the user in control of what is tracked."
+   },
+   {
+    "question": "Which tab holds the Meeting Discussion Guide used during the client conversation?",
+    "options": [
+     "Pre Meeting",
+     "In Session",
+     "Post Meeting",
+     "Home"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Meeting Discussion Guide is on the In Session tab. Pre Meeting holds the Client Summary and Preparation Brief, and Post Meeting holds the follow-up summary and actions."
+   },
+   {
+    "question": "What does Meeting Concierge retain from audio discussions during a meeting?",
+    "options": [
+     "Full audio recordings",
+     "Full transcripts",
+     "Only AI-generated summaries",
+     "Nothing at all"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Meeting Concierge does not store full recordings or transcripts. It keeps only AI-generated summaries of the audio discussions."
+   },
+   {
+    "question": "Which topics does the AI-generated Client Summary cover? Select all that apply.",
+    "options": [
+     "Goal progress",
+     "Portfolio performance",
+     "Life events",
+     "Admin prompt configuration history"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The Client Summary covers financial health, relationship health, goal progress, portfolio performance, past interactions and life events. Admin prompt configuration history is not part of it."
+   },
+   {
+    "question": "What powers the Meeting Preparation Tasks checklist, and how do its items relate to Salesforce data?",
+    "options": [
+     "Flow Orchestration. Each item is a case.",
+     "Action Plans. Each item maps to a task record.",
+     "Einstein Activity Capture. Each item is an event.",
+     "Prompt Builder. Each item is a note."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Action Plans feature, configured by the admin, powers the checklist. Each item maps to a task record, which keeps preparation trackable and reportable across the team."
+   },
+   {
+    "question": "A client mentions during the meeting that they are expecting a new child. Which post-meeting action can suggest a new life event and a college savings goal?",
+    "options": [
+     "Create Email",
+     "Suggest Action Items",
+     "Update Life Event or Goals",
+     "Generate Meeting Discussion Guide"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Update Life Event or Goals uses meeting notes to add or update life events and financial goals. Create Email drafts a client email, and Suggest Action Items creates a prioritized task list."
+   },
+   {
+    "question": "The advisor doesn't like part of the generated Meeting Preparation Brief. What can he do?",
+    "options": [
+     "Nothing, because AI output is locked",
+     "Select Edit and type changes manually",
+     "Select Edit and describe the change so Agentforce revises it",
+     "Ask the admin to regenerate it from the playbook definition"
+    ],
+    "correct": [
+     1,
+     2
+    ],
+    "explanation": "Users can select Edit and either type changes manually or enter a description of the change for Agentforce to apply. No admin involvement is needed."
+   },
+   {
+    "question": "How does a meeting playbook record get created for an upcoming client meeting?",
+    "options": [
+     "The advisor creates it manually each time.",
+     "A flow creates it automatically from the meeting on the advisor's calendar.",
+     "Agentforce creates it when the Follow-Up Summary is saved.",
+     "The custodian portal sends it."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A flow automatically creates the playbook record because the meeting is on the advisor's calendar. The next unit covers this flow."
+   },
+   {
+    "question": "What happens when the advisor clicks Generate Meeting Follow-Up at the end of the meeting?",
+    "options": [
+     "The advisor moves to the Post Meeting tab and follow-up notes are generated.",
+     "The meeting playbook definition is deleted.",
+     "The Meeting Preparation Brief is regenerated.",
+     "All checklist tasks are closed automatically."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Clicking Generate Meeting Follow-Up moves the user to the Post Meeting tab and generates the follow-up notes. It does not close tasks or touch the definition."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,219 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on exercise in which you build and deploy a customer service agent in Agentforce using only natural language, with no clicks-based configuration. You work in a headless building workspace (a Builder IDE) in your own Headless 360 Playground. A coding agent, which uses Claude models scoped to Salesforce, generates the agent script and configuration for you. You chat with it, refine the design, and tell it to deploy. The result is a deployed 'Bookings Help Agent' for a hospitality company, with two subagents and their actions. The experience is in beta, so results can vary and AI-generated content may contain errors. The badge must be completed in English.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and context",
+    "points": [
+     "Build a functional service agent using only natural language.",
+     "Use headless functionality to configure or adjust an agent.",
+     "Use a Builder IDE to create, iterate on, and deploy an agent.",
+     "The unit is a beta experience of the Trailhead headless builder, so your experience might vary. Complete it in English (change the language in the footer in Unit 1).",
+     "The badge requires a new custom Headless 360 Playground (also described as a custom Agentforce Playground). The playground is only active for a limited time. If it expires before you finish, you lose your work and must start over."
+    ]
+   },
+   {
+    "heading": "How conversational building works",
+    "points": [
+     "Traditionally you had to learn the tools and languages needed for an app and its environment. Now an AI coding agent generates the code, queries, and configuration files for you from plain-language conversation.",
+     "What you type in the chat box is a prompt. The agent reasons over it, responds, and may ask clarifying questions.",
+     "The back-and-forth can build on an existing system or create a whole new one from scratch.",
+     "This is not a simulation. The agent uses real tools (Claude models) scoped to a focused environment (Salesforce), similar to working within a single Claude Code project.",
+     "Conversations differ each time. If the agent doesn't respond after a few moments, re-enter your prompt.",
+     "Check back to the unit instructions even when the agent asks clarifying questions."
+    ]
+   },
+   {
+    "heading": "What you can do headlessly",
+    "points": [
+     "Automate workflows without the UI.",
+     "Integrate with external systems via APIs.",
+     "Run agent-driven processes for Agentforce Sales and Agentforce Service."
+    ]
+   },
+   {
+    "heading": "Steps to build the Bookings Help Agent",
+    "points": [
+     "Step 1: In the chat box labeled 'Describe the help agent you want to build', enter: What kind of service agents can you build? The agent will likely ask about your industry.",
+     "Step 2: Assume the hospitality industry, where customers ask questions, manage reservations, and submit issues from a help site. Enter: What kind of service agents are good to build for a hospitality company?",
+     "Step 3: Give the build prompt: agent named 'Bookings Help Agent' with API name 'bookings_help_agent'; subagent Reservation Agent named 'Reservation Management' with actions 'FinalizeReservation' and 'GetReservationTimeSlots'; subagent Guest Complaint Agent named 'Guest Complaints' with action 'CreateCase'.",
+     "You provide the name and API name explicitly because the agent is referenced later in the badge. If you don't give a name, the agent creates one for you.",
+     "Step 4: If asked about personality, answer 'warm' and 'gracious'. If not asked, move on.",
+     "The coding agent builds the agent and lets you view the agent script. If the script isn't what you want, ask the agent to make changes (iterate).",
+     "Step 5: Enter 'Deploy it.' to deploy to your environment.",
+     "Step 6: Select the 'View in Agents list' link to see the agent. The link can take a while to become active. The next unit opens the agent in your playground, and there is always more than one way to work with agents."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Prompt",
+    "definition": "The natural-language text you enter in the chat box. The agent reasons over it and responds."
+   },
+   {
+    "term": "Coding agent",
+    "definition": "An AI agent (using Claude models, scoped to Salesforce) that generates code, queries, and configuration files from conversation."
+   },
+   {
+    "term": "Headless building workspace",
+    "definition": "The environment in which you build and configure Agentforce agents through conversation rather than the UI."
+   },
+   {
+    "term": "Builder IDE",
+    "definition": "A development environment used to create, iterate on, and deploy an agent."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A part of the service agent that handles a focus area and owns specific actions, such as Reservation Management or Guest Complaints."
+   },
+   {
+    "term": "Agent API name",
+    "definition": "The identifier for the agent. In this unit it is `bookings_help_agent`."
+   },
+   {
+    "term": "Agent script",
+    "definition": "The generated definition of the agent that you can review and ask the agent to change before deployment."
+   },
+   {
+    "term": "Headless 360 Playground",
+    "definition": "A time-limited custom playground org required for this badge."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can state the three learning objectives.",
+   "I know a prompt is the natural-language input to the coding agent.",
+   "I can recall the agent name 'Bookings Help Agent' and API name `bookings_help_agent`.",
+   "I can name both subagents and their actions: Reservation Management (`FinalizeReservation`, `GetReservationTimeSlots`) and Guest Complaints (`CreateCase`).",
+   "I know the personality is 'warm' and 'gracious'.",
+   "I know to ask the agent for changes if the script is wrong, then enter 'Deploy it.'.",
+   "I know the 'View in Agents list' link can be slow to activate.",
+   "I know the playground is time-limited and the experience is in beta and should be done in English."
+  ],
+  "quiz": [
+   {
+    "question": "What is a prompt in this unit?",
+    "options": [
+     "A pop-up warning that the playground is about to expire",
+     "The natural-language text you enter in the chat box for the agent to reason about",
+     "A configuration file generated by the agent",
+     "A deployment button in the Agents list"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A prompt is the plain-language input you type to the coding agent. The other options describe unrelated things."
+   },
+   {
+    "question": "Which are learning objectives of this unit? (Select all that apply.)",
+    "options": [
+     "Build a functional service agent using only natural language",
+     "Use headless functionality to configure or adjust an agent",
+     "Use a Builder IDE to create, iterate on, and deploy an agent",
+     "Write Apex triggers manually for case routing"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The first three are the stated objectives. Manual Apex coding is not, because the coding agent generates the code."
+   },
+   {
+    "question": "What is the API name given to the agent in this exercise?",
+    "options": [
+     "Bookings Help Agent",
+     "bookings_help_agent",
+     "reservation_management",
+     "guest_complaints"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The prompt sets the agent API name to 'bookings_help_agent'. 'Bookings Help Agent' is the display name."
+   },
+   {
+    "question": "Which actions belong to the Reservation Management subagent?",
+    "options": [
+     "CreateCase",
+     "FinalizeReservation and GetReservationTimeSlots",
+     "GetReservationTimeSlots and CreateCase",
+     "FinalizeReservation and CreateCase"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Reservation Management gets FinalizeReservation and GetReservationTimeSlots. CreateCase belongs to Guest Complaints."
+   },
+   {
+    "question": "What should you do if the generated agent script isn't set up the way you want?",
+    "options": [
+     "Delete the playground and start over",
+     "Ask the agent to make changes",
+     "Deploy anyway and fix it in the next badge",
+     "Switch to a different language"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The conversation is iterative, so you can ask the coding agent to modify the script before deploying."
+   },
+   {
+    "question": "What personality traits do you give the agent if it asks?",
+    "options": [
+     "Formal and brief",
+     "Warm and gracious",
+     "Playful and sarcastic",
+     "Neutral and technical"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says to answer 'warm' and 'gracious'."
+   },
+   {
+    "question": "Which statement about the coding agent is accurate?",
+    "options": [
+     "It is a simulation with scripted answers",
+     "It uses real tools (Claude models) scoped to a focused environment (Salesforce)",
+     "It can only answer questions and cannot generate configuration",
+     "It works identically every time"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says this isn't a simulation. Conversations differ each time, and the agent generates code, queries, and configuration."
+   },
+   {
+    "question": "What happens if you don't finish the badge before your Headless 360 Playground expires?",
+    "options": [
+     "Your work is kept indefinitely",
+     "You lose access to your work and must start over",
+     "The agent is automatically deployed to production",
+     "Only the last unit is reset"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The playground is time-limited. If it expires before you complete all units, you lose your work and must start over."
+   },
+   {
+    "question": "Which are things you can do headlessly with Salesforce according to the unit? (Select all that apply.)",
+    "options": [
+     "Automate workflows without the UI",
+     "Integrate with external systems via APIs",
+     "Run agent-driven processes for Agentforce Sales and Service",
+     "Only view reports in read-only mode"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The first three are listed capabilities. Read-only reports are not."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

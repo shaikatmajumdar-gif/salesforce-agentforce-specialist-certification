@@ -1,0 +1,251 @@
+{
+ "guide": {
+  "overview": "This unit shows how to extend an Agentforce agent with a custom agent action that runs an existing Flow. You sign up for an Agentforce-enabled Developer Edition org, turn on Agentforce Studio, and add the standard General CRM subagent to the Order Agent. You test standard actions in Live Test Mode in Agentforce Builder. Then you create a custom action called Initiate Return that references the Initiate Return flow, commit and activate the agent, and use it from the Sales app to set an order's Return Status to Initiated. The action and input/output descriptions are part of the prompt sent to the LLM, so they must be clear and complete.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and core concepts",
+    "points": [
+     "Test agent actions with sample data in Agentforce Builder.",
+     "Create a custom agent action that uses a Flow for automation.",
+     "Agentforce is a team of autonomous agents built into the Salesforce Platform. Users interact with it in everyday language, for example to get hot leads, summarize a case or draft an email.",
+     "Actions are the jobs an agent performs. An example is Query Records, which finds and retrieves Salesforce records based on the user's request and conditions.",
+     "Standard actions come premade with Agentforce. Custom actions extend the agent with your own processes, such as a flow.",
+     "Actions are grouped under subagents. A subagent can hold any number of related actions, for example actions for managing an order. Builder includes many standard subagents."
+    ]
+   },
+   {
+    "heading": "Set up the org",
+    "points": [
+     "You need a special Agentforce-enabled Developer Edition org. Sign up with an active email address and a unique username that looks like an email address but need not be a real email account.",
+     "After signing up, click Verify Account in the activation email, set your password and challenge question, and save your credentials.",
+     "Connect the org to Trailhead from the Challenge section: click the org name, click Connect Org, log in, click Allow, then click Yes! Save it.",
+     "Enable Agentforce Studio: in Setup, search Salesforce Go in Quick Find, search for Agentforce Studio, then click Get Started, Turn On and Confirm. Refresh the browser once it shows On.",
+     "Check that two orders for Edge Communications exist: open Orders and choose the All Orders list view. They are used later."
+    ]
+   },
+   {
+    "heading": "Add a standard subagent",
+    "points": [
+     "Open Agentforce Studio, select Agents, then click Order Agent in the Agent Name column.",
+     "In the Explorer pane, hover over Subagents, click the add icon, choose Add from Asset Library, search for General CRM, click Select on its tile, click Add to Agent, then click Save.",
+     "General CRM is added at the bottom of the Subagents list. Its description and instructions are shown in the center pane.",
+     "General CRM comes prepopulated with standard actions. Expand it in the Explorer to see them."
+    ]
+   },
+   {
+    "heading": "Test in Live Test Mode",
+    "points": [
+     "Live Test Mode lets you try the agent and see how it plans its response using real data.",
+     "Sample prompt: Tell me about the orders for the account Edge Communications. If asked to pick a record, select Edge Communications and click Submit.",
+     "The Interaction Summary pane shows the process the agent followed. Here it used two actions: first it identified the correct account, then it identified the correct records.",
+     "Agentforce keeps conversation context. Asking What is the oldest order? is understood to mean orders for Edge Communications.",
+     "Responses come from an LLM, so results can differ from the screenshots. If the agent has trouble, click Refresh in the Conversation Preview window."
+    ]
+   },
+   {
+    "heading": "Create the custom action",
+    "points": [
+     "Select the General CRM subagent, add an action, and click New Action.",
+     "Action Name: Initiate Return. Description: Initiate Return for requests to return or refund orders or products in an order.",
+     "Reference Action Type: Flow. Reference Action: Initiate Return, the existing flow. Click Create and Open.",
+     "Input description: Populate this input variable with an Order recordId. Check Require Input to execute action.",
+     "Output description: This output indicates the status of the return request, whether it has been initiated, processed, or completed. Check Show in conversation.",
+     "Under Additional Settings, check Show Loading text for this action and enter Initiating your return or refund. Then click Save.",
+     "The descriptions are part of the prompt sent to the LLM, so make them clear and complete. The Prompt Fundamentals badge covers prompt writing.",
+     "Click Commit Version (twice, including the popup), then click Activate (and Activate in the popup)."
+    ]
+   },
+   {
+    "heading": "Try it out in the Sales app",
+    "points": [
+     "Exit Agentforce Builder and open the Sales app. Open the Order Agent conversation window from the Home tab.",
+     "Ask: What is the order with the most recent order start date? Please provide a clickable link to the order. It should show order 00000101. If no link appears, open order 00000101 from the Edge Communications account manually.",
+     "With the order open, type Start a return for this order. The agent matches the request to the Initiate Return action because of its description, runs the flow and reports the status.",
+     "On the order's Details tab, scroll to the bottom. Return Status is now Initiated.",
+     "Existing automation can become part of the agent's conversation without new code. Click Verify step to earn 100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce",
+    "definition": "A team of autonomous AI agents built into the Salesforce Platform that helps users with business tasks through conversational language."
+   },
+   {
+    "term": "Action",
+    "definition": "A job an agent performs, such as Query Records. Actions are the building blocks of an agent."
+   },
+   {
+    "term": "Standard action",
+    "definition": "A premade action that comes with Agentforce."
+   },
+   {
+    "term": "Custom action",
+    "definition": "An action you create, for example one that references a flow, to run your own process."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A category that groups related actions, such as those for managing an order."
+   },
+   {
+    "term": "General CRM",
+    "definition": "A standard subagent from the Asset Library that comes with many standard actions. It is used here to hold the custom action."
+   },
+   {
+    "term": "Live Test Mode",
+    "definition": "A pane in Agentforce Builder for chatting with your agent and watching how it plans and acts using real data."
+   },
+   {
+    "term": "Interaction Summary",
+    "definition": "A pane that shows the steps and actions the agent took to answer a request."
+   },
+   {
+    "term": "Reference Action Type",
+    "definition": "The setting that says what a custom action runs, such as Flow. The Reference Action is the specific flow."
+   },
+   {
+    "term": "Show in conversation",
+    "definition": "An output option that displays the output value in the conversation."
+   },
+   {
+    "term": "Commit Version",
+    "definition": "The step that saves the agent's current version so that it can be activated."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain what actions and subagents are.",
+   "Describe how to sign up for and connect the Agentforce-enabled Developer Edition org.",
+   "Enable Agentforce Studio through Salesforce Go in Setup.",
+   "Add the General CRM subagent to Order Agent from the Asset Library.",
+   "Use Live Test Mode and the Interaction Summary.",
+   "Create the Initiate Return custom action with Reference Action Type Flow.",
+   "Write the input and output descriptions and set the required-input, show-in-conversation and loading text options.",
+   "Commit Version, then Activate.",
+   "Test the agent in the Sales app and check that Return Status is Initiated on order 00000101."
+  ],
+  "quiz": [
+   {
+    "question": "What is the role of an action in Agentforce?",
+    "options": [
+     "A job the agent performs, such as retrieving records",
+     "A user profile permission",
+     "A type of Salesforce object",
+     "A report format"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Actions are the jobs an agent performs, for example Query Records. The other options are unrelated to agent actions."
+   },
+   {
+    "question": "Which subagent is added to Order Agent in this unit?",
+    "options": [
+     "General CRM",
+     "Case Management",
+     "Order Returns",
+     "Sales Coach"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "General CRM is selected from the Asset Library and added to the agent. It already contains standard actions."
+   },
+   {
+    "question": "Which Reference Action Type is chosen for the Initiate Return custom action?",
+    "options": [
+     "Apex",
+     "Flow",
+     "Prompt Template",
+     "Invocable Method"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The action references the existing Initiate Return flow, so the type is Flow."
+   },
+   {
+    "question": "Why do the action and input/output descriptions matter?",
+    "options": [
+     "They are only documentation for admins",
+     "They are part of the prompt sent to the LLM, so they affect whether the agent picks and uses the action",
+     "They set the flow's API name",
+     "They control who can see the Sales app"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The descriptions are part of the prompt sent to the LLM. Clear descriptions help the agent identify the action and populate its inputs."
+   },
+   {
+    "question": "What should the input of the Initiate Return action be populated with?",
+    "options": [
+     "An Account name",
+     "An Order recordId",
+     "A Contact email",
+     "A Case number"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The input description says to populate the variable with an Order recordId. It is also marked Require Input to execute action."
+   },
+   {
+    "question": "Which steps must you complete after saving the custom action so it can be used in the Sales app?",
+    "options": [
+     "Commit Version and Activate",
+     "Deploy a change set only",
+     "Create a permission set only",
+     "Restart the org"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You click Commit Version and then Activate, each confirmed in a popup."
+   },
+   {
+    "question": "After the return is started for order 00000101, what is the Return Status field value?",
+    "options": [
+     "Initiated",
+     "Completed",
+     "Rejected",
+     "Blank"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Initiate Return flow updates Return Status to Initiated, visible on the Details tab of the order."
+   },
+   {
+    "question": "Which are true about Live Test Mode? Select all that apply.",
+    "options": [
+     "It shows how the agent plans its response using real data",
+     "The Interaction Summary shows the actions the agent used",
+     "The agent can use earlier conversation context in follow-up questions",
+     "LLM responses are always identical to the screenshots"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Live Test Mode shows planning and actions, and the agent keeps context, as when asking What is the oldest order?. Because an LLM is used, results can vary."
+   },
+   {
+    "question": "Which Setup path enables Agentforce Studio in the new org?",
+    "options": [
+     "Quick Find: Salesforce Go, then search for Agentforce Studio and Turn On",
+     "Quick Find: Flows, then Activate",
+     "Object Manager, then Orders",
+     "Profiles, then System Administrator"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Search Salesforce Go in Setup, find Agentforce Studio, click Get Started, Turn On and Confirm."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

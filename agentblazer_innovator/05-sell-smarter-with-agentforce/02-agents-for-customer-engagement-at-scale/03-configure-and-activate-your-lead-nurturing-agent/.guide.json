@@ -1,0 +1,248 @@
+{
+ "guide": {
+  "overview": "This unit walks you through the guided setup in Salesforce Go for building, testing, and activating a Lead Nurturing agent (Engagement template) for the fictional company Welo. You start the setup from Engagement Agent setup, enter the agent's key details, configure email messaging, preview the agent's responses to a lead, set qualification settings, and finally review and activate the agent. The unit takes about 30 minutes and is completed in your own Agentforce Playground, which expires, so finish while the org is active. Learning objectives: build a new agent and test the agent's responses.",
+  "key_learnings": [
+   {
+    "heading": "Build a New Sales Agent",
+    "points": [
+     "The guided setup experience of Salesforce Go streamlines creating, testing, and activating your agent.",
+     "In the Engagement Agent setup area, next to Build and Manage Agent, click Go. This step opens in the new Agentforce Studio feature.",
+     "In the guided setup, click Get Started, choose the Engagement template, then click Continue."
+    ]
+   },
+   {
+    "heading": "Getting Started (agent key details)",
+    "points": [
+     "Agent Name: Lead Nurturing.",
+     "Company Name: Welo.",
+     "Company Description: Welo is a premier provider of IT solutions and services, specializing in cutting-edge hardware and comprehensive services for managing data centers.",
+     "Click Save and Continue to move on."
+    ]
+   },
+   {
+    "heading": "Configure the Email Settings",
+    "points": [
+     "The agent sends an initial outreach email to each prospect and follows up with timely nudges if there is no reply.",
+     "In Email Settings you set the core messaging: a primary value proposition, proof points (Key Achievements), nudge settings, and message tone.",
+     "Primary Value Proposition: describes Welo as offering top-tier IT solutions and services for managing data centers, with a commitment to excellence and innovation.",
+     "Key Achievements: a 95% customer satisfaction rate, a retail CRM project that gave a 30% increase in sales and 25% better retention, and a healthcare patient management system that cut administrative costs by 20% and raised patient satisfaction scores by 15%.",
+     "Leave the nudge and additional settings as they are.",
+     "In the Preview Email section, click the Select a Lead field, choose Sandra Eberhard, and click Try it out. The response is grounded in the lead's account name and the information you provided.",
+     "Then click Continue."
+    ]
+   },
+   {
+    "heading": "Test Agent Responses",
+    "points": [
+     "This step configures how the agent responds to customer replies and queries.",
+     "You can optionally create a data library and add data sources. If you created a Data Library in setup, select it from the dropdown here.",
+     "In the Preview Agent section, select the lead Andy Young, click Try It Out, review the response, then click Continue.",
+     "A file data source can hold company return policies and product data so the agent can answer refund or product-related queries.",
+     "Content files added as data sources may take up to 24 hours to appear in agent responses."
+    ]
+   },
+   {
+    "heading": "Set Qualification Settings",
+    "points": [
+     "Qualification Settings evaluate potential customers and their level of interest, so you can prioritize those with the highest potential and manage outreach and follow-ups.",
+     "Toggle Qualification Status on.",
+     "Enter a Customer Profile describing the target: financial services industry (high demand for secure, scalable infrastructure) and prospects who have shown buying intent, such as engaging with demos or requesting pricing.",
+     "In Additional Data to Capture, search for and select Industry and Rating.",
+     "Click Continue."
+    ]
+   },
+   {
+    "heading": "Review and Activate the Agent",
+    "points": [
+     "The final step is to review all configurations and test how the agent handles initial outreach, sends nudges, and responds to customer queries, using the Preview Email section.",
+     "When satisfied, click Activate Agent to launch it."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Engagement template",
+    "definition": "The agent template chosen in the guided setup to build the Lead Nurturing agent."
+   },
+   {
+    "term": "Primary Value Proposition",
+    "definition": "The core message in Email Settings describing what the company offers and why it matters to prospects."
+   },
+   {
+    "term": "Key Achievements",
+    "definition": "Proof points (such as satisfaction rates and customer results) that the agent uses in its outreach emails."
+   },
+   {
+    "term": "Nudge",
+    "definition": "A timely follow-up email the agent sends when a prospect hasn't replied."
+   },
+   {
+    "term": "Data Library",
+    "definition": "A collection of data sources the agent uses to ground answers to customer queries."
+   },
+   {
+    "term": "Qualification Status",
+    "definition": "A toggle in Qualification Settings that enables the agent to evaluate leads and their interest level."
+   },
+   {
+    "term": "Customer Profile",
+    "definition": "A description of the ideal customer that guides the agent's qualification of prospects."
+   },
+   {
+    "term": "Additional Data to Capture",
+    "definition": "Fields (here Industry and Rating) the agent collects about leads during qualification."
+   },
+   {
+    "term": "Activate Agent",
+    "definition": "The final action in the guided setup that launches the agent."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Start setup from Engagement Agent setup: Build and Manage Agent > Go > Get Started > Engagement template > Continue.",
+   "Agent name Lead Nurturing, company Welo, then Save and Continue.",
+   "Email Settings: value proposition, key achievements, leave nudges, preview with Sandra Eberhard.",
+   "Test Agent Responses: optional data library, preview with Andy Young.",
+   "Content file data sources can take up to 24 hours to appear.",
+   "Qualification Settings: toggle Qualification Status, add Customer Profile, capture Industry and Rating.",
+   "Review everything, then click Activate Agent.",
+   "Remember the Agentforce Playground expires, so finish while it is active."
+  ],
+  "quiz": [
+   {
+    "question": "Which template do you choose in the guided setup to build the Lead Nurturing agent?",
+    "options": [
+     "Service",
+     "Engagement",
+     "Commerce",
+     "Custom blank agent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit instructs you to click the Engagement template and then Continue."
+   },
+   {
+    "question": "Which are the Getting Started values entered for the agent?",
+    "options": [
+     "Agent Name: Lead Nurturing",
+     "Company Name: Welo",
+     "Agent Name: SDR Bot",
+     "Company Name: Acme"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The agent name is Lead Nurturing and the company name is Welo. The other options are not used in the unit."
+   },
+   {
+    "question": "What does the Preview Email section let you do during Email Settings?",
+    "options": [
+     "Send real emails to all leads",
+     "Select a lead such as Sandra Eberhard and try out the initial outreach email grounded in the lead's account name and your inputs",
+     "Edit the lead's account record",
+     "Activate the agent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Preview shows a response for a selected lead before you move on; it does not send live emails or activate the agent."
+   },
+   {
+    "question": "Which lead is used in the Preview Agent section when testing agent responses to replies and queries?",
+    "options": [
+     "Sandra Eberhard",
+     "Andy Young",
+     "Welo Admin",
+     "No lead can be selected"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sandra Eberhard is used for the email preview; Andy Young is used in the Preview Agent step."
+   },
+   {
+    "question": "How long may it take for Content files added as data sources to appear in agent responses?",
+    "options": [
+     "Immediately",
+     "Up to 1 hour",
+     "Up to 24 hours",
+     "Up to 7 days"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit notes content files may take up to 24 hours to appear."
+   },
+   {
+    "question": "Which fields are selected under Additional Data to Capture in Qualification Settings?",
+    "options": [
+     "Industry",
+     "Rating",
+     "Annual Revenue",
+     "Lead Source"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit has you search for and select Industry and Rating."
+   },
+   {
+    "question": "What does the agent do in the Email Settings step by default regarding follow-ups?",
+    "options": [
+     "Sends only one email and never follows up",
+     "Sends an initial outreach email and follows up with nudges if there is no reply",
+     "Calls the prospect",
+     "Waits for the prospect to email first"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent sends initial outreach and timely nudges when there's no reply; you leave nudge settings as they are."
+   },
+   {
+    "question": "What is the purpose of the Qualification Settings step?",
+    "options": [
+     "To evaluate potential customers and their level of interest so you can prioritize and manage outreach and follow-ups",
+     "To delete leads",
+     "To change the company name",
+     "To build the data library"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Qualification Settings help evaluate leads and prioritize those with the highest potential."
+   },
+   {
+    "question": "What is the final action to launch the agent after reviewing configurations?",
+    "options": [
+     "Click Save and Continue",
+     "Click Try it out",
+     "Click Activate Agent",
+     "Click Get Started"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "After reviewing and testing, you click Activate Agent. The other buttons are used in earlier steps."
+   },
+   {
+    "question": "What should you do with the nudge and additional settings in Email Settings?",
+    "options": [
+     "Disable them",
+     "Leave them as they are",
+     "Set them to maximum",
+     "Delete them"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says to leave nudge and additional settings as they are."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,262 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce Coworker, an autonomous AI teammate built into the Salesforce global search bar. It is also available in Salesforce Lightning, Salesforce Mobile and standalone Agentforce Coworker apps. You learn what problem it solves and its key capabilities (Search, Ask, Act, Build, Resume). You also learn which data sources it connects to by default and which ones are optional. You then enable it in a Trailhead playground: assign the Agentforce Coworker Admin permission set, turn it on in Setup, and grant users access. Finally, you try it in a Pronto account-manager scenario. You ask reasoned questions, follow up with context, route a request to a specialized agent, and enable the Act toggle so it can update records after you confirm.",
+  "key_learnings": [
+   {
+    "heading": "The problem and what Agentforce Coworker is",
+    "points": [
+     "Teams switch between Salesforce, email and many other tools, copying data and hunting for answers. This is a tooling problem, not a people problem.",
+     "Traditional keyword search returns a list of records. It cannot reason across data, answer follow-ups or take action.",
+     "Agentforce Coworker is an autonomous AI teammate built into the Salesforce global search bar. It is accessible in Salesforce Lightning, Salesforce Mobile and the standalone Agentforce Coworker apps.",
+     "It is designed headless-first: it is not tied to one UI and operates via APIs. It can also run inside other Salesforce apps behind the scenes.",
+     "It works immediately with CRM data, with no implementation or professional services. It can be enabled in Setup in a few steps.",
+     "Users search, ask and act in natural language from the search bar and the Ask button.",
+     "Unlike Einstein Search, which only returns keyword-matched records, Agentforce Coworker reasons across data to give answers and acts by routing requests to specialized AI agents."
+    ]
+   },
+   {
+    "heading": "Key capabilities",
+    "points": [
+     "Search: searches Salesforce CRM data for ranked results plus a short AI-generated answer. If admins enable external sources such as Google Drive, users can sign in with their own accounts to search them too.",
+     "Ask: holds a multiturn conversation, keeps context, and returns a synthesized answer with suggested next steps.",
+     "Act: routes the request to the right AI agent. If admins enable it, users can also create or update records, within their existing permissions.",
+     "Build: creates templated, reusable Skills from successful conversations. Skills combine instructions, context, agents and tools into shareable workflows.",
+     "Resume: returns to prior interactions via the History panel so you can pick up where you left off."
+    ]
+   },
+   {
+    "heading": "Data sources and security",
+    "points": [
+     "Salesforce CRM data (Accounts, Opportunities, Contacts, Cases and custom objects) works out of the box with no setup.",
+     "Optional sources, connected by admins in Setup: Slack (messages and channels), Data 360 objects (data model objects you ingested), Google Drive (files), Gmail (email messages) and Google Calendar (events).",
+     "Google Workspace sources use federated search. External systems are queried in real time at query time, with no data ingestion or indexing. The exception is data already ingested by Data 360.",
+     "For external sources like Google Workspace, each user signs in with their own account, so results reflect their individual access.",
+     "Agentforce Coworker never bypasses the security model. Sharing rules, profiles, permission sets and Data 360 policies all apply.",
+     "Admins can turn off or remove an additional data source at any time, which stops Coworker searching it for the whole org."
+    ]
+   },
+   {
+    "heading": "Setting up Agentforce Coworker",
+    "points": [
+     "Create a custom Trailhead Agentforce Coworker Playground (Create Playground, then Yes, Create Playground, then Launch). Note the expiration date, because you lose your work if the org expires before you finish.",
+     "In Setup, go to Users, open your user, and under Permission Set Assignments choose Edit Assignments. Add the Agentforce Coworker Admin permission set and Save.",
+     "In Setup Quick Find, search Agentforce Coworker and open Setup. Set the Turn on Agentforce Coworker toggle to On, then click Turn On in the disclaimer window. This can take a minute or two.",
+     "The Manage Data section offers Add Existing Data and Connect External Data.",
+     "Access is controlled through the Permission Set Group for Agentforce Coworker. In Manage Users, click Manage next to Manage Access to Agentforce Coworker, check the user, click Assign, then Done."
+    ]
+   },
+   {
+    "heading": "Using it: context, orchestration and updating records",
+    "points": [
+     "In the Sales app, click Ask next to the global search bar. A question such as asking about the Charity Night campaign results for Harvest Table Kitchen returns a reasoned answer with inline citations that link to the records.",
+     "Follow-up questions keep context, so you do not repeat the account name. If the output is not a table, ask it to put the info into a table. Generative AI presentation varies.",
+     "Agentforce Coworker is the front door to specialized agents (analytics, sales coaching, customer service, account management and more). It routes requests to enabled agents and surfaces their responses in one place. An example is asking an agent for a customer sentiment score.",
+     "By default it does not update records directly. Asking for an update returns a message saying it cannot edit records.",
+     "To enable updates: in Setup, open Agentforce Coworker, and in Manage Data check Add Existing Data. In the Salesforce row, turn the Act toggle On. It can then edit or update up to 15 records in one command. Refresh the browser afterward.",
+     "Updates require you to click Confirm. Records are created or modified with the current user's permissions, which are checked only when the user confirms. If permissions are insufficient, the create or update fails."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Coworker",
+    "definition": "An autonomous AI teammate built into the Salesforce global search bar that searches, answers questions and acts by routing to specialized agents."
+   },
+   {
+    "term": "Headless-first",
+    "definition": "A design approach in which Coworker is not tied to any single UI. It operates via APIs and meets users in the surfaces where they work."
+   },
+   {
+    "term": "Federated search",
+    "definition": "Search that pulls information from external systems at query time, with no data ingestion or indexing. Google Drive, Gmail and Google Calendar use it."
+   },
+   {
+    "term": "Skills",
+    "definition": "Templated, reusable workflows created with the Build capability. They combine instructions, context, agents and tools."
+   },
+   {
+    "term": "History panel",
+    "definition": "The place where users return to prior Coworker interactions (Resume capability)."
+   },
+   {
+    "term": "Agentforce Coworker Admin",
+    "definition": "The permission set you assign to your user so you can configure Agentforce Coworker."
+   },
+   {
+    "term": "Act toggle",
+    "definition": "A setting in the Manage Data section (Salesforce row) that lets Coworker create or update records, up to 15 per command."
+   },
+   {
+    "term": "Data 360 objects",
+    "definition": "Data model objects (DMOs) ingested into Data 360 that admins can optionally connect as a Coworker data source."
+   },
+   {
+    "term": "Agent orchestration",
+    "definition": "Coworker acting as the front door that routes requests to the right specialized AI agent and returns the response in one place."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what Agentforce Coworker is and where it is accessible.",
+   "I can contrast Agentforce Coworker with Einstein Search.",
+   "I can name the five capabilities: Search, Ask, Act, Build, Resume.",
+   "I can list default versus optional data sources.",
+   "I understand federated search and per-user Google sign-in.",
+   "I know the setup steps: permission set, turn on in Setup, grant access via Manage Users.",
+   "I know how to enable Act and that it is limited to 15 records per command.",
+   "I know permissions are checked on Confirm and that the security model is never bypassed.",
+   "I understand that Coworker routes requests to specialized agents."
+  ],
+  "quiz": [
+   {
+    "question": "What best distinguishes Agentforce Coworker from Einstein Search?",
+    "options": [
+     "Coworker only returns keyword-matched records",
+     "Coworker reasons across data to give answers and can act by routing to AI agents",
+     "Coworker requires a custom implementation project",
+     "Coworker works only in the standalone app"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Einstein Search returns only keyword-matched records. Coworker understands the question, synthesizes answers and acts by routing to specialized agents. It needs no implementation and is also available in Lightning, Mobile and the global search bar."
+   },
+   {
+    "question": "Which data source is available out of the box with no setup?",
+    "options": [
+     "Slack",
+     "Google Drive",
+     "Salesforce CRM data",
+     "Gmail"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Salesforce CRM data (Accounts, Opportunities, Contacts, Cases, custom objects) works out of the box. Slack, Data 360 and Google sources are optional and set up by admins."
+   },
+   {
+    "question": "Which are optional data sources an admin can connect? (Select all that apply.)",
+    "options": [
+     "Slack",
+     "Data 360 objects",
+     "Google Calendar",
+     "Salesforce Accounts"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Slack, Data 360 and Google Workspace sources (Drive, Gmail, Calendar) are optional. Accounts are part of the default CRM data."
+   },
+   {
+    "question": "How does Coworker search Google Drive, Gmail and Google Calendar?",
+    "options": [
+     "By ingesting and indexing all the data into Salesforce first",
+     "By federated search at query time using each user's own Google account",
+     "By using one shared admin account for all users",
+     "By exporting files nightly"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Google Workspace uses federated search. It queries the external systems in real time with no ingestion, and each user signs in with their own account, so results reflect their individual access."
+   },
+   {
+    "question": "Which permission set do you assign to your user so you can configure Agentforce Coworker?",
+    "options": [
+     "Agentforce Coworker Admin",
+     "Sales Cloud User",
+     "System Integration",
+     "Einstein Search Admin"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit has you add Agentforce Coworker Admin from Available to Enabled Permission Sets on your user."
+   },
+   {
+    "question": "Which Coworker capability creates reusable, shareable workflows from successful conversations?",
+    "options": [
+     "Search",
+     "Resume",
+     "Build",
+     "Ask"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Build creates templated Skills that combine instructions, context, agents and tools. Resume returns to prior interactions through the History panel, and Ask holds multiturn conversations."
+   },
+   {
+    "question": "By default, what happens when you ask Coworker to update a contact's phone number?",
+    "options": [
+     "It updates it immediately",
+     "It says it can't directly edit records",
+     "It deletes the contact",
+     "It asks Slack to do it"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Updating records is not enabled by default. An admin must turn the Act toggle on in the Salesforce row of Manage Data."
+   },
+   {
+    "question": "After Act is enabled, how many records can Coworker create or update in a single command?",
+    "options": [
+     "1",
+     "5",
+     "15",
+     "200"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit states Coworker can edit or update up to 15 records in a single command."
+   },
+   {
+    "question": "When are the user's permissions checked for a create or update action?",
+    "options": [
+     "When the user types the prompt",
+     "When the admin enables Act",
+     "Only when the user clicks Confirm; insufficient permissions make the action fail",
+     "Never, because Coworker uses admin permissions"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Coworker uses the current user's permissions but checks them only when the user confirms. It never bypasses the security model."
+   },
+   {
+    "question": "Which statements about security are true? (Select all that apply.)",
+    "options": [
+     "Sharing rules and profiles still apply",
+     "Admins can turn off an added data source for the whole org",
+     "Coworker ignores permission sets for external data",
+     "Data 360 policies apply"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Coworker never bypasses the security model: sharing rules, profiles, permission sets and Data 360 policies apply. Admins can disable or remove a source at any time."
+   },
+   {
+    "question": "After you ask about the Charity Night campaign, you type 'Compare it vs all the other promotions for this account'. Why does this work?",
+    "options": [
+     "Coworker keeps conversation context, so you don't need to repeat the account",
+     "It reruns a keyword search",
+     "The account is saved as a Skill",
+     "The History panel auto-fills it"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Ask capability is multiturn and keeps context, so follow-ups don't need the account name repeated."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,251 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project for Coral Cloud Resorts. You extend the New Guest Newsletter prompt template by building a Template-Triggered Prompt Flow in Flow Builder. The flow gets all `Experience` records, loops through them, and uses an Add Prompt Instructions element to format each experience's name, location and description. You then activate the flow, insert it into the prompt template in Prompt Builder as a resource, save a new version, preview the result with a reservation and the Family Karaoke Night experience, and activate the template. The newsletter then lists several experiences, such as yoga and karaoke night, instead of just one. The project takes about 15 minutes and runs in a Prompt Builder-Copilot-AI Service Playground org, which expires. Finish the badge while the org is active.",
+  "key_learnings": [
+   {
+    "heading": "Create a Template-Triggered Prompt Flow",
+    "points": [
+     "Open the App Launcher, search for auto, and select Automation. In the Flows panel click New.",
+     "In Search automations, enter prompt and select Template-Triggered Prompt Flow.",
+     "Leave the input type as Manual Inputs.",
+     "The purpose of the flow is to include all the experiences guests can take part in during their stay, because a stay often has more than one event."
+    ]
+   },
+   {
+    "heading": "Add a Get Records element",
+    "points": [
+     "Click Add element between Start and End, then type Get and select Get Records. It retrieves the experiences and stores them in a collection.",
+     "Label: `Guest Experience`. API Name: `Guest_Experience`. Description: Get all experience data.",
+     "Object: `Experience`.",
+     "Condition Requirements: None - Get All Experience Records. Sort Order: Not Sorted. How Many Records to Store: All records.",
+     "Click Save and name the flow. Flow Label: Get Experience Newsletter Data. Flow API Name: `Get_Experience_Newsletter_Data`. Description: Filter all guest experience data to return to guests."
+    ]
+   },
+   {
+    "heading": "Add a Loop element",
+    "points": [
+     "After Get Records, click Add element, type Loop and select the Loop element. This lets you look at each item in the collection individually.",
+     "Label: `Loop Experiences`. API Name: `Loop_Experiences`. Description: Loop through the collection of guest experiences.",
+     "Collection Variable: Experiences from Guest Experience. Click Save."
+    ]
+   },
+   {
+    "heading": "Add Prompt Instructions and activate",
+    "points": [
+     "Template-triggered flows can create prompt instructions. These gather data and text in Flow Builder and pass them to Prompt Builder.",
+     "In the For Each path of the loop, click Add element, type add and select Add Prompt Instructions.",
+     "Label: Send Experience Details to the Prompt Template. API Name: `Send_Experience_Details_to_the_Prompt_Template`. Description: Add all qualifying experience details to the prompt instructions.",
+     "Paste the formatted text into Prompt Instructions, using `Loop_Experiences.Name`, `Loop_Experiences.Location__c` and `Loop_Experiences.Description__c`.",
+     "Click Save, then Activate. The flow must be activated before Prompt Builder can use it."
+    ]
+   },
+   {
+    "heading": "Add the flow to the prompt template",
+    "points": [
+     "Exit Flow Builder and return to Setup. In Quick Find enter prompt and click Prompt Builder. Select the New Guest Newsletter template. If Prompt Builder is already open in another window, refresh the page.",
+     "Delete the existing experience merge fields: Experience Name: `Input:Experience.Name`, Experience Location: `Input:Experience.Location__c` and Experience Details: `Input:Experience.Description__c`.",
+     "In their place, click Insert Resource and select Flows > Get Experience Newsletter Data. This inserts `Flow:Get_Experience_Newsletter_Data` into the template.",
+     "Click Save As, then Save as a New Version.",
+     "The template still uses reservation merge fields such as `Input:Reservation.External_Guest__r.First_Name__c`, `Input:Reservation.Check_in_Date__c`, `Input:Reservation.Check_out_Date__c` and `Input:Reservation.Room_Type__c`. The flow resource follows the line that introduces the experiences."
+    ]
+   },
+   {
+    "heading": "Test and activate the prompt",
+    "points": [
+     "In the Reservation field type er and select any reservation.",
+     "In the Experience field type Family and select Family Karaoke Night.",
+     "Click Preview. The output now includes the yoga experience as well as the karaoke night, because the flow supplies all experiences.",
+     "Click Activate to make the template available."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Template-Triggered Prompt Flow",
+    "definition": "A flow type in Flow Builder that a prompt template calls. It can build prompt instructions and pass data and text to Prompt Builder."
+   },
+   {
+    "term": "Get Records",
+    "definition": "A flow element that retrieves records from an object and stores them, here as a collection of `Experience` records."
+   },
+   {
+    "term": "Loop element",
+    "definition": "A flow element that goes through each item of a collection one at a time, using a For Each path."
+   },
+   {
+    "term": "Add Prompt Instructions",
+    "definition": "A flow element, available in template-triggered flows, that formats data and text and sends it to the prompt template."
+   },
+   {
+    "term": "Insert Resource",
+    "definition": "A Prompt Builder button that inserts merge fields, flows and other resources into a prompt template."
+   },
+   {
+    "term": "Save as a New Version",
+    "definition": "A Prompt Builder option, under Save As, that saves changes as a new version of the template."
+   },
+   {
+    "term": "Prompt Builder",
+    "definition": "The Setup tool where you create, preview and activate prompt templates."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Prompt Instructions text in the flow",
+    "language": "text",
+    "code": "(Experience Name: {!Loop_Experiences.Name},\n Experience Location:{!Loop_Experiences.Location__c} ,\n Experience Details: {!Loop_Experiences.Description__c})"
+   },
+   {
+    "title": "Flow resource in the prompt template",
+    "language": "text",
+    "code": "Include a bulleted list of the experiences available during the guests stay, including the description and the locations. The experiences are as follows:\n\nFlow:Get_Experience_Newsletter_Data"
+   }
+  ],
+  "revision_checklist": [
+   "I can create a Template-Triggered Prompt Flow from Automation in the App Launcher.",
+   "I can configure Get Records for `Experience` to return all records.",
+   "I can add a Loop over the `Guest_Experience` collection.",
+   "I can add Add Prompt Instructions in the For Each path with the Name, Location and Description resources.",
+   "I know the flow must be saved and activated before Prompt Builder can use it.",
+   "I can replace the `Input:Experience` merge fields with the flow using Insert Resource.",
+   "I remember to Save As a New Version, preview with a reservation and Family Karaoke Night, and click Activate.",
+   "I know the playground org expires, so I should finish the badge while it is active."
+  ],
+  "quiz": [
+   {
+    "question": "Which flow type do you create in this project to feed experience data to a prompt template?",
+    "options": [
+     "Screen Flow",
+     "Template-Triggered Prompt Flow",
+     "Record-Triggered Flow",
+     "Scheduled-Triggered Flow"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A Template-Triggered Prompt Flow can create prompt instructions and pass data from Flow Builder to Prompt Builder. The other types are not used here."
+   },
+   {
+    "question": "Why do you add a Loop element after the Get Records element?",
+    "options": [
+     "To sort the records alphabetically",
+     "To delete duplicate experiences",
+     "To look at each experience in the collection individually",
+     "To activate the flow"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Get Records stores all experiences in a collection. The loop processes each item so its details can be formatted individually."
+   },
+   {
+    "question": "Which element, placed in the loop's For Each path, sends formatted experience details to Prompt Builder?",
+    "options": [
+     "Add Prompt Instructions",
+     "Assignment",
+     "Decision",
+     "Create Records"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Add Prompt Instructions element, unique to template-triggered flows, gathers text and data and passes them to the prompt template."
+   },
+   {
+    "question": "Which Get Records settings does the project use?",
+    "options": [
+     "Object `Experience`, None - Get All Experience Records, Not Sorted, All records",
+     "Object `Reservation`, a filter on the guest, sorted by check-in date, first record only",
+     "Object `Experience`, a filter on the guest, sorted by name, first record only",
+     "Object `Account`, None - Get All Records, Not Sorted, All records"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The flow retrieves all `Experience` records, with no conditions, no sort order, and all records stored."
+   },
+   {
+    "question": "What must you do before the flow can be used in Prompt Builder?",
+    "options": [
+     "Delete the loop",
+     "Click Save, then Activate",
+     "Export it as a package",
+     "Nothing, drafts show automatically"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The flow is saved and activated in Flow Builder, which makes it available as a resource in Prompt Builder."
+   },
+   {
+    "question": "How do you add the flow to the New Guest Newsletter template?",
+    "options": [
+     "Type the flow name manually without a resource",
+     "Use Insert Resource and select Flows > Get Experience Newsletter Data",
+     "Copy the flow XML into the template",
+     "Add it from Setup > Process Automation"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "After you delete the old `Input:Experience` merge fields, Insert Resource > Flows inserts `Flow:Get_Experience_Newsletter_Data`."
+   },
+   {
+    "question": "Which text do you delete from the template before inserting the flow?",
+    "options": [
+     "The Reservation check-in and check-out lines",
+     "The `Input:Experience.Name`, `Input:Experience.Location__c` and `Input:Experience.Description__c` lines",
+     "The whole instructions section",
+     "The final call to action"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The flow replaces the single-experience merge fields, so only those three lines are removed."
+   },
+   {
+    "question": "After previewing with Family Karaoke Night selected, what do you expect to see?",
+    "options": [
+     "Only the karaoke night",
+     "Only the reservation details",
+     "An error because the experience is already chosen",
+     "Both the yoga experience and the karaoke night"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The flow returns all experience records, so the output includes the yoga experience as well as the karaoke night."
+   },
+   {
+    "question": "Which steps are required after editing the template to finish the project? Select all that apply.",
+    "options": [
+     "Click Save As, then Save as a New Version",
+     "Preview with a reservation and an experience",
+     "Click Activate",
+     "Delete the flow"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "You save a new version, test with Preview, then activate the template. Deleting the flow would break the template."
+   },
+   {
+    "question": "What is the API name of the flow created in this project?",
+    "options": [
+     "`Guest_Experience`",
+     "`Loop_Experiences`",
+     "`Get_Experience_Newsletter_Data`",
+     "`Send_Experience_Details_to_the_Prompt_Template`"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "`Get_Experience_Newsletter_Data` is the flow API name. The other three are API names of the Get Records, Loop and Add Prompt Instructions elements."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

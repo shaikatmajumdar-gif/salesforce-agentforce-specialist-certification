@@ -1,0 +1,251 @@
+{
+ "guide": {
+  "overview": "This unit explains how admins set up Meeting Concierge so advisors get a useful Agentforce-powered meeting experience. Admins build and publish meeting playbook definitions in the low-code Playbook Builder, which has three steps: Define, Configure, and Assign & Activate. They can start from scratch or clone a template, such as Periodic Review or Sales Prospecting in Agentforce for Financial Services. Admins also clone and activate the Create Meeting from Event template flow. It automatically creates meeting playbooks from calendar events that include a client attendee. The basic steps for turning on Meeting Concierge aren't covered here. They're in Set Up Meeting Concierge in Salesforce Help.",
+  "key_learnings": [
+   {
+    "heading": "Why admin setup matters",
+    "points": [
+     "Before users can simplify meeting prep and follow-up, admins create and publish meeting playbook definitions, configure AI prompts and action plans, and assign playbooks to user profiles.",
+     "These decisions shape which meeting types appear, how content is generated, and which actions are available at each stage.",
+     "Turning on Meeting Concierge is not covered in this unit. See Set Up Meeting Concierge in Salesforce Help."
+    ]
+   },
+   {
+    "heading": "Playbook Builder: the three steps",
+    "points": [
+     "The Playbook Builder is a guided, low-code tool. It defines the AI prompts, Agentforce actions, and stages standard to each type of meeting.",
+     "The steps are Define, Configure, and Assign & Activate."
+    ]
+   },
+   {
+    "heading": "Define step",
+    "points": [
+     "Admins set the playbook name and description.",
+     "Admins review the included meeting stages. There are always three predefined stages: Pre-Meeting Preparation, In-Meeting Facilitation, and Post-Meeting Follow-Up."
+    ]
+   },
+   {
+    "heading": "Configure step",
+    "points": [
+     "Admins customize the components, prompt templates, action plan templates, and Agentforce actions for each stage.",
+     "The Prompt Template Selector and Action Plans Selector assign company-approved templates to components.",
+     "A visual editor shows how each stage appears to users.",
+     "Admins can remove some stage components, but others are required."
+    ]
+   },
+   {
+    "heading": "Assign & Activate step",
+    "points": [
+     "Admins publish the playbook and grant access to specific permission sets.",
+     "With the right permission sets, users see only the meeting experiences that apply to their role.",
+     "Admins can access all playbook definitions regardless of the permission sets selected.",
+     "Users can't create a meeting playbook from a definition until an admin fully configures and activates it."
+    ]
+   },
+   {
+    "heading": "Starting from a template",
+    "points": [
+     "Admins can build a definition from scratch or customize a template included with Meeting Concierge.",
+     "Agentforce for Financial Services includes Periodic Review, for annual and quarterly client meetings, with preloaded review-focused prompt templates and action plans.",
+     "It also includes Sales Prospecting, for new business meetings, with preloaded prospect-focused prompts and actions.",
+     "Admins can clone and customize these templates to fit their organization's needs and workflows."
+    ]
+   },
+   {
+    "heading": "Connecting meetings to user calendars",
+    "points": [
+     "Meeting Concierge includes a template flow, Create Meeting from Event. It spares users from manually creating a meeting playbook for each client interaction.",
+     "When a new event includes a client attendee, the flow identifies the client's associated household record. It then selects the appropriate meeting playbook definition and creates a meeting playbook record automatically.",
+     "The new meeting playbook appears on the Meeting Concierge home page.",
+     "Admins clone and activate the template flow, then customize the clone. They can adjust event categories, household association logic, and how meeting types map to meeting playbook definitions."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Meeting Concierge",
+    "definition": "An Agentforce feature that simplifies the meeting lifecycle: pre-meeting preparation, in-meeting facilitation, and post-meeting follow-up."
+   },
+   {
+    "term": "Playbook Builder",
+    "definition": "The guided, low-code tool admins use to create meeting playbook definitions in three steps: Define, Configure, and Assign & Activate."
+   },
+   {
+    "term": "Meeting playbook definition",
+    "definition": "The admin-built configuration for a type of meeting. It holds the AI prompts, Agentforce actions, and stages that meeting playbooks are created from."
+   },
+   {
+    "term": "Meeting playbook",
+    "definition": "The record a user works from for a specific meeting. It's created from a meeting playbook definition, manually or by flow."
+   },
+   {
+    "term": "Prompt Template Selector",
+    "definition": "A Configure-step tool for assigning company-approved prompt templates to stage components."
+   },
+   {
+    "term": "Action Plans Selector",
+    "definition": "A Configure-step tool for assigning company-approved action plan templates to stage components."
+   },
+   {
+    "term": "Periodic Review",
+    "definition": "An Agentforce for Financial Services definition template for annual and quarterly client meetings."
+   },
+   {
+    "term": "Sales Prospecting",
+    "definition": "An Agentforce for Financial Services definition template for new business meetings."
+   },
+   {
+    "term": "Create Meeting from Event",
+    "definition": "A template flow that automatically creates a meeting playbook when a new calendar event includes a client attendee."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three Playbook Builder steps and what is done in each.",
+   "List the three predefined meeting stages.",
+   "Explain that the Prompt Template Selector and Action Plans Selector assign company-approved templates.",
+   "Explain why users can't use a definition until it's fully configured and activated.",
+   "Describe the Periodic Review and Sales Prospecting templates.",
+   "Describe what triggers the Create Meeting from Event flow and what it does.",
+   "Remember that admins clone, activate, and customize the template flow.",
+   "Remember that admins see all playbook definitions regardless of permission sets."
+  ],
+  "quiz": [
+   {
+    "question": "What do admins define in the Configure step of the Playbook Builder?",
+    "options": [
+     "The playbook name and description",
+     "The prompt templates, action plan templates, and Agentforce actions for each component in each stage",
+     "The permission sets that can access the meeting playbook definition",
+     "The flow that creates meeting playbooks from details in calendar events"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Configure step is where admins customize components and assign prompt templates, action plan templates, and Agentforce actions for each stage. Name and description belong to Define. Permission sets belong to Assign & Activate. The calendar flow is set up separately from the Playbook Builder."
+   },
+   {
+    "question": "What triggers the Create Meeting from Event flow to create a meeting playbook?",
+    "options": [
+     "A user launches a meeting session from the Meeting Concierge home page.",
+     "An admin publishes a new meeting playbook definition.",
+     "A new calendar event is created with a client attendee.",
+     "A client record is updated with a new life event."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The flow runs when a new event includes a client attendee. It then finds the household, selects a definition, and creates the meeting playbook. The other options aren't triggers."
+   },
+   {
+    "question": "Which are the three steps of the Playbook Builder, in order?",
+    "options": [
+     "Define, Configure, Assign & Activate",
+     "Configure, Define, Publish",
+     "Create, Test, Deploy",
+     "Define, Assign, Configure"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Playbook Builder walks through Define, Configure, and then Assign & Activate."
+   },
+   {
+    "question": "Which stages are always predefined in a meeting playbook definition?",
+    "options": [
+     "Pre-Meeting Preparation, In-Meeting Facilitation, and Post-Meeting Follow-Up",
+     "Prospecting, Review, and Closing",
+     "Define, Configure, and Activate",
+     "Scheduling, Meeting, and Billing"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Define step shows three predefined stages that follow the meeting lifecycle. Define, Configure, and Activate are Playbook Builder steps, not stages."
+   },
+   {
+    "question": "Which tasks are done in the Assign & Activate step? (Select all that apply.)",
+    "options": [
+     "Publishing the playbook",
+     "Granting access to specific permission sets",
+     "Assigning prompt templates to components",
+     "Reviewing the predefined stages"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Assign & Activate is for publishing and granting permission set access. Assigning prompt templates happens in Configure, and reviewing stages happens in Define."
+   },
+   {
+    "question": "A user can't create a meeting playbook from a definition. What is a likely reason?",
+    "options": [
+     "The definition hasn't been fully configured and activated by an admin.",
+     "The user has too many permission sets.",
+     "The definition is based on a template.",
+     "The Create Meeting from Event flow was cloned."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Users can't create a meeting playbook from a definition until an admin fully configures and activates it. Using a template or cloning the flow doesn't prevent this."
+   },
+   {
+    "question": "Which meeting playbook definition template supports annual and quarterly client meetings?",
+    "options": [
+     "Sales Prospecting",
+     "Periodic Review",
+     "Create Meeting from Event",
+     "Post-Meeting Follow-Up"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Periodic Review is for annual and quarterly client meetings. Sales Prospecting is for new business meetings. Create Meeting from Event is a flow, and Post-Meeting Follow-Up is a stage."
+   },
+   {
+    "question": "What should an admin do to start using calendar-based automatic meeting playbook creation?",
+    "options": [
+     "Clone and activate the Create Meeting from Event template flow, then customize it",
+     "Ask each user to build a meeting playbook manually",
+     "Remove the Pre-Meeting Preparation stage",
+     "Grant all users admin access to every definition"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Admins clone and activate the template flow, then customize event categories, household association logic, and meeting type mapping."
+   },
+   {
+    "question": "What does the Create Meeting from Event flow do after it sees a new event with a client attendee? (Select all that apply.)",
+    "options": [
+     "Identifies the client's associated household record",
+     "Selects the appropriate meeting playbook definition",
+     "Creates a meeting playbook record",
+     "Deletes the calendar event"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The flow finds the household, selects a definition, and creates the meeting playbook, which appears on the Meeting Concierge home page. It doesn't delete events."
+   },
+   {
+    "question": "Which statement about stage components in the Configure step is true?",
+    "options": [
+     "Admins can remove some components, but others are required.",
+     "Admins can remove any component.",
+     "Components can't be changed.",
+     "Only users can remove components."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Configure step lets admins remove some components, but others are required. A visual editor shows how each stage appears to users."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,197 @@
+{
+ "guide": {
+  "overview": "The text captured for this unit is a website Cookie Consent Manager, not Agentforce lesson material. It explains the three kinds of cookies the site uses (required, functional and advertising), gives examples of each, and says which categories a visitor can turn on or off. The page URL points to an Agentforce guardrails topic, but the captured text says nothing about agents or guardrails. This guide therefore covers only what the text states. For agent guardrails, revise from the actual lesson content.",
+  "key_learnings": [
+   {
+    "heading": "Three cookie categories",
+    "points": [
+     "The site uses three kinds of cookies: required, functional and advertising.",
+     "You can choose whether functional and advertising cookies apply. Required cookies are not listed as optional.",
+     "You can click each category in the consent manager to read about it and to change the default settings.",
+     "A Privacy Statement link is provided for more information."
+    ]
+   },
+   {
+    "heading": "Required cookies",
+    "points": [
+     "Required cookies are necessary for basic website functionality.",
+     "Examples: session cookies needed to transmit the website, authentication cookies and security cookies.",
+     "They are the one category the visitor cannot choose to turn off."
+    ]
+   },
+   {
+    "heading": "Functional cookies",
+    "points": [
+     "Functional cookies enhance functions, performance and services on the website.",
+     "Examples: cookies used to analyze site traffic, cookies used for market research, and cookies used to display advertising that is not directed to a particular individual.",
+     "The visitor can choose whether they apply."
+    ]
+   },
+   {
+    "heading": "Advertising cookies",
+    "points": [
+     "Advertising cookies track activity across websites to understand a viewer's interests and direct specific marketing to them.",
+     "Examples: cookies used for remarketing and interest-based advertising.",
+     "The visitor can choose whether they apply.",
+     "Key difference from functional cookies: functional cookies may display advertising that is not directed to a particular individual. Advertising cookies track across websites to target a viewer's interests."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Required cookies",
+    "definition": "Cookies necessary for basic website functionality, such as session, authentication and security cookies."
+   },
+   {
+    "term": "Functional cookies",
+    "definition": "Cookies that enhance functions, performance and services on the website, such as traffic analysis, market research and non-individually-directed advertising."
+   },
+   {
+    "term": "Advertising cookies",
+    "definition": "Cookies that track activity across websites to understand a viewer's interests and direct specific marketing, such as remarketing and interest-based advertising."
+   },
+   {
+    "term": "Cookie Consent Manager",
+    "definition": "The interface where a visitor reviews each cookie category and changes the default settings."
+   },
+   {
+    "term": "Remarketing",
+    "definition": "An example use of advertising cookies, where activity across websites is used to direct marketing to a viewer."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three cookie categories: required, functional and advertising.",
+   "State which categories the visitor can choose to apply: functional and advertising.",
+   "Give two examples of required cookies.",
+   "Give two examples of functional cookies.",
+   "Give two examples of advertising cookies.",
+   "Explain how functional advertising differs from advertising cookies.",
+   "Remember that the consent manager lets you view each category and change default settings."
+  ],
+  "quiz": [
+   {
+    "question": "How many kinds of cookies does the site say it uses, and what are they?",
+    "options": [
+     "Two: required and optional",
+     "Three: required, functional and advertising",
+     "Three: required, analytics and marketing",
+     "Four: required, functional, advertising and social"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The text says the site uses three kinds of cookies: required, functional and advertising."
+   },
+   {
+    "question": "Which cookie categories can the visitor choose whether to apply?",
+    "options": [
+     "Required and functional",
+     "Required and advertising",
+     "Functional and advertising",
+     "All three categories"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The text says you can choose whether functional and advertising cookies apply. Required cookies are necessary for basic functionality."
+   },
+   {
+    "question": "Which of these is an example of a required cookie?",
+    "options": [
+     "A remarketing cookie",
+     "An authentication cookie",
+     "A market research cookie",
+     "An interest-based advertising cookie"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Required examples are session cookies needed to transmit the website, authentication cookies and security cookies. The other options belong to the functional or advertising categories."
+   },
+   {
+    "question": "Which uses are listed as examples of functional cookies? Select all that apply.",
+    "options": [
+     "Analyzing site traffic",
+     "Market research",
+     "Displaying advertising not directed to a particular individual",
+     "Remarketing"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Functional cookies cover traffic analysis, market research and advertising not directed to a particular individual. Remarketing is an advertising cookie example."
+   },
+   {
+    "question": "What do advertising cookies do?",
+    "options": [
+     "Transmit the website session",
+     "Track activity across websites to understand interests and direct specific marketing",
+     "Secure the login process",
+     "Improve site performance only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Advertising cookies track activity across websites to understand a viewer's interests and direct them specific marketing. Session transmission and security belong to required cookies."
+   },
+   {
+    "question": "A cookie displays advertising that is NOT directed to a particular individual. Which category does the text place it in?",
+    "options": [
+     "Required",
+     "Functional",
+     "Advertising",
+     "None of them"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The text lists cookies used to display advertising not directed to a particular individual as a functional cookie example. Advertising cookies direct marketing based on a viewer's interests."
+   },
+   {
+    "question": "Why are required cookies not something the visitor can opt out of?",
+    "options": [
+     "They are used for remarketing",
+     "They are necessary for basic website functionality",
+     "They are only used for market research",
+     "They have no examples"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The text describes required cookies as necessary for basic website functionality, and only functional and advertising cookies are described as choosable."
+   },
+   {
+    "question": "Which are examples of advertising cookies? Select all that apply.",
+    "options": [
+     "Remarketing cookies",
+     "Interest-based advertising cookies",
+     "Security cookies",
+     "Site traffic analysis cookies"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Remarketing and interest-based advertising are listed advertising examples. Security cookies are required, and traffic analysis is functional."
+   },
+   {
+    "question": "What can a visitor do in the Cookie Consent Manager?",
+    "options": [
+     "Only read about cookies, with no changes possible",
+     "Click each category to find out more and change the default settings",
+     "Delete the website",
+     "Disable required cookies only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The text says you can click on the different cookie categories to find out more and to change the default settings."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

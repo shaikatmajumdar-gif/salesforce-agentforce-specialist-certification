@@ -1,0 +1,222 @@
+{
+ "guide": {
+  "overview": "This unit shows how to build the first half of an inbound voice setup in Agentforce. You create an Agentforce Service Agent in Agentforce Studio, add a telephony connection, choose and tune a voice persona in Voice Settings, then save, commit a version and activate the agent. The next unit builds the flow that routes calls to this agent. Setup takes about 5 minutes to read, and the unit ends with a challenge worth 100 points.",
+  "key_learnings": [
+   {
+    "heading": "Big picture: two-step voice setup",
+    "points": [
+     "Handling inbound calls with Agentforce takes two steps. Step 1 is to create an Agentforce agent configured to receive and respond to voice calls. Step 2 is to build a flow that connects the agent to telephony routing.",
+     "This unit covers step 1. The next unit covers the flow, which decides how calls reach the agent, how customer context is captured, and when to hand off to a human representative.",
+     "Agentforce must be enabled in your org before you can create agents."
+    ]
+   },
+   {
+    "heading": "Create the agent",
+    "points": [
+     "From the App Launcher, search for Agent and open the Agentforce Studio app. On the Agents tab, select New Agent.",
+     "Select the Agentforce Service Agent template. Under Agent Details, select or create an Agent's User Record.",
+     "Name the agent Inbound Voice Service Agent, then select Let's Go.",
+     "In Settings > Agent Details, enter a description. In Settings > System, enter the Agent level instructions, which here say the agent represents Ursa Major Solar and helps customers with support questions.",
+     "Under Language Settings, set the default language to a language supported for voice.",
+     "In the Subagents section, review and customize the agent's subagents and actions, then select Save."
+    ]
+   },
+   {
+    "heading": "Add the telephony connection",
+    "points": [
+     "In the Explorer panel, under Connections, select Add Connection.",
+     "In the Add Connections window, select Telephony, then select Add to Agent.",
+     "A success banner confirms the connection and prompts you to go to Voice Settings to customize and preview the voice."
+    ]
+   },
+   {
+    "heading": "Customize the voice persona",
+    "points": [
+     "A persona is the voice the agent uses to speak with customers. A voice that fits your brand makes calls feel more natural and trustworthy, improves clarity, and reduces caller frustration.",
+     "Open Voice Settings in the Explorer panel, under Agent Definition Settings.",
+     "Under Basic, pick a persona from the dropdown. Each option shows a description and parameters such as gender, primary language, style, age and accent. Select Play to preview it.",
+     "Under Advanced, adjust speed (slower or faster delivery), similarity (how close the voice stays to the base style) and stability (how much variation versus monotone delivery).",
+     "Also under Advanced, you can define a pronunciation dictionary to specify exactly how the agent says key words or phrases.",
+     "Key-term prompting improves recognition of critical terms such as brand names or internal jargon. Use it carefully, and only if the agent isn't recognizing certain terms.",
+     "Test and preview settings before deploying to production."
+    ]
+   },
+   {
+    "heading": "Save, commit and activate",
+    "points": [
+     "After tuning the voice, select Save, then Commit Version.",
+     "Activate the agent. You must commit a version and activate the agent before you can configure inbound routing."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Studio",
+    "definition": "The app, found via the App Launcher, where you create and manage Agentforce agents."
+   },
+   {
+    "term": "Agentforce Service Agent template",
+    "definition": "The template to select when creating an agent that handles customer service interactions, including inbound calls."
+   },
+   {
+    "term": "Telephony connection",
+    "definition": "A connection added in the Explorer panel under Connections that lets the agent receive routed calls."
+   },
+   {
+    "term": "Persona",
+    "definition": "The voice the agent uses to speak with customers, chosen in Voice Settings."
+   },
+   {
+    "term": "Speed, similarity, stability",
+    "definition": "Advanced voice sliders: speed sets delivery pace, similarity sets closeness to the base voice style, and stability sets how much the voice varies versus staying monotone."
+   },
+   {
+    "term": "Pronunciation dictionary",
+    "definition": "An Advanced voice setting that defines exactly how the agent should say key words or phrases."
+   },
+   {
+    "term": "Key-term prompting",
+    "definition": "A feature that improves recognition of critical terms such as brand names or jargon. Use it only if needed."
+   },
+   {
+    "term": "Commit Version",
+    "definition": "The step after saving that creates a version of the agent. It is required before activation and inbound routing."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Agentforce is enabled in the org before you create the agent.",
+   "Create the agent in Agentforce Studio with the Agentforce Service Agent template and an Agent's User Record.",
+   "Add a description and agent-level instructions, and set a default language supported for voice.",
+   "Add the Telephony connection under Connections in the Explorer panel.",
+   "Pick a persona under Basic and preview it with Play.",
+   "Tune speed, similarity and stability under Advanced.",
+   "Use a pronunciation dictionary for pronunciation, and key-term prompting only for recognition problems.",
+   "Save, Commit Version and Activate before configuring inbound routing.",
+   "The next unit builds the routing flow."
+  ],
+  "quiz": [
+   {
+    "question": "Which specific template should you select when creating a new agent intended to handle inbound customer service calls?",
+    "options": [
+     "Agentforce Service Agent",
+     "Agentforce Sales Agent",
+     "Telephony Routing Agent",
+     "Empty Agent Shell"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says to select the Agentforce Service Agent template. The other options are not the template used in this setup."
+   },
+   {
+    "question": "What tool can be used to ensure the agent correctly pronounces unique company terminology?",
+    "options": [
+     "Key-term prompting",
+     "Similarity slider",
+     "Stability slider",
+     "Pronunciation dictionary"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "A pronunciation dictionary specifies how the agent says key words or phrases. Key-term prompting improves recognition of terms, not pronunciation. The similarity and stability sliders control voice character and variation."
+   },
+   {
+    "question": "Which step must be completed before you can configure inbound routing?",
+    "options": [
+     "Add a second persona",
+     "Commit the agent version and activate the agent",
+     "Enable key-term prompting",
+     "Delete the default subagents"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit states you must commit the version and activate the agent before configuring inbound routing."
+   },
+   {
+    "question": "Where do you add the telephony connection to the agent?",
+    "options": [
+     "In the Explorer panel under Connections, using Add Connection",
+     "In Voice Settings under Advanced",
+     "In the Agent Details description field",
+     "In the Language Settings section"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You use Add Connection under Connections in the Explorer panel, select Telephony, then select Add to Agent."
+   },
+   {
+    "question": "Which Voice Settings sliders can you adjust under Advanced? (Select all that apply.)",
+    "options": [
+     "Speed",
+     "Similarity",
+     "Stability",
+     "Accent"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Advanced offers speed, similarity and stability. Accent is a persona parameter you review under Basic, not an Advanced slider."
+   },
+   {
+    "question": "When should you use key-term prompting?",
+    "options": [
+     "Always, for every agent",
+     "Only if the agent isn't recognizing certain terms such as brand names or jargon, and then carefully",
+     "To change the agent's gender",
+     "To set the default language"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Key-term prompting improves recognition of critical terms but should be used only carefully and only when the agent fails to recognize certain terms."
+   },
+   {
+    "question": "What does the default language setting for the voice agent need to be?",
+    "options": [
+     "Any language in the org",
+     "A language supported for voice",
+     "English only",
+     "Whatever the persona's accent is"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Under Language Settings you set the default language to one that is supported for voice."
+   },
+   {
+    "question": "What is the purpose of the flow built in the next unit?",
+    "options": [
+     "To choose the voice persona",
+     "To connect the agent to telephony routing, capture customer context and decide when to transfer to a human",
+     "To create the Agent's User Record",
+     "To enable Agentforce in the org"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The flow determines how calls pass to the agent, how context is captured, and when a conversation moves to a human representative."
+   },
+   {
+    "question": "In the Basic section of Voice Settings, how do you hear what a persona sounds like?",
+    "options": [
+     "Select Play",
+     "Commit the version",
+     "Add a pronunciation dictionary",
+     "Move the stability slider"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Each persona has a description and parameters, and you select Play to preview the voice."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

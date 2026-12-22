@@ -1,0 +1,235 @@
+{
+ "guide": {
+  "overview": "This unit walks you through the first of two steps for getting the Sales Coach agent running in Agentforce: enabling Agentforce Sales Coach through Setup. Sales coaching works like a personal trainer inside Salesforce. It helps reps build skills to close deals and strengthen customer relationships, and it adapts as they improve. You work in a custom Agentforce Playground. You turn the feature on, create a dedicated agent user, assign permission sets, and add the Agentforce Sales Coach component to the Opportunity record page. The second step, which is configuring and activating the agent in Agent Builder, comes after this unit.",
+  "key_learnings": [
+   {
+    "heading": "What sales coaching in Agentforce does",
+    "points": [
+     "Sales coaching in Agentforce acts like a personal trainer in Salesforce. It helps you build skills to close more deals and strengthen customer relationships.",
+     "It adapts to your needs. As you master the basics, it introduces more advanced techniques and strategies.",
+     "You practice sales pitches and get AI-powered feedback from the Agentforce Sales Coach component on the Opportunity record page."
+    ]
+   },
+   {
+    "heading": "Two-step enablement process",
+    "points": [
+     "Step one is to turn on Sales Coaching in Agentforce. This activates Agentforce's capabilities and the supporting services that make the Sales Coach agent available.",
+     "Step two is to configure and activate the agent with Agent Builder, tailoring it to your business and sales processes.",
+     "This unit covers only the first step, done in Setup."
+    ]
+   },
+   {
+    "heading": "Starting the Agentforce Sales Coach setup",
+    "points": [
+     "You need a new custom Agentforce Playground with Agentforce sales coaching. The org expires, and if you don't finish before it does, you lose your work and must start over.",
+     "From the playground home page, click the gear icon (Setup), type Sales Coach in Quick Find, and click Agentforce Sales Coach.",
+     "The Setup wizard lists the required supporting features and shows which ones are enabled.",
+     "Data Cloud is also used by Agentforce Sales Coach. It is already enabled in your custom Playground.",
+     "In Step 1: Enable Agentforce Sales Coach, click the toggle, click Got It in the popup, and check the confirmation that Sales Coach is active.",
+     "You can't add the component to Opportunity pages yet because you don't have the right permissions. Skip that part and return to it after Step 3."
+    ]
+   },
+   {
+    "heading": "Create the Sales Coaching user (Step 2)",
+    "points": [
+     "The sales coaching agent operates as a user in Salesforce. It needs reporting, record keeping, and management permissions like any other user.",
+     "In Step 2: Create a User for Agentforce Sales Coach, click Go to User Setup.",
+     "Use First Name Sales Coach and Last Name Agent. Alias and Nickname auto-populate. Use your own email and Company Acme.",
+     "Set User License to Einstein Agent and Profile to Einstein Agent User.",
+     "The username must be unique and follows this pattern: scoach + your initials + today's date + your favorite color + @thsc.com.",
+     "Click Save, then return to the Setup tab and click Go to Permission Sets.",
+     "In the Agentforce Sales Coach permission set, click Add Assignments, select the Agent, Sales Coach user, click Assign, then Done."
+    ]
+   },
+   {
+    "heading": "Grant users access (Step 3)",
+    "points": [
+     "Step 3: Grant Access to Agentforce Sales Coach has two permission set assignments, and you assign both to yourself (the OrgFarm EPIC user).",
+     "Assign Users to Manage Agentforce Sales Coach: use the Manage Agentforce Sales Coach permission set. This lets you configure the agent.",
+     "Assign Users to Access Agentforce Sales Coach: use the Use Agentforce Sales Coach permission set. This lets you use the agent.",
+     "For each one, click Add Assignments, check the user, click Assign, then Done."
+    ]
+   },
+   {
+    "heading": "Add Sales Coach to Opportunity pages",
+    "points": [
+     "Return to Step 1: Enable Agentforce Sales Coach and click Go to App Builder. Lightning App Builder opens in a new tab to edit the Opportunity Record page.",
+     "Drag Agentforce Sales Coach to just above the Related Lists section.",
+     "Click Save, then Activate, then Assign as Org Default. Leave Desktop as the default, click Next, then Save.",
+     "Close the tab and refresh the Setup page.",
+     "The Opportunity page is where you interact with the Sales Coach once it's running. The last step, building and customizing the agent, comes next."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Sales Coach",
+    "definition": "An Agentforce agent that helps sales reps practice pitches and get AI-powered feedback, adapting to their skill level."
+   },
+   {
+    "term": "Agent Builder",
+    "definition": "The tool used in the second step to configure and activate the Sales Coach agent for your business and sales processes."
+   },
+   {
+    "term": "Einstein Agent license / Einstein Agent User profile",
+    "definition": "The user license and profile assigned to the Sales Coach Agent user."
+   },
+   {
+    "term": "Agentforce Sales Coach permission set",
+    "definition": "The permission set assigned to the Sales Coach Agent user so the agent has the permissions it needs."
+   },
+   {
+    "term": "Manage Agentforce Sales Coach permission set",
+    "definition": "The permission set that lets a user configure Agentforce Sales Coach."
+   },
+   {
+    "term": "Use Agentforce Sales Coach permission set",
+    "definition": "The permission set that lets a user use Agentforce Sales Coach."
+   },
+   {
+    "term": "Lightning App Builder",
+    "definition": "The tool where you edit the Opportunity Record page and add the Agentforce Sales Coach component."
+   },
+   {
+    "term": "Data Cloud",
+    "definition": "A supporting service used by Agentforce Sales Coach. It is pre-enabled in the custom Playground."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain what sales coaching in Agentforce does and how it adapts to the learner.",
+   "Name the two main steps to enable the Sales Coach agent.",
+   "Find Agentforce Sales Coach in Setup through Quick Find and toggle it on.",
+   "Create the Sales Coach Agent user with the Einstein Agent license and the Einstein Agent User profile.",
+   "Remember the unique username pattern ending in @thsc.com.",
+   "Assign the Agentforce Sales Coach permission set to the agent user.",
+   "Assign Manage Agentforce Sales Coach and Use Agentforce Sales Coach to your own user.",
+   "Add Agentforce Sales Coach above Related Lists on the Opportunity record page, then Save, Activate, and Assign as Org Default (Desktop).",
+   "Know that configuring and activating the agent in Agent Builder is the next step.",
+   "Remember that the Playground org expires, so finish before then."
+  ],
+  "quiz": [
+   {
+    "question": "How many main steps are there to enable the Sales Coach agent, and what are they?",
+    "options": [
+     "Two: turn on Sales Coaching in Agentforce, then configure and activate the agent in Agent Builder",
+     "One: toggle the feature on in Setup",
+     "Three: create a user, assign permission sets, add to Opportunity page",
+     "Two: create a Data Cloud instance, then deploy the agent"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The process has two steps: enable Sales Coaching through Setup, then configure and activate the agent with Agent Builder. This unit covers only the first. Option 3 lists sub-tasks within enabling, not the two main steps."
+   },
+   {
+    "question": "Which user license and profile do you give the Sales Coach Agent user?",
+    "options": [
+     "Salesforce license, System Administrator profile",
+     "Einstein Agent license, Einstein Agent User profile",
+     "Platform license, Standard Platform User profile",
+     "Identity license, Minimum Access profile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent user is created with the Einstein Agent user license and the Einstein Agent User profile."
+   },
+   {
+    "question": "Which permission set do you assign to the Sales Coach Agent user?",
+    "options": [
+     "Manage Agentforce Sales Coach",
+     "Use Agentforce Sales Coach",
+     "Agentforce Sales Coach (labeled Agent, Sales Coach in the assignment list)",
+     "Data Cloud Admin"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Agentforce Sales Coach permission set is assigned to the agent user by selecting the Agent, Sales Coach user. The Manage and Use permission sets are for human users."
+   },
+   {
+    "question": "Which permission sets do you assign to yourself so you can configure and use Agentforce Sales Coach?",
+    "options": [
+     "Manage Agentforce Sales Coach",
+     "Use Agentforce Sales Coach",
+     "Einstein Agent User",
+     "Agentforce Sales Coach (agent user permission set)"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Step 3 has you assign both Manage Agentforce Sales Coach (configure) and Use Agentforce Sales Coach (use) to your own user."
+   },
+   {
+    "question": "Why do you skip adding Sales Coach to the Opportunity page right after toggling it on?",
+    "options": [
+     "The Opportunity page doesn't support Lightning components",
+     "You don't have the right permissions yet, so you come back after granting access",
+     "Data Cloud must be disabled first",
+     "The agent must be activated in Agent Builder first"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Right after enabling, you lack the permissions needed to edit the page. You grant yourself the permission sets in Step 3 and then return to Step 1 to use Go to App Builder."
+   },
+   {
+    "question": "Where do you place the Agentforce Sales Coach component on the Opportunity record page?",
+    "options": [
+     "At the very top of the page",
+     "Just above the Related Lists section",
+     "In the footer",
+     "Inside the Highlights Panel"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You drag the Agentforce Sales Coach component to just above the Related Lists section in Lightning App Builder."
+   },
+   {
+    "question": "After saving the Opportunity page in App Builder, what must you do to make it take effect?",
+    "options": [
+     "Click Activate and Assign as Org Default, leaving Desktop selected, then Next and Save",
+     "Only click Save",
+     "Export the page as a package",
+     "Assign it to the Einstein Agent User profile only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "After Save, you click Activate, then Assign as Org Default, keep Desktop as the form factor, click Next, and Save."
+   },
+   {
+    "question": "Which statements about the Sales Coach agent user and Data Cloud are true?",
+    "options": [
+     "The agent operates as a user in Salesforce and needs permissions like any other user",
+     "Data Cloud is already enabled for you in the custom Playground",
+     "The username can be any value, even a duplicate",
+     "The agent user needs no permission sets"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The agent runs as a user and needs permissions. Data Cloud is pre-enabled in the Playground. Usernames must be unique, and the agent user does need the Agentforce Sales Coach permission set."
+   },
+   {
+    "question": "How do you reach the Setup wizard for sales coaching?",
+    "options": [
+     "Gear icon, then Quick Find for Sales Coach, then Agentforce Sales Coach",
+     "App Launcher, then Agent Builder",
+     "Setup, then Users, then Profiles",
+     "Lightning App Builder, then Opportunity"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You click the gear icon, type Sales Coach in Quick Find, and select Agentforce Sales Coach to open the wizard."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

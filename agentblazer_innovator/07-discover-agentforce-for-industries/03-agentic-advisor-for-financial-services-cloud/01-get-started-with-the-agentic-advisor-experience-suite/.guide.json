@@ -1,0 +1,230 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentic Advisor, an AI-driven workspace in Financial Services Cloud for high-touch financial advisors. It explains the problem it solves (advisors spend almost 70% of their time on tasks unrelated to client service), the benefits for advisors, admins and leadership, the four key features (Run My Day, Enhanced Client Detail Pages, Meeting Concierge, Intelligent Referral Management), and how Financial Services Cloud and Data 360 provide the data foundation that links them together.",
+  "key_learnings": [
+   {
+    "heading": "The problem Agentic Advisor addresses",
+    "points": [
+     "A recent study found financial advisors spend almost 70% of their work time on tasks not related to client service.",
+     "Advisors often spend an hour or more each morning pulling information together from fragmented, siloed systems before they can talk to clients.",
+     "Manual prep, note taking and follow-up reduce time for deepening client relationships.",
+     "Clients judge a firm on more than investment returns. They want to feel like more than a number, and firms risk losing them if advisors lack capacity to personalize the experience."
+    ]
+   },
+   {
+    "heading": "What Agentic Advisor is",
+    "points": [
+     "Agentic Advisor is an intelligent, AI-driven workspace for high-touch financial advisors.",
+     "It is native to Salesforce, built on the Financial Services data model, and includes enterprise-grade compliance features.",
+     "It is part of Agentforce for Financial Services and provides proactive insights that guide wealth managers to what matters most.",
+     "It prioritizes clients most likely to convert or upsell, focuses advisors on the best referrals, and manages critical tasks to adhere to regulations.",
+     "It helps teams find insights, then immediately act, shifting AI from assistance to action."
+    ]
+   },
+   {
+    "heading": "Benefits by role",
+    "points": [
+     "Financial advisors get more time with clients and relationship building while Agentic Advisor does prep and admin work. Advisors still review the detailed information and decide how to proceed.",
+     "Salesforce admins get a guided setup experience and low-code tools to launch in days, not weeks or months. They start from a prebuilt template and configure with clicks, not code.",
+     "Company leadership sees quick return on investment and growth in revenue and assets under management as advisors spend more time with clients."
+    ]
+   },
+   {
+    "heading": "Key features",
+    "points": [
+     "Run My Day: a prioritized daily briefing organized into categories to eliminate triage across siloed systems.",
+     "Enhanced Client Detail Pages: unified views of individuals and households that aggregate Salesforce and Data 360 data, with tools for simpler household creation, updates and visualizations.",
+     "Meeting Concierge: an AI-powered tool that manages meetings from prep to follow-up and cuts meeting admin from hours to minutes.",
+     "Intelligent Referral Management: a smart system to capture and manage referrals so no client need goes unmet."
+    ]
+   },
+   {
+    "heading": "How the features work together",
+    "points": [
+     "The foundation is client data. Data 360 unifies data from internal and external systems with Financial Services data for a complete client view.",
+     "Financial Services Cloud includes Data 360 data model object (DMO) mappings, and admins use industry-specific First Party Connectors for quick integration with Data 360.",
+     "Enhanced Client Detail Pages show household members, financial accounts, meetings, life events and more. Portfolio data from different custodians can be included through connectors or custom integrations.",
+     "The same unified data feeds Run My Day, which suggests daily priorities by activity type, including referrals most likely to convert.",
+     "Meeting Concierge uses the same data to help advisors prepare, capture in-meeting notes and follow up.",
+     "Meetings often lead to referrals. Intelligent Referral Management lets advisors create referrals in seconds with AI-generated insights and adds context for the specialists who handle them.",
+     "Data and insights generated throughout feed back into the dataset, giving Agentic Advisor more information to prioritize daily work."
+    ]
+   },
+   {
+    "heading": "Before you start and what's next",
+    "points": [
+     "Recommended prior content: Wealth Management with Financial Services Cloud and Agentforce for Financial Services.",
+     "The next unit follows a financial advisor starting their day with Run My Day."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentic Advisor",
+    "definition": "An AI-driven workspace in Financial Services Cloud, part of Agentforce for Financial Services, that helps high-touch financial advisors save time and personalize client experiences."
+   },
+   {
+    "term": "Run My Day",
+    "definition": "A prioritized daily briefing organized into categories that removes the need to triage across siloed systems."
+   },
+   {
+    "term": "Enhanced Client Detail Pages",
+    "definition": "Unified views of individuals and households aggregating Salesforce and Data 360 data, with tools for household creation, updates and visualization."
+   },
+   {
+    "term": "Meeting Concierge",
+    "definition": "An AI-powered tool that helps advisors manage meetings from prep through follow-up."
+   },
+   {
+    "term": "Intelligent Referral Management",
+    "definition": "A smart system to capture and manage referrals, with AI-generated insights and added context for specialists."
+   },
+   {
+    "term": "Data 360",
+    "definition": "The platform that unifies data from internal and external systems with Financial Services data to give a complete client view."
+   },
+   {
+    "term": "DMO mappings",
+    "definition": "Data model object mappings included in Financial Services Cloud to make Data 360 setup easier for admins."
+   },
+   {
+    "term": "First Party Connectors",
+    "definition": "Industry-specific connectors admins use for quick integration with Data 360."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Describe Agentic Advisor as an AI-driven, Salesforce-native workspace built on the Financial Services data model.",
+   "Recall that advisors spend almost 70% of their time on non-client tasks.",
+   "Name the four key features and what each does.",
+   "Explain benefits for advisors, admins and leadership.",
+   "Explain how Data 360, DMO mappings and First Party Connectors form the data foundation.",
+   "Describe the feedback loop where generated data and insights improve prioritization."
+  ],
+  "quiz": [
+   {
+    "question": "Which description best fits Agentic Advisor?",
+    "options": [
+     "It’s a tool that replaces financial advisors with AI agents for client interactions.",
+     "It’s a set of AI-powered tools that helps financial advisors save time and deliver more personalized client experiences.",
+     "It’s a low-code app builder for creating custom financial dashboards.",
+     "It’s a data migration utility for moving financial data into Salesforce."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentic Advisor is an AI-driven workspace that takes over prep and admin work so advisors have more time for clients. It doesn't replace advisors, who review information and decide how to proceed. It is not an app builder or a migration utility."
+   },
+   {
+    "question": "How does Data 360 support the Agentic Advisor features?",
+    "options": [
+     "It stores compliance checklists and regulatory deadlines for advisors.",
+     "It generates meeting agendas based on an advisor’s calendar.",
+     "It unifies financial data from internal and external systems with Financial Services Cloud data to create a complete client view.",
+     "It routes referrals to the appropriate product specialists."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Data 360 unifies data from internal and external systems with Financial Services data, giving the complete client view that feeds all features. Meeting prep and referrals are handled by Meeting Concierge and Intelligent Referral Management."
+   },
+   {
+    "question": "Which feature is a prioritized daily briefing organized into categories?",
+    "options": [
+     "Run My Day",
+     "Meeting Concierge",
+     "Intelligent Referral Management",
+     "Enhanced Client Detail Pages"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Run My Day gives advisors a prioritized daily briefing so they don't triage across siloed systems."
+   },
+   {
+    "question": "Which feature helps advisors manage meetings from prep to follow-up?",
+    "options": [
+     "Run My Day",
+     "Meeting Concierge",
+     "Enhanced Client Detail Pages",
+     "Intelligent Referral Management"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Meeting Concierge is the AI-powered tool for meeting prep, in-meeting notes and follow-up."
+   },
+   {
+    "question": "Which are features that make up Agentic Advisor? (Select all that apply.)",
+    "options": [
+     "Run My Day",
+     "Enhanced Client Detail Pages",
+     "Meeting Concierge",
+     "Intelligent Referral Management",
+     "Data migration wizard"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The four key features are Run My Day, Enhanced Client Detail Pages, Meeting Concierge and Intelligent Referral Management. A data migration wizard is not part of the suite."
+   },
+   {
+    "question": "What do Financial Services Cloud DMO mappings and First Party Connectors help admins do?",
+    "options": [
+     "Build custom Lightning pages without clicks",
+     "Integrate with Data 360 quickly",
+     "Replace the Financial Services data model",
+     "Generate client referrals automatically"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "FSC includes Data 360 DMO mappings, and admins use industry-specific First Party Connectors for quick integration with Data 360."
+   },
+   {
+    "question": "According to the unit, roughly how much of their work time do financial advisors spend on tasks unrelated to client service?",
+    "options": [
+     "About 10%",
+     "About 30%",
+     "About 50%",
+     "Almost 70%"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "A recent study found advisors spend almost 70% of their time on tasks not related to client service."
+   },
+   {
+    "question": "What benefit do Salesforce admins get from Agentic Advisor?",
+    "options": [
+     "A guided setup experience and low-code tools to launch in days, starting from a prebuilt template",
+     "A requirement to write Apex for every feature",
+     "Automatic replacement of all custodian systems",
+     "Months of custom development before launch"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Admins get guided setup and low-code tools, configuring with clicks not code, so they can launch in days rather than weeks or months."
+   },
+   {
+    "question": "How do Enhanced Client Detail Pages relate to Run My Day and Meeting Concierge?",
+    "options": [
+     "They are unrelated and use separate data",
+     "The same unified client data surfaces in the pages and also feeds Run My Day and Meeting Concierge",
+     "They replace Run My Day",
+     "They only store referrals"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Unified client data from Data 360 and Financial Services Cloud surfaces in client pages and also feeds Run My Day priorities and Meeting Concierge prep, and insights feed back into the dataset."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

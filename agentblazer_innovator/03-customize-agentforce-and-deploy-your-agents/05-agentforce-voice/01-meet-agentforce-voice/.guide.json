@@ -1,0 +1,241 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce Voice, a conversational AI capability that lets customers speak with AI service agents and hear spoken replies in real time. It explains how a voice interaction works (speech to text, understanding, text to speech), the two telephony architectures (Salesforce Voice native telephony and partner telephony integration), how voice-enabled agents fit into a call workflow, the built-in guardrails for safe spoken delivery, and the zero data retention policies Salesforce has with its AI partners. It takes about 5 minutes to read.",
+  "key_learnings": [
+   {
+    "heading": "What Agentforce Voice is",
+    "points": [
+     "Agentforce Voice is a conversational AI capability that enables natural, voice-based interactions between customers and your service agents.",
+     "It understands customer intent from spoken input and generates spoken responses.",
+     "Features include real-time call transcription and AI-driven recommendations.",
+     "It can connect with telephony systems to deliver intelligent, conversational customer experiences."
+    ]
+   },
+   {
+    "heading": "How a voice interaction works",
+    "points": [
+     "Step 1: when a customer calls, Agentforce Voice converts the caller's speech into text.",
+     "Step 2: it works out what the customer needs and prepares a response.",
+     "Step 3: the response is turned back into natural-sounding audio, so the customer hears a smooth, real-time conversation.",
+     "Voice is not limited to phone calls: Enhanced Chat v2, the modern Salesforce messaging channel for websites and mobile apps, also supports voice.",
+     "With Enhanced Chat v2 you can switch between text and voice in the same conversation."
+    ]
+   },
+   {
+    "heading": "Option 1: Salesforce Voice (native telephony)",
+    "points": [
+     "Salesforce Voice manages the entire voice communication lifecycle, from procurement to post-call analysis.",
+     "It offers deep customization, tight integration, and full use of Agentforce capabilities, including Agentforce Voice.",
+     "Simpler setup: removes dependencies on external SIP trunking or PSTN transfer configurations.",
+     "Better user experience: enables seamless handoffs between agents and customer representatives.",
+     "Context preservation: maintains full call transcripts and session context across the whole interaction, including transfers."
+    ]
+   },
+   {
+    "heading": "Option 2: Partner telephony providers",
+    "points": [
+     "You can integrate Salesforce CRM, AI capabilities, and Agentforce Voice with an existing telephony provider.",
+     "This gives flexibility and lets you keep your current telephony setup.",
+     "It supports standard technologies: PSTN for traditional phone calls and SIP for internet-based calling, used to connect calls between Salesforce and your provider.",
+     "It requires compatibility with PSTN or SIP to connect calls between Salesforce and the provider."
+    ]
+   },
+   {
+    "heading": "Integrating agents into the workflow",
+    "points": [
+     "Both telephony solutions support voice-enabled agents, depending on your business use case.",
+     "AI-first frontline: the voice-enabled agent is the primary point of contact, understands intent, and tries to resolve issues from the start of the call.",
+     "IVR transition: you keep a standard IVR structure (such as 'Press 1 for Order Status') and introduce voice-enabled agents at specific points in the call flow."
+    ]
+   },
+   {
+    "heading": "Guardrails for safe conversation",
+    "points": [
+     "Optimized spoken delivery: the agent pauses naturally for clarity, for example when reading out an address.",
+     "Concise responses: word limits keep responses focused.",
+     "Content safety: guardrails prevent offensive language and protect your company's sensitive information."
+    ]
+   },
+   {
+    "heading": "Zero data retention",
+    "points": [
+     "Salesforce has zero data retention policies with partners including OpenAI, Deepgram, and ElevenLabs.",
+     "These providers do not store your data or use it to train their models, which helps keep information secure."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Voice",
+    "definition": "A conversational AI capability for natural, voice-based interactions between customers and service agents, including real-time transcription and AI-driven recommendations."
+   },
+   {
+    "term": "Salesforce Voice",
+    "definition": "Salesforce's native telephony option, which manages the whole voice lifecycle from procurement to post-call analysis."
+   },
+   {
+    "term": "Partner telephony",
+    "definition": "Integrating Salesforce CRM, AI, and Agentforce Voice with your existing telephony provider."
+   },
+   {
+    "term": "PSTN",
+    "definition": "Public Switched Telephone Network, the traditional phone network."
+   },
+   {
+    "term": "SIP",
+    "definition": "Session Initiation Protocol, used for internet-based calling; SIP trunking can connect calls to a provider."
+   },
+   {
+    "term": "IVR",
+    "definition": "Interactive voice response, a menu-driven call structure such as 'Press 1 for Order Status'."
+   },
+   {
+    "term": "Enhanced Chat v2",
+    "definition": "The modern Salesforce messaging channel for websites and mobile apps, which also supports voice and switching between text and voice."
+   },
+   {
+    "term": "Zero data retention",
+    "definition": "Policy under which partners (OpenAI, Deepgram, ElevenLabs) do not store your data or use it to train their models."
+   },
+   {
+    "term": "Guardrails",
+    "definition": "Built-in instructions and protections that keep spoken responses safe, clear, concise, and helpful."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe what Agentforce Voice does and the speech to text, understand, text to speech flow.",
+   "I can name the two telephony options and their key benefits.",
+   "I can explain how native telephony preserves context and simplifies setup.",
+   "I know PSTN and SIP are used with partner telephony.",
+   "I can distinguish AI-first frontline from IVR transition.",
+   "I can list the three guardrail areas: spoken delivery, concise responses, content safety.",
+   "I can explain zero data retention and name OpenAI, Deepgram, and ElevenLabs.",
+   "I know Enhanced Chat v2 also supports voice and text/voice switching."
+  ],
+  "quiz": [
+   {
+    "question": "What’s the primary function of Agentforce Voice?",
+    "options": [
+     "To manage customer billing",
+     "To enable AI agents to understand and speak with customers",
+     "To create marketing campaigns",
+     "To schedule appointments"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce Voice is a conversational AI capability for voice-based interactions: it understands spoken input and produces spoken responses. Billing, marketing campaigns, and scheduling are not its primary function."
+   },
+   {
+    "question": "When comparing telephony options, what’s a primary advantage of Salesforce Voice (Native Telephony) regarding context preservation?",
+    "options": [
+     "Data is split between multiple systems for redundancy.",
+     "Transcripts are only created once a customer representative joins the call.",
+     "A complete, single record is maintained, including the full conversation transcript from beginning to end.",
+     "Context is intentionally cleared during handoffs to protect privacy."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Native telephony maintains full call transcripts and session context across the whole interaction, including transfers. The other options contradict this: context is preserved, not split, delayed, or cleared."
+   },
+   {
+    "question": "What is the order of steps when a customer calls and Agentforce Voice handles the call?",
+    "options": [
+     "Text to speech, understand intent, speech to text",
+     "Speech to text, understand need and prepare response, text to speech",
+     "Understand intent, text to speech, speech to text",
+     "Speech to text, text to speech, understand intent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Speech is first converted to text, the need is understood and a response prepared, and the response is then converted to natural-sounding audio."
+   },
+   {
+    "question": "Which are telephony options for Agentforce Voice? (Select all that apply.)",
+    "options": [
+     "Salesforce Voice (native telephony)",
+     "Integration with partner telephony providers",
+     "Email-to-case only",
+     "Enhanced Chat v2 replacing all telephony"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit describes two approaches: native Salesforce Voice and partner telephony integration."
+   },
+   {
+    "question": "Which benefit is specific to Salesforce Voice native telephony?",
+    "options": [
+     "It removes dependencies on external SIP trunking or PSTN transfer configurations.",
+     "It requires PSTN or SIP compatibility with the provider.",
+     "It lets you keep your current telephony setup.",
+     "It prevents the use of voice-enabled agents."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Native telephony simplifies setup by removing SIP trunking and PSTN transfer dependencies. The PSTN/SIP requirement and keeping your existing setup describe the partner option."
+   },
+   {
+    "question": "Which describes the 'IVR transition' approach?",
+    "options": [
+     "The voice-enabled agent is always the first contact and no menus exist.",
+     "You keep a standard IVR such as 'Press 1 for Order Status' and add voice-enabled agents at specific points in the call flow.",
+     "You replace phone calls with email.",
+     "You disable guardrails at IVR steps."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "IVR transition keeps the existing IVR structure and introduces voice agents at chosen points. The AI-first frontline approach is the one where the agent is the primary contact."
+   },
+   {
+    "question": "Which of these are built-in guardrail behaviors of Agentforce Voice? (Select all that apply.)",
+    "options": [
+     "Pausing naturally, such as when reading out an address",
+     "Word limits for concise responses",
+     "Preventing offensive language and protecting sensitive company information",
+     "Storing all caller audio to retrain models"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Optimized spoken delivery, concise responses, and content safety are guardrails. Retraining on stored data conflicts with zero data retention."
+   },
+   {
+    "question": "What does zero data retention with partners like OpenAI, Deepgram, and ElevenLabs mean?",
+    "options": [
+     "Partners store data for 30 days for review.",
+     "Partners do not store your data or use it to train their models.",
+     "Salesforce deletes the call transcripts immediately.",
+     "Only OpenAI is covered."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Salesforce has zero data retention policies with these partners, so they neither store your data nor train on it."
+   },
+   {
+    "question": "Besides telephone calls, where else does Agentforce Voice work?",
+    "options": [
+     "Enhanced Chat v2, where you can switch between text and voice in the same conversation",
+     "Only in IVR menus",
+     "Only in Salesforce Voice native telephony",
+     "Only in email"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Enhanced Chat v2, the modern messaging channel for websites and mobile apps, also supports voice and text/voice switching."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,245 @@
+{
+ "guide": {
+  "overview": "This unit walks you through building a Flex prompt template in Prompt Builder for a Coral Cloud Resorts \"New Guest Newsletter\". You set up a custom playground with Einstein AI, turn on Einstein, create two test Experience records, create a Flex template with two object inputs (Reservation and Experience), paste in a starter prompt, replace placeholder text with merge fields, choose a model, save, and test with Preview. The preview only shows one event, which sets up the next step: using a flow to bring in more experiences. Flex templates have no predefined entry points, so you can use any object and apply the result wherever you want, such as PDFs, social posts, newsletters, emails, or record fields, via Apex, Flow, REST API, or Agentforce.",
+  "key_learnings": [
+   {
+    "heading": "What a Flex prompt template is",
+    "points": [
+     "Flex templates automate text creation for PDFs, social media posts, newsletters, emails, record fields, and more using Einstein generative AI and an LLM.",
+     "Unlike Sales Email or Field Generation templates, Flex templates have no predefined entry points. You can select any object in your org and apply the finished prompt wherever you want.",
+     "Flex templates work with Apex, Flow, REST API, and Agentforce.",
+     "API names matter because they are used when the template is called from Apex or Flow.",
+     "Learning objectives: create a Flex template in Prompt Builder, and create a Template-Triggered Prompt Flow to use in a Flex template (the flow part comes after this unit's steps)."
+    ]
+   },
+   {
+    "heading": "Playground and Einstein setup",
+    "points": [
+     "The project needs a special, limited-time custom Prompt Builder-Copilot-AI Service playground that contains Einstein AI and sample data. Click Create Playground and note the expiration date.",
+     "If the org expires before you finish, you lose your work and must start over.",
+     "In Setup, search Einstein Setup and make sure the Turn on Einstein toggle is On. Then refresh the browser to reveal the new admin settings.",
+     "Recommended prerequisites: Prompt Fundamentals, Prompt Builder Basics, Flow Builder Basics."
+    ]
+   },
+   {
+    "heading": "Adding Experience test data",
+    "points": [
+     "Open App Launcher, search Experience, open Experiences, click New.",
+     "Record 1: Family Karaoke Night, Activity Level Low, Capacity 50, Default Start Time 6:00 PM, Duration 2, Location Melody Lounge, Type Family & Kids' Activities. Click Save & New.",
+     "Record 2: Sunrise Yoga, Activity Level Medium, Capacity 35, Default Start Time 7:00 AM, Duration 1, Location Cocoa Shore, Type Fitness & Exercise. Click Save.",
+     "Each record also gets a Description (provided in the project text)."
+    ]
+   },
+   {
+    "heading": "Creating the Flex template",
+    "points": [
+     "In Setup, Quick Find prompt, then open Prompt Builder and click New Prompt Template.",
+     "Prompt Template Type: Flex. Name: New Guest Newsletter. API Name: New_Guest_Newsletter. Description: Newsletter for incoming resort guests.",
+     "Input 1: Name Reservation, API Name Reservation, Source Type Object, Object External Reservation.",
+     "Input 2: Name Experience, API Name Experience, Source Type Object, Object Experience.",
+     "Click Next to open the Prompt workspace."
+    ]
+   },
+   {
+    "heading": "Writing the prompt and adding merge fields",
+    "points": [
+     "The starter prompt casts the model as the Director of Fun at Coral Cloud Resorts writing a welcome newsletter. It limits the newsletter to three paragraphs, lists reservation details, asks for a bulleted list of experiences, requires clear active-voice conversational language, forbids negative traits, and ends with a call to action to visit the website.",
+     "Merge fields are the text in curly braces. Delete each placeholder and use Insert Resource to replace it.",
+     "{the new guest} becomes Reservation > External Guest > First Name. {Check-in Date} becomes Reservation > Check-in Date. {Check-out Date} becomes Reservation > Check-out Date. {Room Type} becomes Reservation > Room Type.",
+     "{Experience Name} becomes Experience > Experience Name. {Experience Location} becomes Experience > Location. {Experience Details} becomes Experience > Description.",
+     "Prompt Builder can pull data from CRM, Data 360, or external sources (via Data 360) using the Resource picklist.",
+     "Under Models, select OpenAI GPT 4 Omni Mini, then click Save.",
+     "Resolved merge fields look like Input:Reservation.External_Guest__r.First_Name__c, Input:Reservation.Check_in_Date__c, Input:Experience.Name, Input:Experience.Location__c, and Input:Experience.Description__c."
+    ]
+   },
+   {
+    "heading": "Testing with Preview",
+    "points": [
+     "Click Preview to open Preview Settings and choose test records for both Reservation and Experience.",
+     "In Reservation type er and select any reservation. In Experience type Sun and select Sunrise Yoga. Click Preview.",
+     "The Generated Response shows how the data personalizes the newsletter.",
+     "Limitation: only one Experience record is passed in, so the newsletter covers one event. A flow is used next to add more experiences and to handle larger data sets."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Flex prompt template",
+    "definition": "A Prompt Builder template type with no predefined entry points. You choose any objects as inputs and use the result anywhere (Apex, Flow, REST API, Agentforce)."
+   },
+   {
+    "term": "Prompt Builder",
+    "definition": "The Setup tool for creating, testing, and managing prompt templates that use Einstein generative AI."
+   },
+   {
+    "term": "Merge field",
+    "definition": "A placeholder in a prompt that is replaced with record data, added through Insert Resource."
+   },
+   {
+    "term": "Insert Resource",
+    "definition": "The Prompt Builder control for picking an input's fields (for example Reservation > Room Type) to insert as merge fields."
+   },
+   {
+    "term": "Preview",
+    "definition": "Prompt Builder feature that lets you choose test records and see the generated response before use."
+   },
+   {
+    "term": "Template-Triggered Prompt Flow",
+    "definition": "A flow used with a Flex template to ground it with extra data, such as additional experiences."
+   },
+   {
+    "term": "Custom playground",
+    "definition": "A limited-time org with Einstein AI and sample data needed for this project."
+   },
+   {
+    "term": "API Name",
+    "definition": "The unique identifier of the template (for example New_Guest_Newsletter), used when invoking it from Apex or Flow."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Starter prompt with placeholders",
+    "language": "text",
+    "code": "You're the Director of Fun at Coral Cloud Resorts writing a newsletter to welcome {the new guest} and inform them of upcoming activities during their stay.\nInstructions:\nIntroduce the resort in a newsletter no longer than three paragraphs.\nCheck In: {Check-in Date}\nCheck Out: {Check-out Date}\nRoom Selection: {Room Type}\nExperience Name: {Experience Name}\nExperience Location: {Experience Location}\nExperience Details: {Experience Details}\nEnd with a call to action for readers to look at our website for these offers.\nNow create the newsletter."
+   },
+   {
+    "title": "Resolved merge fields",
+    "language": "text",
+    "code": "Input:Reservation.External_Guest__r.First_Name__c\nInput:Reservation.Check_in_Date__c\nInput:Reservation.Check_out_Date__c\nInput:Reservation.Room_Type__c\nInput:Experience.Name\nInput:Experience.Location__c\nInput:Experience.Description__c"
+   }
+  ],
+  "revision_checklist": [
+   "Explain how Flex templates differ from Sales Email and Field Generation templates.",
+   "Recall the two template inputs and their objects: Reservation (External Reservation) and Experience (Experience).",
+   "Know the template name, API name New_Guest_Newsletter, and type Flex.",
+   "Be able to replace each placeholder with the right Insert Resource field.",
+   "Remember to select OpenAI GPT 4 Omni Mini and click Save.",
+   "Describe how to use Preview with test records and why a single Experience record limits the newsletter.",
+   "Know that a Template-Triggered Prompt Flow is used next to add more experiences.",
+   "Remember that the playground is limited-time and that Einstein must be turned on in Einstein Setup."
+  ],
+  "quiz": [
+   {
+    "question": "What best distinguishes a Flex prompt template from Sales Email or Field Generation templates?",
+    "options": [
+     "Flex templates have no predefined entry points and can use any object",
+     "Flex templates can only be used for email",
+     "Flex templates cannot use merge fields",
+     "Flex templates only work with Apex"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Flex templates are not tied to a predefined entry point, so you can pick any object and apply the result wherever needed. They support many outputs, merge fields, and Apex, Flow, REST API, and Agentforce."
+   },
+   {
+    "question": "Which objects are the two inputs of the New Guest Newsletter template?",
+    "options": [
+     "Account and Contact",
+     "External Reservation and Experience",
+     "Lead and Opportunity",
+     "Case and Experience"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Reservation input uses the External Reservation object and the Experience input uses the Experience object."
+   },
+   {
+    "question": "Why should you choose API names carefully when creating a Flex template?",
+    "options": [
+     "They are shown to guests in the newsletter",
+     "They determine the LLM that is used",
+     "They are used in templates that use Apex or Flow",
+     "They control the preview data"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The project states API names are used when the template is called from Apex or Flow."
+   },
+   {
+    "question": "How do you replace {Check-in Date} in the prompt with a merge field?",
+    "options": [
+     "Type Check-in Date inside double braces",
+     "Delete the placeholder, click Insert Resource, and select Reservation > Check-in Date",
+     "Change the Template Description",
+     "Select a different model"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Merge fields are added by deleting the placeholder text and using Insert Resource to select the field from the input."
+   },
+   {
+    "question": "Which model does the project have you select?",
+    "options": [
+     "OpenAI GPT 4 Omni Mini",
+     "Anthropic Claude",
+     "Gemini Pro",
+     "No model selection is possible"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Under Models you select OpenAI GPT 4 Omni Mini and then click Save."
+   },
+   {
+    "question": "What must be set before the new Prompt Builder admin settings appear?",
+    "options": [
+     "Turn on Einstein in Einstein Setup, then refresh the browser",
+     "Create a Sales Email template",
+     "Deploy a flow",
+     "Install a managed package"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You set the Turn on Einstein toggle to On in Einstein Setup and refresh the browser to reveal the new settings."
+   },
+   {
+    "question": "After previewing with Sunrise Yoga, what limitation do you notice?",
+    "options": [
+     "The guest's name is missing",
+     "The newsletter covers only one event, though the resort has several",
+     "The model can't be changed",
+     "Preview doesn't support Reservation data"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Only one Experience record is selected for preview, so only one event is covered. A flow is introduced to add more experiences."
+   },
+   {
+    "question": "Which are true about the custom playground for this project? (Select all that apply.)",
+    "options": [
+     "It is limited-time and has an expiration date",
+     "If it expires before you finish, you lose your work",
+     "It works for every Trailhead badge",
+     "It contains Einstein AI and sample data"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The playground is limited-time, contains Einstein AI and sample data, and losing it means starting over. It is designed for this badge and may not work for others."
+   },
+   {
+    "question": "Which Experience record values are correct for Sunrise Yoga?",
+    "options": [
+     "Low, 50, 6:00 PM, Melody Lounge",
+     "Medium, 35, 7:00 AM, Cocoa Shore",
+     "High, 20, 8:00 AM, Melody Lounge",
+     "Medium, 50, 7:00 AM, Cocoa Shore"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sunrise Yoga: Activity Level Medium, Capacity 35, Default Start Time 7:00 AM, Duration 1, Location Cocoa Shore, Type Fitness & Exercise. Option 0 describes Karaoke Night."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}
