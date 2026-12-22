@@ -110,7 +110,7 @@ You'll keep any progress you've made on the Agentblazer Status trails. However, 
 - 🧭 Lead AI initiatives
 - 📈 Drive business outcomes
 
-[![View](https://img.shields.io/badge/⏩_Continue-04844B?style=for-the-badge)](https://trailhead.salesforce.com/content/learn/trails/become-an-agentblazer-innovator-2026)
+[![View](https://img.shields.io/badge/⏩_View-0176D3?style=for-the-badge)](https://trailhead.salesforce.com/content/learn/trails/become-an-agentblazer-innovator-2026)
 
 [Learn More ↓](#-agentblazer-innovator-2026)
 
